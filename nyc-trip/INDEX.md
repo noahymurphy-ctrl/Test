@@ -130,18 +130,65 @@ Noah and Ryan separate.
 - Sketch: leaf / feather, partly visible (`06`)
 
 ## Photos (`photos/`)
-Resized to 2000px, metadata stripped. The handwritten code on the fridge note is blurred.
+122 photos, 1600px, metadata (including location) stripped. The handwritten code on the fridge note is blurred. Captions, places and times are in `trip.json`.
 
-| File | Day | Place |
-|---|---|---|
-| plane-approach-1, plane-approach-2 | Tue | Flying in to JFK |
-| lic-skyline-framed (ISO 1250 · f/1.8 · 1/15s · 48mm, 24 Nov) | Tue | LIC waterfront |
-| lic-skyline-red, -2, -3, -4, -5, -motion, lic-gantries | Tue | LIC waterfront |
-| apollo-oj-poster, apollo-selfie, apollo-bagels | Wed | Apollo Bagels |
-| apartment-window, fridge-magnets | — | The apartment |
-| mirror-selfie | — | Hotel room |
+**Tue Nov 24** (13)
+- 06:23 Before the flight: 0735
+- 12:02 Flying in to JFK: 0736, 0737
+- 15:00 The apartment: 0738
+- 19:19 Taiwanese dinner: 0740
+- 20:17 Long Island City waterfront: 0741, 0742, 0743, 0744, 0745, 0748, 0746, 0747
 
-More photos to come.
+**Wed Nov 25** (41)
+- 06:19 The apartment: 0749
+- 08:34 Apollo Bagels: 0750, 0751, 0752
+- 09:00 Midtown: 0753
+- 09:01 Penn Station: 0754, 0760
+- 09:42 Little Island: 0755, 0756, 0757
+- 10:00 Chelsea Market: 0758, 0759
+- 10:42 Washington Square Park: 0761, 0762, 0763, 0764
+- 10:45 Greenwich Village: 0765, 0766, 0767
+- 11:03 Myka: 0768
+- 11:50 Times Square: 0770
+- 13:05 Kokoro Cat Café: 0772, 0773, 0774, 0775, 0776, 0777, 0778
+- 16:04 The playground: 0780
+- 16:27 The apartment: 0781
+- 18:42 Seventh Avenue: 0782, 0783
+- 19:50 Central Park: 0784, 0785, 0786, 0787, 0788, 0789, 0790
+- 21:36 The apartment: 0795, 0796
+
+**Thu Nov 26** (25)
+- 10:00 Fort Tryon Park: 0800, 0801, 0802, 0803, 0804, 0805, 0806
+- 13:18 Uptown: 0808
+- 15:37 Thanksgiving: 0809
+- 17:43 The Oculus: 0811, 0812, 0813
+- 17:44 World Trade Center & 9/11 Memorial: 0814, 0815, 0816, 0817, 0818, 0819, 0820
+- 18:15 Grand Central Terminal: 0821, 0823, 0824
+- 20:32 The apartment: 0825, 0828, 0829
+
+**Fri Nov 27** (43)
+- 08:00 Queens: 0830
+- 08:03 Liberty Bagels: 0831
+- 09:00 The apartment: 0832
+- 10:05 The 7 train: 0837, 0838
+- 10:15 Flushing Meadows Corona Park: 0839, 0840, 0841, 0842, 0843, 0844, 0845
+- 11:03 Mets–Willets Point: 0847, 0848, 0849, 0850
+- 11:20 Hall of Science: 5764
+- 11:31 Flushing Meadows Corona Park: 0851
+- 11:45 Mets–Willets Point: 0853, 0854, 0855, 0856
+- 12:01 Angel Indian Restaurant: 0857
+- 13:06 The apartment: 0858
+- 14:00 Subway: 0859
+- 15:02 West Village: 0862
+- 15:14 Lower Manhattan: 0865
+- 15:50 The Elevated Acre: 0866, 0867, 0868, 0869, 0870, 0871, 0872, 0873, 0874, 0875
+- 16:13 The Oculus: 0876, 0877
+- 17:00 Three Lives & Co.: 0878
+- 18:01 The apartment: 0879, 0880, 0881
+
+Left out (14): 2 chat screenshots, 1 street flyer with a stranger’s phone number, 11 accidental or blurry shots. Video IMG_0807.MOV not imported yet.
+
+Framed prints with camera data: 0748, 0760, 0820. 5764 (giant pigeon, Hall of Science) came from another phone, so its time is approximate.
 
 ## Site direction
 Fun and interactive · great typography · black, white and cream · optimized for Mac and mobile · super smooth and clean.

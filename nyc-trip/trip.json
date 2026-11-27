@@ -565,116 +565,1237 @@
   },
   "photos": [
     {
-      "file": "photos/plane-approach-1.jpg",
+      "id": "0735",
+      "file": "photos/0735.jpg",
       "date": "2026-11-24",
-      "place": "Flying in to JFK",
-      "caption": "Manhattan from the plane window",
-      "orientation": "portrait"
+      "time": "06:23",
+      "place": "Before the flight",
+      "caption": "Packed and out the door before sunrise",
+      "w": 1200,
+      "h": 1600
     },
     {
-      "file": "photos/plane-approach-2.jpg",
+      "id": "0736",
+      "file": "photos/0736.jpg",
       "date": "2026-11-24",
+      "time": "12:02",
+      "place": "Flying in to JFK",
+      "caption": "First look at Manhattan from the plane window",
+      "w": 1200,
+      "h": 1600
+    },
+    {
+      "id": "0737",
+      "file": "photos/0737.jpg",
+      "date": "2026-11-24",
+      "time": "12:02",
       "place": "Flying in to JFK",
       "caption": "One World Trade on the horizon",
-      "orientation": "portrait"
+      "w": 1200,
+      "h": 1600
     },
     {
-      "file": "photos/lic-skyline-framed.jpg",
+      "id": "0738",
+      "file": "photos/0738.jpg",
       "date": "2026-11-24",
-      "place": "Long Island City waterfront",
-      "caption": "Midtown at night — ISO 1250 · f/1.8 · 1/15s · 48mm · iPhone 17 Pro",
-      "orientation": "portrait"
-    },
-    {
-      "file": "photos/lic-skyline-red.jpg",
-      "date": "2026-11-24",
-      "place": "Long Island City waterfront",
-      "caption": "Skyline under red park lights",
-      "orientation": "landscape"
-    },
-    {
-      "file": "photos/lic-skyline-2.jpg",
-      "date": "2026-11-24",
-      "place": "Long Island City waterfront",
-      "caption": "Empire State to the UN",
-      "orientation": "landscape"
-    },
-    {
-      "file": "photos/lic-skyline-3.jpg",
-      "date": "2026-11-24",
-      "place": "Long Island City waterfront",
-      "caption": "Looking north along the river",
-      "orientation": "landscape"
-    },
-    {
-      "file": "photos/lic-skyline-4.jpg",
-      "date": "2026-11-24",
-      "place": "Long Island City waterfront",
-      "caption": "The lawn and the skyline",
-      "orientation": "landscape"
-    },
-    {
-      "file": "photos/lic-skyline-5.jpg",
-      "date": "2026-11-24",
-      "place": "Long Island City waterfront",
-      "caption": "Midtown towers",
-      "orientation": "portrait"
-    },
-    {
-      "file": "photos/lic-skyline-motion.jpg",
-      "date": "2026-11-24",
-      "place": "Long Island City waterfront",
-      "caption": "Skyline in motion",
-      "orientation": "landscape"
-    },
-    {
-      "file": "photos/lic-gantries.jpg",
-      "date": "2026-11-24",
-      "place": "Long Island City waterfront",
-      "caption": "Through the gantries",
-      "orientation": "portrait"
-    },
-    {
-      "file": "photos/apartment-window.jpg",
-      "date": null,
-      "place": "The apartment",
-      "caption": "Dusk and the moon from the window",
-      "orientation": "portrait"
-    },
-    {
-      "file": "photos/fridge-magnets.jpg",
-      "date": null,
+      "time": "15:00",
       "place": "The apartment",
       "caption": "Subway-map magnets on the fridge",
-      "orientation": "portrait"
+      "w": 1200,
+      "h": 1600
     },
     {
-      "file": "photos/apollo-oj-poster.jpg",
+      "id": "0740",
+      "file": "photos/0740.jpg",
+      "date": "2026-11-24",
+      "time": "19:19",
+      "place": "Taiwanese dinner",
+      "caption": "Scallion pancake and beef stew",
+      "w": 1200,
+      "h": 1600
+    },
+    {
+      "id": "0741",
+      "file": "photos/0741.jpg",
+      "date": "2026-11-24",
+      "time": "20:17",
+      "place": "Long Island City waterfront",
+      "caption": "Midtown under red park lights",
+      "w": 1600,
+      "h": 1200
+    },
+    {
+      "id": "0742",
+      "file": "photos/0742.jpg",
+      "date": "2026-11-24",
+      "time": "20:18",
+      "place": "Long Island City waterfront",
+      "caption": "Empire State to the UN",
+      "w": 1600,
+      "h": 1200
+    },
+    {
+      "id": "0743",
+      "file": "photos/0743.jpg",
+      "date": "2026-11-24",
+      "time": "20:18",
+      "place": "Long Island City waterfront",
+      "caption": "Looking north along the East River",
+      "w": 1600,
+      "h": 1200
+    },
+    {
+      "id": "0744",
+      "file": "photos/0744.jpg",
+      "date": "2026-11-24",
+      "time": "20:18",
+      "place": "Long Island City waterfront",
+      "caption": "The lawn and the skyline",
+      "w": 1600,
+      "h": 1200
+    },
+    {
+      "id": "0745",
+      "file": "photos/0745.jpg",
+      "date": "2026-11-24",
+      "time": "20:18",
+      "place": "Long Island City waterfront",
+      "caption": "Midtown towers across the river",
+      "w": 1200,
+      "h": 1600
+    },
+    {
+      "id": "0748",
+      "file": "photos/0748.jpg",
+      "date": "2026-11-24",
+      "time": "20:20",
+      "place": "Long Island City waterfront",
+      "caption": "Midtown at night",
+      "w": 1162,
+      "h": 1600,
+      "framed": true,
+      "exif": "ISO 1250 · ƒ/1.8 · 1/15s · 48mm",
+      "approxTime": true
+    },
+    {
+      "id": "0746",
+      "file": "photos/0746.jpg",
+      "date": "2026-11-24",
+      "time": "20:21",
+      "place": "Long Island City waterfront",
+      "caption": "Skyline in motion",
+      "w": 1600,
+      "h": 1200
+    },
+    {
+      "id": "0747",
+      "file": "photos/0747.jpg",
+      "date": "2026-11-24",
+      "time": "20:23",
+      "place": "Long Island City waterfront",
+      "caption": "Framed by the old gantries",
+      "w": 1200,
+      "h": 1600
+    },
+    {
+      "id": "0749",
+      "file": "photos/0749.jpg",
       "date": "2026-11-25",
+      "time": "06:19",
+      "place": "The apartment",
+      "caption": "Dawn and the moon from the window",
+      "w": 1200,
+      "h": 1600
+    },
+    {
+      "id": "0750",
+      "file": "photos/0750.jpg",
+      "date": "2026-11-25",
+      "time": "08:34",
       "place": "Apollo Bagels",
       "caption": "World’s Best Orange Juice",
-      "orientation": "portrait"
+      "w": 1200,
+      "h": 1600
     },
     {
-      "file": "photos/apollo-selfie.jpg",
+      "id": "0751",
+      "file": "photos/0751.jpg",
       "date": "2026-11-25",
+      "time": "08:37",
       "place": "Apollo Bagels",
       "caption": "Bagel break",
-      "orientation": "portrait"
+      "w": 1200,
+      "h": 1600
     },
     {
-      "file": "photos/apollo-bagels.jpg",
+      "id": "0752",
+      "file": "photos/0752.jpg",
       "date": "2026-11-25",
+      "time": "08:51",
       "place": "Apollo Bagels",
       "caption": "Everything bagels with cream cheese",
-      "orientation": "portrait"
+      "w": 1200,
+      "h": 1600
     },
     {
-      "file": "photos/mirror-selfie.jpg",
-      "date": null,
-      "place": "Hotel room",
-      "caption": "Packed up",
-      "orientation": "portrait"
+      "id": "0753",
+      "file": "photos/0753.jpg",
+      "date": "2026-11-25",
+      "time": "09:00",
+      "place": "Midtown",
+      "caption": "Crossing toward Penn Station",
+      "w": 1200,
+      "h": 1600
+    },
+    {
+      "id": "0754",
+      "file": "photos/0754.jpg",
+      "date": "2026-11-25",
+      "time": "09:01",
+      "place": "Penn Station",
+      "caption": "The new Penn Station entrance",
+      "w": 1200,
+      "h": 1600
+    },
+    {
+      "id": "0760",
+      "file": "photos/0760.jpg",
+      "date": "2026-11-25",
+      "time": "09:01",
+      "place": "Penn Station",
+      "caption": "Penn Station",
+      "w": 1162,
+      "h": 1600,
+      "framed": true,
+      "exif": "ISO 100 · ƒ/1.8 · 1/632s · 24mm",
+      "approxTime": true
+    },
+    {
+      "id": "0755",
+      "file": "photos/0755.jpg",
+      "date": "2026-11-25",
+      "time": "09:42",
+      "place": "Little Island",
+      "caption": "Morning on the Hudson River boardwalk",
+      "w": 1200,
+      "h": 1600
+    },
+    {
+      "id": "0756",
+      "file": "photos/0756.jpg",
+      "date": "2026-11-25",
+      "time": "09:44",
+      "place": "Little Island",
+      "caption": "Old pier pilings in the Hudson",
+      "w": 1200,
+      "h": 1600
+    },
+    {
+      "id": "0757",
+      "file": "photos/0757.jpg",
+      "date": "2026-11-25",
+      "time": "09:44",
+      "place": "Little Island",
+      "caption": "Grasses, autumn trees and Jersey City",
+      "w": 1600,
+      "h": 1200
+    },
+    {
+      "id": "0758",
+      "file": "photos/0758.jpg",
+      "date": "2026-11-25",
+      "time": "10:00",
+      "place": "Chelsea Market",
+      "caption": "Amy’s Bread",
+      "w": 1200,
+      "h": 1600
+    },
+    {
+      "id": "0759",
+      "file": "photos/0759.jpg",
+      "date": "2026-11-25",
+      "time": "10:01",
+      "place": "Chelsea Market",
+      "caption": "Baskets of bread at Amy’s",
+      "w": 1200,
+      "h": 1600
+    },
+    {
+      "id": "0761",
+      "file": "photos/0761.jpg",
+      "date": "2026-11-25",
+      "time": "10:42",
+      "place": "Washington Square Park",
+      "caption": "The arch",
+      "w": 1200,
+      "h": 1600
+    },
+    {
+      "id": "0762",
+      "file": "photos/0762.jpg",
+      "date": "2026-11-25",
+      "time": "10:43",
+      "place": "Washington Square Park",
+      "caption": "The arch, straight on",
+      "w": 1200,
+      "h": 1600
+    },
+    {
+      "id": "0763",
+      "file": "photos/0763.jpg",
+      "date": "2026-11-25",
+      "time": "10:43",
+      "place": "Washington Square Park",
+      "caption": "Under a grey sky",
+      "w": 1200,
+      "h": 1600
+    },
+    {
+      "id": "0764",
+      "file": "photos/0764.jpg",
+      "date": "2026-11-25",
+      "time": "10:43",
+      "place": "Washington Square Park",
+      "caption": "By the fountain",
+      "w": 1200,
+      "h": 1600
+    },
+    {
+      "id": "0765",
+      "file": "photos/0765.jpg",
+      "date": "2026-11-25",
+      "time": "10:45",
+      "place": "Greenwich Village",
+      "caption": "Fifth Avenue walkers",
+      "w": 1200,
+      "h": 1600
+    },
+    {
+      "id": "0766",
+      "file": "photos/0766.jpg",
+      "date": "2026-11-25",
+      "time": "10:45",
+      "place": "Greenwich Village",
+      "caption": "Waiting to cross",
+      "w": 1200,
+      "h": 1600
+    },
+    {
+      "id": "0767",
+      "file": "photos/0767.jpg",
+      "date": "2026-11-25",
+      "time": "10:48",
+      "place": "Greenwich Village",
+      "caption": "Village corner",
+      "w": 1200,
+      "h": 1600
+    },
+    {
+      "id": "0768",
+      "file": "photos/0768.jpg",
+      "date": "2026-11-25",
+      "time": "11:03",
+      "place": "Myka",
+      "caption": "Froyo with all the toppings",
+      "w": 1200,
+      "h": 1600
+    },
+    {
+      "id": "0770",
+      "file": "photos/0770.jpg",
+      "date": "2026-11-25",
+      "time": "11:50",
+      "place": "Times Square",
+      "caption": "Times Square at midday",
+      "w": 1200,
+      "h": 1600
+    },
+    {
+      "id": "0772",
+      "file": "photos/0772.jpg",
+      "date": "2026-11-25",
+      "time": "13:05",
+      "place": "Kokoro Cat Café",
+      "caption": "Cat café",
+      "w": 1200,
+      "h": 1600
+    },
+    {
+      "id": "0773",
+      "file": "photos/0773.jpg",
+      "date": "2026-11-25",
+      "time": "13:07",
+      "place": "Kokoro Cat Café",
+      "caption": "A cat rides along",
+      "w": 1200,
+      "h": 1600
+    },
+    {
+      "id": "0774",
+      "file": "photos/0774.jpg",
+      "date": "2026-11-25",
+      "time": "13:07",
+      "place": "Kokoro Cat Café",
+      "caption": "Still riding",
+      "w": 1200,
+      "h": 1600
+    },
+    {
+      "id": "0775",
+      "file": "photos/0775.jpg",
+      "date": "2026-11-25",
+      "time": "13:07",
+      "place": "Kokoro Cat Café",
+      "caption": "Cat on board",
+      "w": 1200,
+      "h": 1600
+    },
+    {
+      "id": "0776",
+      "file": "photos/0776.jpg",
+      "date": "2026-11-25",
+      "time": "13:10",
+      "place": "Kokoro Cat Café",
+      "caption": "The café",
+      "w": 1600,
+      "h": 1200
+    },
+    {
+      "id": "0777",
+      "file": "photos/0777.jpg",
+      "date": "2026-11-25",
+      "time": "13:12",
+      "place": "Kokoro Cat Café",
+      "caption": "Nap time",
+      "w": 1200,
+      "h": 1600
+    },
+    {
+      "id": "0778",
+      "file": "photos/0778.jpg",
+      "date": "2026-11-25",
+      "time": "13:23",
+      "place": "Kokoro Cat Café",
+      "caption": "Black cat, white flowers",
+      "w": 1200,
+      "h": 1600
+    },
+    {
+      "id": "0780",
+      "file": "photos/0780.jpg",
+      "date": "2026-11-25",
+      "time": "16:04",
+      "place": "The playground",
+      "caption": "Playground",
+      "w": 1200,
+      "h": 1600
+    },
+    {
+      "id": "0781",
+      "file": "photos/0781.jpg",
+      "date": "2026-11-25",
+      "time": "16:27",
+      "place": "The apartment",
+      "caption": "Pho pickup",
+      "w": 1200,
+      "h": 1600
+    },
+    {
+      "id": "0782",
+      "file": "photos/0782.jpg",
+      "date": "2026-11-25",
+      "time": "18:42",
+      "place": "Seventh Avenue",
+      "caption": "Solo night walk",
+      "w": 1200,
+      "h": 1600
+    },
+    {
+      "id": "0783",
+      "file": "photos/0783.jpg",
+      "date": "2026-11-25",
+      "time": "18:42",
+      "place": "Seventh Avenue",
+      "caption": "Streetlights on Seventh",
+      "w": 1200,
+      "h": 1600
+    },
+    {
+      "id": "0784",
+      "file": "photos/0784.jpg",
+      "date": "2026-11-25",
+      "time": "19:50",
+      "place": "Central Park",
+      "caption": "Billionaires’ Row from the park",
+      "w": 1200,
+      "h": 1600
+    },
+    {
+      "id": "0785",
+      "file": "photos/0785.jpg",
+      "date": "2026-11-25",
+      "time": "19:50",
+      "place": "Central Park",
+      "caption": "Towers over the trees",
+      "w": 1200,
+      "h": 1600
+    },
+    {
+      "id": "0786",
+      "file": "photos/0786.jpg",
+      "date": "2026-11-25",
+      "time": "19:51",
+      "place": "Central Park",
+      "caption": "Night skyline",
+      "w": 1200,
+      "h": 1600
+    },
+    {
+      "id": "0787",
+      "file": "photos/0787.jpg",
+      "date": "2026-11-25",
+      "time": "19:51",
+      "place": "Central Park",
+      "caption": "Central Park South",
+      "w": 1200,
+      "h": 1600
+    },
+    {
+      "id": "0788",
+      "file": "photos/0788.jpg",
+      "date": "2026-11-25",
+      "time": "20:25",
+      "place": "Central Park",
+      "caption": "Rock scaling after dark",
+      "w": 1600,
+      "h": 1200
+    },
+    {
+      "id": "0789",
+      "file": "photos/0789.jpg",
+      "date": "2026-11-25",
+      "time": "20:25",
+      "place": "Central Park",
+      "caption": "The pond at night",
+      "w": 1600,
+      "h": 1200
+    },
+    {
+      "id": "0790",
+      "file": "photos/0790.jpg",
+      "date": "2026-11-25",
+      "time": "20:26",
+      "place": "Central Park",
+      "caption": "Lights across the water",
+      "w": 1200,
+      "h": 1600
+    },
+    {
+      "id": "0795",
+      "file": "photos/0795.jpg",
+      "date": "2026-11-25",
+      "time": "21:36",
+      "place": "The apartment",
+      "caption": "Writing it all down",
+      "w": 1200,
+      "h": 1600
+    },
+    {
+      "id": "0796",
+      "file": "photos/0796.jpg",
+      "date": "2026-11-25",
+      "time": "21:36",
+      "place": "The apartment",
+      "caption": "Three Lives & Co. bookmark, pasted in",
+      "w": 1200,
+      "h": 1600
+    },
+    {
+      "id": "0800",
+      "file": "photos/0800.jpg",
+      "date": "2026-11-26",
+      "time": "10:00",
+      "place": "Fort Tryon Park",
+      "caption": "Thanksgiving morning overlook",
+      "w": 1200,
+      "h": 1600
+    },
+    {
+      "id": "0801",
+      "file": "photos/0801.jpg",
+      "date": "2026-11-26",
+      "time": "10:00",
+      "place": "Fort Tryon Park",
+      "caption": "On the overlook",
+      "w": 1200,
+      "h": 1600
+    },
+    {
+      "id": "0802",
+      "file": "photos/0802.jpg",
+      "date": "2026-11-26",
+      "time": "10:00",
+      "place": "Fort Tryon Park",
+      "caption": "Looking out over the Bronx",
+      "w": 1200,
+      "h": 1600
+    },
+    {
+      "id": "0803",
+      "file": "photos/0803.jpg",
+      "date": "2026-11-26",
+      "time": "10:06",
+      "place": "Fort Tryon Park",
+      "caption": "The golden tree",
+      "w": 1200,
+      "h": 1600
+    },
+    {
+      "id": "0804",
+      "file": "photos/0804.jpg",
+      "date": "2026-11-26",
+      "time": "10:06",
+      "place": "Fort Tryon Park",
+      "caption": "Leaves everywhere",
+      "w": 1600,
+      "h": 1200
+    },
+    {
+      "id": "0805",
+      "file": "photos/0805.jpg",
+      "date": "2026-11-26",
+      "time": "10:06",
+      "place": "Fort Tryon Park",
+      "caption": "Golden hour, grey day",
+      "w": 1200,
+      "h": 1600
+    },
+    {
+      "id": "0806",
+      "file": "photos/0806.jpg",
+      "date": "2026-11-26",
+      "time": "10:06",
+      "place": "Fort Tryon Park",
+      "caption": "Under the gold",
+      "w": 1200,
+      "h": 1600
+    },
+    {
+      "id": "0808",
+      "file": "photos/0808.jpg",
+      "date": "2026-11-26",
+      "time": "13:18",
+      "place": "Uptown",
+      "caption": "Water tower",
+      "w": 1200,
+      "h": 1600
+    },
+    {
+      "id": "0809",
+      "file": "photos/0809.jpg",
+      "date": "2026-11-26",
+      "time": "15:37",
+      "place": "Thanksgiving",
+      "caption": "Thanksgiving afternoon",
+      "w": 1200,
+      "h": 1600
+    },
+    {
+      "id": "0811",
+      "file": "photos/0811.jpg",
+      "date": "2026-11-26",
+      "time": "17:43",
+      "place": "The Oculus",
+      "caption": "Inside the Oculus",
+      "w": 1255,
+      "h": 1600
+    },
+    {
+      "id": "0812",
+      "file": "photos/0812.jpg",
+      "date": "2026-11-26",
+      "time": "17:43",
+      "place": "The Oculus",
+      "caption": "Ribs of white steel",
+      "w": 1200,
+      "h": 1600
+    },
+    {
+      "id": "0813",
+      "file": "photos/0813.jpg",
+      "date": "2026-11-26",
+      "time": "17:43",
+      "place": "The Oculus",
+      "caption": "The Oculus floor",
+      "w": 1200,
+      "h": 1600
+    },
+    {
+      "id": "0814",
+      "file": "photos/0814.jpg",
+      "date": "2026-11-26",
+      "time": "17:44",
+      "place": "World Trade Center",
+      "caption": "One World Trade in the fog",
+      "w": 1200,
+      "h": 1600
+    },
+    {
+      "id": "0815",
+      "file": "photos/0815.jpg",
+      "date": "2026-11-26",
+      "time": "17:44",
+      "place": "World Trade Center",
+      "caption": "The memorial pool, super rainy",
+      "w": 1200,
+      "h": 1600
+    },
+    {
+      "id": "0816",
+      "file": "photos/0816.jpg",
+      "date": "2026-11-26",
+      "time": "17:45",
+      "place": "World Trade Center",
+      "caption": "Falling water",
+      "w": 1200,
+      "h": 1600
+    },
+    {
+      "id": "0817",
+      "file": "photos/0817.jpg",
+      "date": "2026-11-26",
+      "time": "17:45",
+      "place": "World Trade Center",
+      "caption": "Lost in the clouds",
+      "w": 1200,
+      "h": 1600
+    },
+    {
+      "id": "0818",
+      "file": "photos/0818.jpg",
+      "date": "2026-11-26",
+      "time": "17:45",
+      "place": "World Trade Center",
+      "caption": "Straight up",
+      "w": 1200,
+      "h": 1600
+    },
+    {
+      "id": "0819",
+      "file": "photos/0819.jpg",
+      "date": "2026-11-26",
+      "time": "17:45",
+      "place": "World Trade Center",
+      "caption": "At the memorial",
+      "w": 1200,
+      "h": 1600
+    },
+    {
+      "id": "0820",
+      "file": "photos/0820.jpg",
+      "date": "2026-11-26",
+      "time": "17:45",
+      "place": "World Trade Center",
+      "caption": "One World Trade",
+      "w": 1162,
+      "h": 1600,
+      "framed": true,
+      "exif": "ISO 1000 · ƒ/1.8 · 1/30s · 24mm",
+      "approxTime": true
+    },
+    {
+      "id": "0821",
+      "file": "photos/0821.jpg",
+      "date": "2026-11-26",
+      "time": "18:15",
+      "place": "Grand Central Terminal",
+      "caption": "The main concourse",
+      "w": 1200,
+      "h": 1600
+    },
+    {
+      "id": "0823",
+      "file": "photos/0823.jpg",
+      "date": "2026-11-26",
+      "time": "18:16",
+      "place": "Grand Central Terminal",
+      "caption": "Under the windows",
+      "w": 1200,
+      "h": 1600
+    },
+    {
+      "id": "0824",
+      "file": "photos/0824.jpg",
+      "date": "2026-11-26",
+      "time": "18:16",
+      "place": "Grand Central Terminal",
+      "caption": "Thanksgiving crowds",
+      "w": 1200,
+      "h": 1600
+    },
+    {
+      "id": "0825",
+      "file": "photos/0825.jpg",
+      "date": "2026-11-26",
+      "time": "20:32",
+      "place": "The apartment",
+      "caption": "Night in",
+      "w": 1200,
+      "h": 1600
+    },
+    {
+      "id": "0828",
+      "file": "photos/0828.jpg",
+      "date": "2026-11-26",
+      "time": "22:04",
+      "place": "The apartment",
+      "caption": "Sketching the arch",
+      "w": 1200,
+      "h": 1600
+    },
+    {
+      "id": "0829",
+      "file": "photos/0829.jpg",
+      "date": "2026-11-26",
+      "time": "22:06",
+      "place": "The apartment",
+      "caption": "Sketchbook and pencils",
+      "w": 1600,
+      "h": 1200
+    },
+    {
+      "id": "0830",
+      "file": "photos/0830.jpg",
+      "date": "2026-11-27",
+      "time": "08:00",
+      "place": "Queens",
+      "caption": "Under the elevated tracks",
+      "w": 1200,
+      "h": 1600
+    },
+    {
+      "id": "0831",
+      "file": "photos/0831.jpg",
+      "date": "2026-11-27",
+      "time": "08:03",
+      "place": "Liberty Bagels",
+      "caption": "Rainbow bagels",
+      "w": 1200,
+      "h": 1600
+    },
+    {
+      "id": "0832",
+      "file": "photos/0832.jpg",
+      "date": "2026-11-27",
+      "time": "09:00",
+      "place": "The apartment",
+      "caption": "Morning game",
+      "w": 1200,
+      "h": 1600
+    },
+    {
+      "id": "0837",
+      "file": "photos/0837.jpg",
+      "date": "2026-11-27",
+      "time": "10:05",
+      "place": "The 7 train",
+      "caption": "Subway to Flushing",
+      "w": 1199,
+      "h": 1600
+    },
+    {
+      "id": "0838",
+      "file": "photos/0838.jpg",
+      "date": "2026-11-27",
+      "time": "10:08",
+      "place": "The 7 train",
+      "caption": "Riding the 7",
+      "w": 1200,
+      "h": 1600
+    },
+    {
+      "id": "0839",
+      "file": "photos/0839.jpg",
+      "date": "2026-11-27",
+      "time": "10:15",
+      "place": "Flushing Meadows Corona Park",
+      "caption": "Empty plaza",
+      "w": 1200,
+      "h": 1600
+    },
+    {
+      "id": "0840",
+      "file": "photos/0840.jpg",
+      "date": "2026-11-27",
+      "time": "10:15",
+      "place": "Flushing Meadows Corona Park",
+      "caption": "The pavilion",
+      "w": 1200,
+      "h": 1600
+    },
+    {
+      "id": "0841",
+      "file": "photos/0841.jpg",
+      "date": "2026-11-27",
+      "time": "10:15",
+      "place": "Flushing Meadows Corona Park",
+      "caption": "Lamppost and towers",
+      "w": 1200,
+      "h": 1600
+    },
+    {
+      "id": "0842",
+      "file": "photos/0842.jpg",
+      "date": "2026-11-27",
+      "time": "10:25",
+      "place": "Flushing Meadows Corona Park",
+      "caption": "The Unisphere",
+      "w": 1200,
+      "h": 1600
+    },
+    {
+      "id": "0843",
+      "file": "photos/0843.jpg",
+      "date": "2026-11-27",
+      "time": "10:25",
+      "place": "Flushing Meadows Corona Park",
+      "caption": "The Unisphere up close",
+      "w": 1200,
+      "h": 1600
+    },
+    {
+      "id": "0844",
+      "file": "photos/0844.jpg",
+      "date": "2026-11-27",
+      "time": "10:33",
+      "place": "Flushing Meadows Corona Park",
+      "caption": "Highway through the fence",
+      "w": 1200,
+      "h": 1600
+    },
+    {
+      "id": "0845",
+      "file": "photos/0845.jpg",
+      "date": "2026-11-27",
+      "time": "10:40",
+      "place": "Flushing Meadows Corona Park",
+      "caption": "Grand Central Parkway",
+      "w": 1201,
+      "h": 1600
+    },
+    {
+      "id": "0847",
+      "file": "photos/0847.jpg",
+      "date": "2026-11-27",
+      "time": "11:03",
+      "place": "Mets–Willets Point",
+      "caption": "Elevated platform",
+      "w": 1200,
+      "h": 1600
+    },
+    {
+      "id": "0848",
+      "file": "photos/0848.jpg",
+      "date": "2026-11-27",
+      "time": "11:03",
+      "place": "Mets–Willets Point",
+      "caption": "Waiting for the 7",
+      "w": 1201,
+      "h": 1600
+    },
+    {
+      "id": "0849",
+      "file": "photos/0849.jpg",
+      "date": "2026-11-27",
+      "time": "11:03",
+      "place": "Mets–Willets Point",
+      "caption": "The 7 pulls in",
+      "w": 1200,
+      "h": 1600
+    },
+    {
+      "id": "0850",
+      "file": "photos/0850.jpg",
+      "date": "2026-11-27",
+      "time": "11:11",
+      "place": "Mets–Willets Point",
+      "caption": "Platform pigeon",
+      "w": 1200,
+      "h": 1600
+    },
+    {
+      "id": "5764",
+      "file": "photos/5764.jpg",
+      "date": "2026-11-27",
+      "time": "11:20",
+      "place": "Hall of Science",
+      "caption": "Giant pigeon",
+      "w": 1200,
+      "h": 1600,
+      "approxTime": true
+    },
+    {
+      "id": "0851",
+      "file": "photos/0851.jpg",
+      "date": "2026-11-27",
+      "time": "11:31",
+      "place": "Flushing Meadows Corona Park",
+      "caption": "Path to the Hall of Science",
+      "w": 1200,
+      "h": 1600
+    },
+    {
+      "id": "0853",
+      "file": "photos/0853.jpg",
+      "date": "2026-11-27",
+      "time": "11:45",
+      "place": "Mets–Willets Point",
+      "caption": "Back on the platform",
+      "w": 1200,
+      "h": 1600
+    },
+    {
+      "id": "0854",
+      "file": "photos/0854.jpg",
+      "date": "2026-11-27",
+      "time": "11:45",
+      "place": "Mets–Willets Point",
+      "caption": "Selfie cam",
+      "w": 1200,
+      "h": 1600
+    },
+    {
+      "id": "0855",
+      "file": "photos/0855.jpg",
+      "date": "2026-11-27",
+      "time": "11:46",
+      "place": "Mets–Willets Point",
+      "caption": "Train in a hurry",
+      "w": 1200,
+      "h": 1600
+    },
+    {
+      "id": "0856",
+      "file": "photos/0856.jpg",
+      "date": "2026-11-27",
+      "time": "11:46",
+      "place": "Mets–Willets Point",
+      "caption": "Blur",
+      "w": 1200,
+      "h": 1600
+    },
+    {
+      "id": "0857",
+      "file": "photos/0857.jpg",
+      "date": "2026-11-27",
+      "time": "12:01",
+      "place": "Angel Indian Restaurant",
+      "caption": "Lunch",
+      "w": 1200,
+      "h": 1600
+    },
+    {
+      "id": "0858",
+      "file": "photos/0858.jpg",
+      "date": "2026-11-27",
+      "time": "13:06",
+      "place": "The apartment",
+      "caption": "Back at the apartment",
+      "w": 1200,
+      "h": 1600
+    },
+    {
+      "id": "0859",
+      "file": "photos/0859.jpg",
+      "date": "2026-11-27",
+      "time": "14:00",
+      "place": "Subway",
+      "caption": "Riding into Manhattan",
+      "w": 1200,
+      "h": 1600
+    },
+    {
+      "id": "0862",
+      "file": "photos/0862.jpg",
+      "date": "2026-11-27",
+      "time": "15:02",
+      "place": "West Village",
+      "caption": "Brick and rain",
+      "w": 1200,
+      "h": 1600
+    },
+    {
+      "id": "0865",
+      "file": "photos/0865.jpg",
+      "date": "2026-11-27",
+      "time": "15:14",
+      "place": "Lower Manhattan",
+      "caption": "Downtown in the rain",
+      "w": 1200,
+      "h": 1600
+    },
+    {
+      "id": "0866",
+      "file": "photos/0866.jpg",
+      "date": "2026-11-27",
+      "time": "15:50",
+      "place": "The Elevated Acre",
+      "caption": "A glowing doorway",
+      "w": 1600,
+      "h": 1200
+    },
+    {
+      "id": "0867",
+      "file": "photos/0867.jpg",
+      "date": "2026-11-27",
+      "time": "15:52",
+      "place": "The Elevated Acre",
+      "caption": "The rooftop park",
+      "w": 1200,
+      "h": 1600
+    },
+    {
+      "id": "0868",
+      "file": "photos/0868.jpg",
+      "date": "2026-11-27",
+      "time": "15:54",
+      "place": "The Elevated Acre",
+      "caption": "East River and the Brooklyn Bridge",
+      "w": 1600,
+      "h": 1200
+    },
+    {
+      "id": "0869",
+      "file": "photos/0869.jpg",
+      "date": "2026-11-27",
+      "time": "15:54",
+      "place": "The Elevated Acre",
+      "caption": "Above the FDR",
+      "w": 1600,
+      "h": 1200
+    },
+    {
+      "id": "0870",
+      "file": "photos/0870.jpg",
+      "date": "2026-11-27",
+      "time": "15:54",
+      "place": "The Elevated Acre",
+      "caption": "A strip of yellow sky",
+      "w": 1600,
+      "h": 1200
+    },
+    {
+      "id": "0871",
+      "file": "photos/0871.jpg",
+      "date": "2026-11-27",
+      "time": "15:54",
+      "place": "The Elevated Acre",
+      "caption": "Brooklyn across the water",
+      "w": 1200,
+      "h": 1600
+    },
+    {
+      "id": "0872",
+      "file": "photos/0872.jpg",
+      "date": "2026-11-27",
+      "time": "15:54",
+      "place": "The Elevated Acre",
+      "caption": "The East River",
+      "w": 1600,
+      "h": 1200
+    },
+    {
+      "id": "0873",
+      "file": "photos/0873.jpg",
+      "date": "2026-11-27",
+      "time": "15:55",
+      "place": "The Elevated Acre",
+      "caption": "Grey and gold",
+      "w": 1200,
+      "h": 1600
+    },
+    {
+      "id": "0874",
+      "file": "photos/0874.jpg",
+      "date": "2026-11-27",
+      "time": "15:55",
+      "place": "The Elevated Acre",
+      "caption": "The boardwalk",
+      "w": 1200,
+      "h": 1600
+    },
+    {
+      "id": "0875",
+      "file": "photos/0875.jpg",
+      "date": "2026-11-27",
+      "time": "15:55",
+      "place": "The Elevated Acre",
+      "caption": "Lawn and towers",
+      "w": 1200,
+      "h": 1600
+    },
+    {
+      "id": "0876",
+      "file": "photos/0876.jpg",
+      "date": "2026-11-27",
+      "time": "16:13",
+      "place": "The Oculus",
+      "caption": "Oculus wings in the rain",
+      "w": 1200,
+      "h": 1600
+    },
+    {
+      "id": "0877",
+      "file": "photos/0877.jpg",
+      "date": "2026-11-27",
+      "time": "16:13",
+      "place": "The Oculus",
+      "caption": "Rainy afternoon downtown",
+      "w": 1200,
+      "h": 1600
+    },
+    {
+      "id": "0878",
+      "file": "photos/0878.jpg",
+      "date": "2026-11-27",
+      "time": "17:00",
+      "place": "Three Lives & Co.",
+      "caption": "Three Lives & Co.",
+      "w": 1200,
+      "h": 1600
+    },
+    {
+      "id": "0879",
+      "file": "photos/0879.jpg",
+      "date": "2026-11-27",
+      "time": "18:01",
+      "place": "The apartment",
+      "caption": "Amy’s Bread sourdough",
+      "w": 1600,
+      "h": 1200
+    },
+    {
+      "id": "0880",
+      "file": "photos/0880.jpg",
+      "date": "2026-11-27",
+      "time": "18:01",
+      "place": "The apartment",
+      "caption": "The loaf",
+      "w": 1600,
+      "h": 1200
+    },
+    {
+      "id": "0881",
+      "file": "photos/0881.jpg",
+      "date": "2026-11-27",
+      "time": "18:02",
+      "place": "The apartment",
+      "caption": "Sourdough, knife, done",
+      "w": 1600,
+      "h": 1200
     }
-  ]
+  ],
+  "video": {
+    "note": "IMG_0807.MOV (39 MB, Wed Nov 25) is in the Drive folder; not imported yet"
+  }
 }
