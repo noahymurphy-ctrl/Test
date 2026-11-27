@@ -53,7 +53,7 @@ Noah and Ryan separate.
 - Chill at apartment
 - Grocery store
 - Pick up Joseph
-- Playground [?]
+- Playground
 - Pho pickup
 - Dinner at the apartment
 - Solo ride to bookstore
@@ -63,7 +63,7 @@ Noah and Ryan separate.
 - Columbus Circle
 - Columbus Circle mall — Williams Sonoma
 - Central Park — rock scaling, Bethesda Fountain, 4 silly rats
-- The Odyssey
+- The Odyssey (movie)
 - Make brown butter cookie dough
 
 ## Thursday, Nov 26 — Thanksgiving · *12,957 steps*
@@ -84,7 +84,7 @@ Noah and Ryan separate.
 - World Trade Center Memorial (super rainy)
 - Grand Central Terminal — whispering wall
 - Olive oil tasting
-- The Odyssey
+- The Odyssey (movie)
 
 ## Friday, Nov 27 · *27,717 steps (as of 6:34 PM)*
 *Source: `05-fri.jpg`, `06-brooklyn.jpg`*
@@ -129,6 +129,19 @@ Noah and Ryan separate.
 - Sketch: hilltop with houses over water, plus a globe (`05`)
 - Sketch: leaf / feather, partly visible (`06`)
 
-## Open questions
-- "Playground?" (Wed) — the ? is in the notebook; keep as is?
-- "The Odyssey" appears Wed and Thu — the movie both times?
+## Photos (`photos/`)
+Resized to 2000px, metadata stripped. The handwritten code on the fridge note is blurred.
+
+| File | Day | Place |
+|---|---|---|
+| plane-approach-1, plane-approach-2 | Tue | Flying in to JFK |
+| lic-skyline-framed (ISO 1250 · f/1.8 · 1/15s · 48mm, 24 Nov) | Tue | LIC waterfront |
+| lic-skyline-red, -2, -3, -4, -5, -motion, lic-gantries | Tue | LIC waterfront |
+| apollo-oj-poster, apollo-selfie, apollo-bagels | Wed | Apollo Bagels |
+| apartment-window, fridge-magnets | — | The apartment |
+| mirror-selfie | — | Hotel room |
+
+More photos to come.
+
+## Site direction
+Fun and interactive · great typography · black, white and cream · optimized for Mac and mobile · super smooth and clean.

@@ -209,8 +209,7 @@
         },
         {
           "text": "Playground",
-          "type": "place",
-          "uncertain": true
+          "type": "place"
         },
         {
           "text": "Pho pickup",
@@ -263,7 +262,7 @@
           ]
         },
         {
-          "text": "The Odyssey",
+          "text": "The Odyssey (movie)",
           "type": "activity"
         },
         {
@@ -363,7 +362,7 @@
           "type": "food"
         },
         {
-          "text": "The Odyssey",
+          "text": "The Odyssey (movie)",
           "type": "activity"
         }
       ]
@@ -553,5 +552,129 @@
         "page": "06-brooklyn.jpg"
       }
     ]
-  }
+  },
+  "design": {
+    "feel": "Fun and interactive",
+    "palette": "Black, white and cream",
+    "type": "Great typography",
+    "targets": [
+      "Mac",
+      "Mobile"
+    ],
+    "motion": "Super smooth and clean"
+  },
+  "photos": [
+    {
+      "file": "photos/plane-approach-1.jpg",
+      "date": "2026-11-24",
+      "place": "Flying in to JFK",
+      "caption": "Manhattan from the plane window",
+      "orientation": "portrait"
+    },
+    {
+      "file": "photos/plane-approach-2.jpg",
+      "date": "2026-11-24",
+      "place": "Flying in to JFK",
+      "caption": "One World Trade on the horizon",
+      "orientation": "portrait"
+    },
+    {
+      "file": "photos/lic-skyline-framed.jpg",
+      "date": "2026-11-24",
+      "place": "Long Island City waterfront",
+      "caption": "Midtown at night — ISO 1250 · f/1.8 · 1/15s · 48mm · iPhone 17 Pro",
+      "orientation": "portrait"
+    },
+    {
+      "file": "photos/lic-skyline-red.jpg",
+      "date": "2026-11-24",
+      "place": "Long Island City waterfront",
+      "caption": "Skyline under red park lights",
+      "orientation": "landscape"
+    },
+    {
+      "file": "photos/lic-skyline-2.jpg",
+      "date": "2026-11-24",
+      "place": "Long Island City waterfront",
+      "caption": "Empire State to the UN",
+      "orientation": "landscape"
+    },
+    {
+      "file": "photos/lic-skyline-3.jpg",
+      "date": "2026-11-24",
+      "place": "Long Island City waterfront",
+      "caption": "Looking north along the river",
+      "orientation": "landscape"
+    },
+    {
+      "file": "photos/lic-skyline-4.jpg",
+      "date": "2026-11-24",
+      "place": "Long Island City waterfront",
+      "caption": "The lawn and the skyline",
+      "orientation": "landscape"
+    },
+    {
+      "file": "photos/lic-skyline-5.jpg",
+      "date": "2026-11-24",
+      "place": "Long Island City waterfront",
+      "caption": "Midtown towers",
+      "orientation": "portrait"
+    },
+    {
+      "file": "photos/lic-skyline-motion.jpg",
+      "date": "2026-11-24",
+      "place": "Long Island City waterfront",
+      "caption": "Skyline in motion",
+      "orientation": "landscape"
+    },
+    {
+      "file": "photos/lic-gantries.jpg",
+      "date": "2026-11-24",
+      "place": "Long Island City waterfront",
+      "caption": "Through the gantries",
+      "orientation": "portrait"
+    },
+    {
+      "file": "photos/apartment-window.jpg",
+      "date": null,
+      "place": "The apartment",
+      "caption": "Dusk and the moon from the window",
+      "orientation": "portrait"
+    },
+    {
+      "file": "photos/fridge-magnets.jpg",
+      "date": null,
+      "place": "The apartment",
+      "caption": "Subway-map magnets on the fridge",
+      "orientation": "portrait"
+    },
+    {
+      "file": "photos/apollo-oj-poster.jpg",
+      "date": "2026-11-25",
+      "place": "Apollo Bagels",
+      "caption": "World’s Best Orange Juice",
+      "orientation": "portrait"
+    },
+    {
+      "file": "photos/apollo-selfie.jpg",
+      "date": "2026-11-25",
+      "place": "Apollo Bagels",
+      "caption": "Bagel break",
+      "orientation": "portrait"
+    },
+    {
+      "file": "photos/apollo-bagels.jpg",
+      "date": "2026-11-25",
+      "place": "Apollo Bagels",
+      "caption": "Everything bagels with cream cheese",
+      "orientation": "portrait"
+    },
+    {
+      "file": "photos/mirror-selfie.jpg",
+      "date": null,
+      "place": "Hotel room",
+      "caption": "Packed up",
+      "orientation": "portrait"
+    }
+  ]
 }
