@@ -1,0 +1,162 @@
+{
+  "title": "NYC",
+  "dates": { "start": "2026-11-24", "end": "2026-11-27" },
+  "people": ["Noah", "Ryan", "Joseph", "Christina"],
+  "days": [
+    {
+      "date": "2026-11-24",
+      "label": "Tuesday",
+      "title": "Arrival",
+      "steps": 22093,
+      "pages": ["01-tue-wed.jpg"],
+      "entries": [
+        { "text": "Fly in to JFK", "type": "travel" },
+        { "text": "AirTrain", "type": "travel" },
+        { "text": "Uniqlo", "type": "shop" },
+        { "text": "Muji", "type": "shop" },
+        { "text": "Bryant Park", "type": "place" },
+        { "text": "Rockefeller Center / Big Tree", "type": "place" },
+        { "text": "Nintendo Store", "type": "shop" },
+        { "text": "Taiwan food", "type": "food", "items": ["Scallion pancake", "Beef stew"] },
+        { "text": "Long Island City park skyline", "type": "place" },
+        { "text": "Gelato", "type": "food" },
+        { "text": "Trader Joe's snack run", "type": "shop" }
+      ]
+    },
+    {
+      "date": "2026-11-25",
+      "label": "Wednesday",
+      "title": "Split up, then regroup",
+      "steps": 32454,
+      "pages": ["01-tue-wed.jpg", "02-wed-map.jpg", "03-wed-thu-recipe.jpg"],
+      "note": "Noah and Ryan separate",
+      "entries": [
+        { "text": "Try camera", "type": "activity", "who": ["Noah"] },
+        { "text": "Apollo Bagels", "type": "food", "who": ["Noah"] },
+        { "text": "High Line", "type": "place", "who": ["Noah"] },
+        { "text": "Little Island", "type": "place", "who": ["Noah"] },
+        { "text": "Penn Station", "type": "shop", "who": ["Noah"], "items": ["Moleskine notebooks"] },
+        { "text": "Chelsea Market — Amy's Bread", "type": "food", "who": ["Noah"], "items": ["Sourdough chocolate bread twist", "Hot chocolate"] },
+        { "text": "Mykta froyo", "type": "food", "who": ["Noah"], "uncertain": true },
+        { "text": "Washington Square Park", "type": "place", "who": ["Noah"] },
+        { "text": "Harry Potter Store", "type": "shop", "who": ["Ryan"] },
+        { "text": "Lego Store", "type": "shop", "who": ["Ryan"] },
+        { "text": "Converge with Noah", "type": "activity", "who": ["Ryan"] },
+        { "text": "Eataly", "type": "food", "items": ["Gelato", "Croissant", "Colored pasta"] },
+        { "text": "Times Square", "type": "place" },
+        { "text": "Cat café (Kotoro?)", "type": "activity", "uncertain": true },
+        { "text": "Muji", "type": "shop" },
+        { "text": "85°C Bakery", "type": "food", "items": ["Pastry", "Milk tea with boba"] },
+        { "text": "Chill at apartment", "type": "activity" },
+        { "text": "Grocery store", "type": "shop" },
+        { "text": "Pick up Joseph", "type": "activity" },
+        { "text": "Playground", "type": "place", "uncertain": true },
+        { "text": "Pho pickup", "type": "food" },
+        { "text": "Dinner at the apartment", "type": "food" },
+        { "text": "Solo ride to bookstore", "type": "travel", "who": ["Noah"] },
+        { "text": "Three Lives & Co.", "type": "shop" },
+        { "text": "Solo walk around 7th Ave", "type": "activity", "who": ["Noah"] },
+        { "text": "Meet up with Ryan at bookstore", "type": "activity" },
+        { "text": "Columbus Circle", "type": "place" },
+        { "text": "Columbus Circle mall", "type": "shop", "items": ["Williams Sonoma"] },
+        { "text": "Central Park", "type": "place", "items": ["Rock scaling", "Bethesda Fountain", "4 silly rats"] },
+        { "text": "The Odyssey", "type": "activity" },
+        { "text": "Make brown butter cookie dough", "type": "food" }
+      ]
+    },
+    {
+      "date": "2026-11-26",
+      "label": "Thursday",
+      "title": "Thanksgiving",
+      "steps": null,
+      "pages": ["03-wed-thu-recipe.jpg", "04-thu-washington-sq.jpg"],
+      "entries": [
+        { "text": "Homemade French toast", "type": "food" },
+        { "text": "Fort Tryon Park", "type": "place", "items": ["Rock scaling", "The Cloisters"] },
+        { "text": "Kuro Kirin Café", "type": "food", "items": ["Cranberry scone", "Cardamom bun"] },
+        { "text": "Penn Station", "type": "travel" },
+        { "text": "High Line", "type": "place" },
+        { "text": "Hudson Yards", "type": "place" },
+        { "text": "P.Q. (Le Pain Quotidien?)", "type": "food", "uncertain": true },
+        { "text": "Ryan gets mango smoothie", "type": "food", "who": ["Ryan"] },
+        { "text": "Thanksgiving spread: tacos", "type": "food" },
+        { "text": "Bev camera lessons", "type": "activity", "uncertain": true },
+        { "text": "Oculus building", "type": "place" },
+        { "text": "Eataly", "type": "food", "items": ["Gelato", "Olive oil", "Bread"] },
+        { "text": "World Trade Center Memorial", "type": "place", "note": "Super rainy" },
+        { "text": "Grand Central Terminal", "type": "place", "items": ["Whispering wall"] },
+        { "text": "Olive oil tasting", "type": "food" },
+        { "text": "The Odyssey", "type": "activity" }
+      ]
+    },
+    {
+      "date": "2026-11-27",
+      "label": "Friday",
+      "title": "Queens, Downtown and Brooklyn",
+      "steps": null,
+      "pages": ["05-fri.jpg", "06-brooklyn.jpg"],
+      "entries": [
+        { "text": "Liberty Bagels", "type": "food", "who": ["Noah"], "note": "Solo", "items": ["2× everything"] },
+        { "text": "Flushing Meadows Park", "type": "place", "who": ["Noah"], "items": ["Unisphere", "Subway ride"] },
+        { "text": "Hall of Science", "type": "place", "who": ["Ryan", "Joseph", "Christina"] },
+        { "text": "Angel Indian Restaurant", "type": "food" },
+        { "text": "K and L Deli", "type": "food", "items": ["Lemonade (Ryan)", "Croissant (Joseph)"] },
+        { "text": "Three Lives & Co.", "type": "shop", "who": ["Noah"], "note": "Solo" },
+        { "text": "Chelsea Market", "type": "place", "who": ["Noah"], "note": "Solo" },
+        { "text": "Amy's Bread", "type": "food", "items": ["Potato rolls", "Sourdough, big and mini"] },
+        { "text": "Deliver goods to Three Lives & Co.", "type": "activity" },
+        { "text": "The Oculus", "type": "place" },
+        { "text": "$1 print from The Little Shop in NYC", "type": "shop" },
+        { "text": "Walk around Wall Street", "type": "place" },
+        { "text": "The Elevated Acre", "type": "place", "note": "Rooftop park" },
+        { "text": "The Oculus", "type": "place" },
+        { "text": "Moleskine", "type": "shop" },
+        { "text": "Apple", "type": "shop" },
+        { "text": "L'Occitane", "type": "shop" },
+        { "text": "Take wrong train into Brooklyn", "type": "travel", "uncertain_date": true },
+        { "text": "Meet Ryan at Three Lives & Co.", "type": "activity", "uncertain_date": true },
+        { "text": "Aesop store", "type": "shop", "uncertain_date": true },
+        { "text": "Mykta frozen yogurt", "type": "food", "uncertain": true, "uncertain_date": true }
+      ]
+    }
+  ],
+  "extras": {
+    "wishlist": {
+      "title": "Stores I want to visit",
+      "page": "02-wed-map.jpg",
+      "items": [
+        { "text": "Aesop", "done": true },
+        { "text": "L'Occitane", "done": true },
+        { "text": "Kinto", "done": false }
+      ]
+    },
+    "recipe": {
+      "title": "Chocolate Chip Cookies",
+      "page": "03-wed-thu-recipe.jpg",
+      "bake": "350°F, 10–11 minutes",
+      "tip": "For better quality, refrigerate 12–24 hr",
+      "ingredients": [
+        "1 cup butter (browned = better)",
+        "1½ cups packed brown sugar",
+        "½ cup sugar",
+        "2 eggs",
+        "2 tsp vanilla",
+        "3⅓ cups AP flour (?)",
+        "1 tsp baking soda",
+        "Pinch of salt",
+        "1½ cups chocolate chips (?)"
+      ]
+    },
+    "keepsakes": [
+      { "text": "Three Lives & Company bookmark — Booksellers, 1978, Greenwich Village", "page": "03-wed-thu-recipe.jpg" }
+    ],
+    "sketches": [
+      { "text": "Map: Manhattan ↔ Queens, distances 0.7 / 0.5", "page": "02-wed-map.jpg" },
+      { "text": "Penn Station ceiling", "page": "03-wed-thu-recipe.jpg" },
+      { "text": "Washington Square Park Arch", "page": "04-thu-washington-sq.jpg" },
+      { "text": "Moleskine notebook and pencil", "page": "04-thu-washington-sq.jpg" },
+      { "text": "Hilltop with houses over water, and a globe", "page": "05-fri.jpg" },
+      { "text": "Leaf / feather (partial)", "page": "06-brooklyn.jpg" }
+    ]
+  }
+}
