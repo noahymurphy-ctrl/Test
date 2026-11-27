@@ -36,7 +36,7 @@ Noah and Ryan separate.
 - Little Island
 - Penn Station: Moleskine notebooks
 - Chelsea Market: Amy's Bread — sourdough chocolate bread twist; hot chocolate
-- Mykta [?] froyo
+- Myka froyo
 - Washington Square Park
 
 **Ryan**
@@ -47,7 +47,7 @@ Noah and Ryan separate.
 **Together**
 - Eataly — gelato, croissant, colored pasta
 - Visit Times Square
-- Cat café (Kotoro [?])
+- Kokoro cat café
 - Muji
 - 85°C Bakery — pastry, milk tea w/ boba
 - Chill at apartment
@@ -66,7 +66,7 @@ Noah and Ryan separate.
 - The Odyssey
 - Make brown butter cookie dough
 
-## Thursday, Nov 26 — Thanksgiving
+## Thursday, Nov 26 — Thanksgiving · *12,957 steps*
 *Source: `03-wed-thu-recipe.jpg`, `04-thu-washington-sq.jpg`*
 
 - Homemade French toast
@@ -75,10 +75,10 @@ Noah and Ryan separate.
 - Penn Station
 - High Line
 - Hudson Yards
-- P.Q. (Le Pain Quotidien [?])
+- PiQ
 - Ryan gets mango smoothie
 - Thanksgiving spread: tacos
-- Bev [?] camera lessons
+- Camera lessons
 - Oculus building
 - Eataly — gelato, olive oil, bread
 - World Trade Center Memorial (super rainy)
@@ -86,7 +86,7 @@ Noah and Ryan separate.
 - Olive oil tasting
 - The Odyssey
 
-## Friday, Nov 27
+## Friday, Nov 27 · *27,717 steps (as of 6:34 PM)*
 *Source: `05-fri.jpg`, `06-brooklyn.jpg`*
 
 - Solo: Liberty Bagels — 2× everything
@@ -106,10 +106,10 @@ Noah and Ryan separate.
 - Moleskine
 - Apple
 - L'Occitane
-- Take wrong train into Brooklyn *(next page, undated — assumed Friday)*
+- Take wrong train into Brooklyn
 - Meet Ryan at Three Lives & Co.
 - Aesop store
-- Mykta [?] frozen yogurt
+- Myka frozen yogurt
 
 ---
 
@@ -119,17 +119,6 @@ Noah and Ryan separate.
 - Aesop ✓
 - L'Occitane ✓
 - Kinto
-
-**Chocolate chip cookies** *(`03-wed-thu-recipe.jpg`)* — 350°F, 10–11 min. For better quality, refrigerate dough 12–24 hr.
-- 1 cup butter (browned = better)
-- 1½ cups packed brown sugar
-- ½ cup sugar
-- 2 eggs
-- 2 tsp vanilla
-- 3⅓ [?] cups AP flour
-- 1 tsp baking soda
-- Pinch of salt
-- 1½ [?] cups chocolate chips (line cut off)
 
 **Keepsakes & sketches**
 - Three Lives & Company bookmark, pasted in — "Booksellers, 1978, Greenwich Village, New York" (`03`)
@@ -141,11 +130,5 @@ Noah and Ryan separate.
 - Sketch: leaf / feather, partly visible (`06`)
 
 ## Open questions
-1. "Mykta" froyo — correct name?
-2. Cat café name — "Kotoro"?
-3. "P.Q." — Le Pain Quotidien?
-4. "Bev camera lessons" — whose name?
-5. Wednesday's step count (32,454) appears after the evening entries — does the bookstore → Central Park → Odyssey → cookie dough block belong to Wednesday?
-6. Brooklyn page (wrong train, Aesop, froyo) — Friday, or a later day?
-7. "The Odyssey" appears Wed and Thu — the movie both times?
-8. Recipe: flour and chocolate-chip amounts.
+- "Playground?" (Wed) — the ? is in the notebook; keep as is?
+- "The Odyssey" appears Wed and Thu — the movie both times?
