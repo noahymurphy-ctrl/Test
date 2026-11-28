@@ -70,7 +70,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .num { font-variant-numeric: tabular-nums; }
 
 /* ---------- top bar ---------- */
-.bar { position: sticky; top: 0; z-index: 40; backdrop-filter: blur(16px) saturate(1.2); -webkit-backdrop-filter: blur(16px) saturate(1.2);
+.bar { position: sticky; top: 0; z-index: 40;
   background: color-mix(in srgb, var(--paper) 80%, transparent); border-bottom: 1px solid transparent; transition: border-color .3s; }
 .bar.scrolled { border-bottom-color: transparent; box-shadow: 0 1px 0 var(--line); }
 .bar .wrap { display: flex; align-items: center; justify-content: space-between; height: 48px; padding-top: env(safe-area-inset-top); }
@@ -89,8 +89,17 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .hero .wrap { display: grid; grid-template-columns: 1.15fr .85fr; gap: clamp(28px, 5vw, 80px); align-items: center; }
 .title { font-family: var(--serif); font-weight: 400; font-size: clamp(84px, 11.5vw, 172px); line-height: .8; letter-spacing: -.055em; margin: 18px 0 0 -.04em; white-space: nowrap; }
 .title .w { display: inline-block; }
-.title .l { display: inline-block; opacity: 0; transform: translateY(.3em); animation: rise 1s var(--ease) forwards; }
+.title .l { display: inline-block; opacity: 0; transform: translate3d(0,.3em,0); }
+html.ready .title .l { animation: rise 1s var(--ease) forwards; }
+.hero .meta, .lede, .stat { opacity: 0; }
+html.ready .hero .meta, html.ready .lede, html.ready .stat { animation: rise .9s var(--ease) both; }
+html.ready .hero .meta { animation-delay: .05s; }
+html.ready .lede { animation-delay: .55s; }
+html.ready .stat:nth-child(1) { animation-delay: .7s; } html.ready .stat:nth-child(2) { animation-delay: .76s; }
+html.ready .stat:nth-child(3) { animation-delay: .82s; } html.ready .stat:nth-child(4) { animation-delay: .88s; }
+html.ready .stat { transform: translate3d(0,10px,0); }
 @keyframes rise { to { opacity: 1; transform: none; } }
+.hero .meta { transform: none; }
 .lede { font-size: clamp(17px, 1.6vw, 19px); line-height: 1.5; color: var(--ink-2); margin: 26px 0 0; max-width: 26em; }
 .stats { display: flex; gap: clamp(24px, 4vw, 48px); margin-top: 36px; flex-wrap: wrap; }
 .stat b { display: block; font-size: clamp(24px, 2.6vw, 30px); font-weight: 500; line-height: 1; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
@@ -98,8 +107,8 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 @media (max-width: 860px) { .hero .wrap { grid-template-columns: 1fr; } .deck { width: min(100% - 28px, 440px); margin-top: 8px; } }
 
 .deck { isolation: isolate; position: relative; aspect-ratio: 4 / 5; width: min(100%, 430px); justify-self: center; touch-action: pan-y; }
-.deck .card { position: absolute; inset: 0; margin: 0; border-radius: 10px; overflow: hidden; background: var(--card); box-shadow: var(--shadow);
-  cursor: grab; will-change: transform, opacity; backface-visibility: hidden; -webkit-user-select: none; user-select: none; }
+.deck .card { position: absolute; inset: 0; margin: 0; border-radius: 10px; overflow: hidden; background: var(--card); box-shadow: 0 1px 2px rgba(20,20,19,.08), 0 8px 24px rgba(20,20,19,.10);
+  cursor: grab; opacity: 0; visibility: hidden; backface-visibility: hidden; -webkit-user-select: none; user-select: none; }
 .deck.dragging .card { cursor: grabbing; }
 .deck .card img { width: 100%; height: 100%; object-fit: cover; user-select: none; -webkit-user-drag: none; pointer-events: none; }
 .deck .card figcaption { position: absolute; left: 0; right: 0; bottom: 0; padding: 48px 16px 14px; color: #f6f2ea; font-size: 13px; font-weight: 500;
@@ -449,22 +458,19 @@ title.innerHTML = `<span class="w">${sp('New')}</span> <span class="w">${sp('Yor
 title.querySelectorAll('.l').forEach((l, i) => l.style.animationDelay = `${120 + i * 55}ms`);
 
 $('#stats').innerHTML = [[T.days.length, 'days'], [T.places.length, 'places'], [T.totals.steps, 'steps'], [photos.length, 'photos']]
-  .map(([v, k]) => `<div class="stat"><b data-v="${v}">0</b><span class="meta">${k}</span></div>`).join('');
-const countUp = el => {
-  const v = +el.dataset.v, t0 = performance.now(), dur = reduce ? 1 : 1400;
-  const tick = t => { const k = Math.min(1, (t - t0) / dur); el.textContent = n(Math.round(v * (1 - Math.pow(1 - k, 4)))); if (k < 1) requestAnimationFrame(tick); };
-  requestAnimationFrame(tick);
-};
-setTimeout(() => document.querySelectorAll('#stats b').forEach(countUp), 500);
+  .map(([v, k]) => `<div class="stat"><b>${n(v)}</b><span class="meta">${k}</span></div>`).join('');
+// start the intro once the Garamond is in, so the headline never swaps fonts mid-animation
+const fontsIn = Promise.race([document.fonts ? document.fonts.load('400 120px "EB Garamond"').then(() => document.fonts.ready) : Promise.resolve(), new Promise(r => setTimeout(r, 1500))]);
+fontsIn.then(() => requestAnimationFrame(() => root.classList.add('ready')));
 
 const deckIds = ['0927', '0814', '0937', '0748', '0773', '0932', '0868', '5764', '0821', '0750'];
 // photo stack: every card is a small spring, so drags, throws and the shuffle all glide
 const deck = $('#deck');
 const cards = deckIds.map(id => photos.find(p => p.id === id)).filter(Boolean).map((p, i) => {
   const el = h('figure', { class: 'card' });
-  el.innerHTML = `<img src="${img(p.id)}" alt="${esc(p.caption)}" decoding="async" draggable="false"><figcaption><span>${esc(p.place)}</span><span>${SHORT[p.date]} ${fmtTime(p.time)}</span></figcaption>`;
+  el.innerHTML = `<img ${i < 3 ? 'src' : 'data-src'}="img/m/${p.id}.jpg" alt="${esc(p.caption)}" decoding="async" draggable="false"><figcaption><span>${esc(p.place)}</span><span>${SHORT[p.date]} ${fmtTime(p.time)}</span></figcaption>`;
   deck.appendChild(el);
-  return { el, x: 0, y: 28, r: 0, s: .96, o: 0, vx: 0, vy: 0, vr: 0, vs: 0, vo: 0, t: null };
+  return { el, x: 0, y: 28, r: 0, s: .96, o: 0, vx: 0, vy: 0, vr: 0, vs: 0, vo: 0, t: null, vis: false };
 });
 const TILT = [-.8, 3, -4.5, 5.5, -6.5];
 const pose = k => k > 4 ? { x: 30, y: -25, r: -6.5, s: .85, o: 0 } : { x: k * 6, y: k * -5, r: TILT[k], s: 1 - k * .03, o: 1 };
@@ -501,6 +507,8 @@ const deckTick = now => {
     }
     c.el.style.transform = `translate3d(${c.x.toFixed(2)}px,${c.y.toFixed(2)}px,0) rotate(${c.r.toFixed(3)}deg) scale(${c.s.toFixed(4)})`;
     c.el.style.opacity = Math.max(0, Math.min(1, c.o)).toFixed(3);
+    const vis = c.o > .01;
+    if (vis !== c.vis) { c.vis = vis; c.el.style.visibility = vis ? 'visible' : 'hidden'; c.el.style.willChange = vis ? 'transform, opacity' : 'auto'; }
   }
   if (flying && Math.abs(flying.x) > dw() * 1.15) { recycle(); moving = true; }
   deckRaf = moving || dragging ? requestAnimationFrame(deckTick) : 0;
@@ -546,7 +554,13 @@ deck.addEventListener('pointerup', e => release(e, false));
 deck.addEventListener('pointercancel', e => release(e, true));
 deck.addEventListener('keydown', e => { if (e.key === 'ArrowRight' || e.key === 'Enter' || e.key === ' ') { e.preventDefault(); throwTop(1); } if (e.key === 'ArrowLeft') throwTop(-1); });
 deck.tabIndex = 0;
-requestAnimationFrame(() => { cards.forEach((c, i) => { const p = pose(i); c.x = p.x; c.y = p.y + 28 + i * 4; c.r = p.r; }); setTimeout(kick, 250); });
+// the stack settles in after the headline, once its first photos are decoded; the rest load when the page is idle
+cards.forEach((c, i) => { const p = pose(i); c.x = p.x; c.y = p.y + 36 + i * 6; c.r = p.r; c.s = p.s * .97; });
+const firstDecoded = Promise.race([Promise.all(cards.slice(0, 3).map(c => c.el.querySelector('img').decode().catch(() => {}))), new Promise(r => setTimeout(r, 2500))]);
+Promise.all([fontsIn, firstDecoded]).then(() => setTimeout(kick, 350));
+const loadRest = () => cards.slice(3).forEach(c => { const im = c.el.querySelector('img'); if (im.dataset.src) { im.src = im.dataset.src; delete im.dataset.src; } });
+addEventListener('load', () => (window.requestIdleCallback || (f => setTimeout(f, 1200)))(loadRest, { timeout: 3000 }));
+deck.addEventListener('pointerdown', loadRest, { once: true });
 deck.appendChild(h('div', { class: 'deck-hint meta' }, 'Tap or swipe'));
 
 /* ---------- lightbox ---------- */

@@ -29,6 +29,8 @@ def project(lon, lat):
 
 
 os.makedirs(os.path.join(OUT, 'img', 's'), exist_ok=True)
+# photos in the hero stack get a lighter 1100px copy so the first screen decodes fast
+DECK = ['0927', '0814', '0937', '0748', '0773', '0932', '0868', '5764', '0821', '0750']
 keep = set()
 photos = []
 for p in trip['photos']:
@@ -41,6 +43,10 @@ for p in trip['photos']:
     im = Image.open(src)
     im.thumbnail((720, 720), Image.LANCZOS)
     im.save(small, quality=74, optimize=True, progressive=True)
+    if p['id'] in DECK:
+        mid = Image.open(src); mid.thumbnail((1100, 1100), Image.LANCZOS)
+        os.makedirs(os.path.join(OUT, 'img', 'm'), exist_ok=True)
+        mid.save(os.path.join(OUT, 'img', 'm', f"{p['id']}.jpg"), quality=80, optimize=True, progressive=True)
     keep.add(f"{p['id']}.jpg")
     photos.append({k: p[k] for k in ('id', 'date', 'time', 'place', 'caption', 'w', 'h', 'placeId')
                    if k in p} | ({'exif': p['exif']} if p.get('exif') else {}))
