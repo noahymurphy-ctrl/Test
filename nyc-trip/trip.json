@@ -582,7 +582,9 @@
       "place": "Flying in to JFK",
       "caption": "First look at Manhattan from the plane window",
       "w": 1200,
-      "h": 1600
+      "h": 1600,
+      "featured": true,
+      "placeId": "jfk"
     },
     {
       "id": "0737",
@@ -612,7 +614,9 @@
       "place": "Taiwanese dinner",
       "caption": "Scallion pancake and beef stew",
       "w": 1200,
-      "h": 1600
+      "h": 1600,
+      "featured": true,
+      "placeId": "elmhurst"
     },
     {
       "id": "0741",
@@ -622,7 +626,9 @@
       "place": "Long Island City waterfront",
       "caption": "Midtown under red park lights",
       "w": 1600,
-      "h": 1200
+      "h": 1200,
+      "featured": true,
+      "placeId": "gantry"
     },
     {
       "id": "0742",
@@ -675,7 +681,9 @@
       "h": 1600,
       "framed": true,
       "exif": "ISO 1250 · ƒ/1.8 · 1/15s · 48mm",
-      "approxTime": true
+      "approxTime": true,
+      "featured": true,
+      "placeId": "gantry"
     },
     {
       "id": "0746",
@@ -685,7 +693,9 @@
       "place": "Long Island City waterfront",
       "caption": "Skyline in motion",
       "w": 1600,
-      "h": 1200
+      "h": 1200,
+      "featured": true,
+      "placeId": "gantry"
     },
     {
       "id": "0747",
@@ -705,7 +715,9 @@
       "place": "The apartment",
       "caption": "Dawn and the moon from the window",
       "w": 1200,
-      "h": 1600
+      "h": 1600,
+      "featured": true,
+      "placeId": "home"
     },
     {
       "id": "0750",
@@ -715,7 +727,9 @@
       "place": "Apollo Bagels",
       "caption": "World’s Best Orange Juice",
       "w": 1200,
-      "h": 1600
+      "h": 1600,
+      "featured": true,
+      "placeId": "apollo"
     },
     {
       "id": "0751",
@@ -725,7 +739,9 @@
       "place": "Apollo Bagels",
       "caption": "Bagel break",
       "w": 1200,
-      "h": 1600
+      "h": 1600,
+      "featured": true,
+      "placeId": "apollo"
     },
     {
       "id": "0752",
@@ -768,7 +784,9 @@
       "h": 1600,
       "framed": true,
       "exif": "ISO 100 · ƒ/1.8 · 1/632s · 24mm",
-      "approxTime": true
+      "approxTime": true,
+      "featured": true,
+      "placeId": "penn"
     },
     {
       "id": "0755",
@@ -798,7 +816,9 @@
       "place": "Little Island",
       "caption": "Grasses, autumn trees and Jersey City",
       "w": 1600,
-      "h": 1200
+      "h": 1200,
+      "featured": true,
+      "placeId": "little"
     },
     {
       "id": "0758",
@@ -808,7 +828,9 @@
       "place": "Chelsea Market",
       "caption": "Amy’s Bread",
       "w": 1200,
-      "h": 1600
+      "h": 1600,
+      "featured": true,
+      "placeId": "chelsea"
     },
     {
       "id": "0759",
@@ -848,7 +870,9 @@
       "place": "Washington Square Park",
       "caption": "Under a grey sky",
       "w": 1200,
-      "h": 1600
+      "h": 1600,
+      "featured": true,
+      "placeId": "wsp"
     },
     {
       "id": "0764",
@@ -878,7 +902,9 @@
       "place": "Greenwich Village",
       "caption": "Waiting to cross",
       "w": 1200,
-      "h": 1600
+      "h": 1600,
+      "featured": true,
+      "placeId": "wsp"
     },
     {
       "id": "0767",
@@ -898,7 +924,9 @@
       "place": "Myka",
       "caption": "Froyo with all the toppings",
       "w": 1200,
-      "h": 1600
+      "h": 1600,
+      "featured": true,
+      "placeId": "myka"
     },
     {
       "id": "0770",
@@ -908,7 +936,9 @@
       "place": "Times Square",
       "caption": "Times Square at midday",
       "w": 1200,
-      "h": 1600
+      "h": 1600,
+      "featured": true,
+      "placeId": "times"
     },
     {
       "id": "0772",
@@ -928,7 +958,9 @@
       "place": "Kokoro Cat Café",
       "caption": "A cat rides along",
       "w": 1200,
-      "h": 1600
+      "h": 1600,
+      "featured": true,
+      "placeId": "kokoro"
     },
     {
       "id": "0774",
@@ -978,7 +1010,9 @@
       "place": "Kokoro Cat Café",
       "caption": "Black cat, white flowers",
       "w": 1200,
-      "h": 1600
+      "h": 1600,
+      "featured": true,
+      "placeId": "kokoro"
     },
     {
       "id": "0780",
@@ -986,9 +1020,11 @@
       "date": "2026-11-25",
       "time": "16:04",
       "place": "The playground",
-      "caption": "Playground",
+      "caption": "The playground",
       "w": 1200,
-      "h": 1600
+      "h": 1600,
+      "featured": true,
+      "placeId": "home"
     },
     {
       "id": "0781",
@@ -1018,7 +1054,9 @@
       "place": "Seventh Avenue",
       "caption": "Streetlights on Seventh",
       "w": 1200,
-      "h": 1600
+      "h": 1600,
+      "featured": true,
+      "placeId": "wvillage"
     },
     {
       "id": "0784",
@@ -1058,7 +1096,9 @@
       "place": "Central Park",
       "caption": "Central Park South",
       "w": 1200,
-      "h": 1600
+      "h": 1600,
+      "featured": true,
+      "placeId": "cpark"
     },
     {
       "id": "0788",
@@ -1148,7 +1188,9 @@
       "place": "Fort Tryon Park",
       "caption": "The golden tree",
       "w": 1200,
-      "h": 1600
+      "h": 1600,
+      "featured": true,
+      "placeId": "tryon"
     },
     {
       "id": "0804",
@@ -1186,9 +1228,11 @@
       "date": "2026-11-26",
       "time": "13:18",
       "place": "Uptown",
-      "caption": "Water tower",
+      "caption": "Water tower out the window",
       "w": 1200,
-      "h": 1600
+      "h": 1600,
+      "featured": true,
+      "placeId": "home"
     },
     {
       "id": "0809",
@@ -1228,7 +1272,9 @@
       "place": "The Oculus",
       "caption": "The Oculus floor",
       "w": 1200,
-      "h": 1600
+      "h": 1600,
+      "featured": true,
+      "placeId": "wtc"
     },
     {
       "id": "0814",
@@ -1238,7 +1284,9 @@
       "place": "World Trade Center",
       "caption": "One World Trade in the fog",
       "w": 1200,
-      "h": 1600
+      "h": 1600,
+      "featured": true,
+      "placeId": "wtc"
     },
     {
       "id": "0815",
@@ -1248,7 +1296,9 @@
       "place": "World Trade Center",
       "caption": "The memorial pool, super rainy",
       "w": 1200,
-      "h": 1600
+      "h": 1600,
+      "featured": true,
+      "placeId": "wtc"
     },
     {
       "id": "0816",
@@ -1301,7 +1351,9 @@
       "h": 1600,
       "framed": true,
       "exif": "ISO 1000 · ƒ/1.8 · 1/30s · 24mm",
-      "approxTime": true
+      "approxTime": true,
+      "featured": true,
+      "placeId": "wtc"
     },
     {
       "id": "0821",
@@ -1311,7 +1363,9 @@
       "place": "Grand Central Terminal",
       "caption": "The main concourse",
       "w": 1200,
-      "h": 1600
+      "h": 1600,
+      "featured": true,
+      "placeId": "gct"
     },
     {
       "id": "0823",
@@ -1359,9 +1413,11 @@
       "date": "2026-11-26",
       "time": "22:06",
       "place": "The apartment",
-      "caption": "Sketchbook and pencils",
+      "caption": "Sketching the arch",
       "w": 1600,
-      "h": 1200
+      "h": 1200,
+      "featured": true,
+      "placeId": "home"
     },
     {
       "id": "0830",
@@ -1379,9 +1435,11 @@
       "date": "2026-11-27",
       "time": "08:03",
       "place": "Liberty Bagels",
-      "caption": "Rainbow bagels",
+      "caption": "Liberty Bagels — rainbow bagels",
       "w": 1200,
-      "h": 1600
+      "h": 1600,
+      "featured": true,
+      "placeId": "home"
     },
     {
       "id": "0832",
@@ -1411,7 +1469,9 @@
       "place": "The 7 train",
       "caption": "Riding the 7",
       "w": 1200,
-      "h": 1600
+      "h": 1600,
+      "featured": true,
+      "placeId": "willets"
     },
     {
       "id": "0839",
@@ -1451,7 +1511,9 @@
       "place": "Flushing Meadows Corona Park",
       "caption": "The Unisphere",
       "w": 1200,
-      "h": 1600
+      "h": 1600,
+      "featured": true,
+      "placeId": "fmcp"
     },
     {
       "id": "0843",
@@ -1521,7 +1583,9 @@
       "place": "Mets–Willets Point",
       "caption": "Platform pigeon",
       "w": 1200,
-      "h": 1600
+      "h": 1600,
+      "featured": true,
+      "placeId": "willets"
     },
     {
       "id": "5764",
@@ -1532,7 +1596,9 @@
       "caption": "Giant pigeon",
       "w": 1200,
       "h": 1600,
-      "approxTime": true
+      "approxTime": true,
+      "featured": true,
+      "placeId": "hos"
     },
     {
       "id": "0851",
@@ -1572,7 +1638,9 @@
       "place": "Mets–Willets Point",
       "caption": "Train in a hurry",
       "w": 1200,
-      "h": 1600
+      "h": 1600,
+      "featured": true,
+      "placeId": "willets"
     },
     {
       "id": "0856",
@@ -1622,7 +1690,9 @@
       "place": "West Village",
       "caption": "Brick and rain",
       "w": 1200,
-      "h": 1600
+      "h": 1600,
+      "featured": true,
+      "placeId": "wvillage"
     },
     {
       "id": "0865",
@@ -1662,7 +1732,9 @@
       "place": "The Elevated Acre",
       "caption": "East River and the Brooklyn Bridge",
       "w": 1600,
-      "h": 1200
+      "h": 1200,
+      "featured": true,
+      "placeId": "eacre"
     },
     {
       "id": "0869",
@@ -1682,7 +1754,9 @@
       "place": "The Elevated Acre",
       "caption": "A strip of yellow sky",
       "w": 1600,
-      "h": 1200
+      "h": 1200,
+      "featured": true,
+      "placeId": "eacre"
     },
     {
       "id": "0871",
@@ -1742,7 +1816,9 @@
       "place": "The Oculus",
       "caption": "Oculus wings in the rain",
       "w": 1200,
-      "h": 1600
+      "h": 1600,
+      "featured": true,
+      "placeId": "wtc"
     },
     {
       "id": "0877",
@@ -1762,7 +1838,9 @@
       "place": "Three Lives & Co.",
       "caption": "Three Lives & Co.",
       "w": 1200,
-      "h": 1600
+      "h": 1600,
+      "featured": true,
+      "placeId": "threelives"
     },
     {
       "id": "0879",
@@ -1780,9 +1858,11 @@
       "date": "2026-11-27",
       "time": "18:01",
       "place": "The apartment",
-      "caption": "The loaf",
+      "caption": "Amy’s Bread sourdough, home",
       "w": 1600,
-      "h": 1200
+      "h": 1200,
+      "featured": true,
+      "placeId": "home"
     },
     {
       "id": "0881",
@@ -1797,5 +1877,298 @@
   ],
   "video": {
     "note": "IMG_0807.MOV (39 MB, Wed Nov 25) is in the Drive folder; not imported yet"
+  },
+  "places": [
+    {
+      "id": "jfk",
+      "name": "JFK Airport",
+      "sub": "Where it started",
+      "lat": 40.6413,
+      "lon": -73.7781,
+      "borough": "Queens"
+    },
+    {
+      "id": "home",
+      "name": "Home base",
+      "sub": "Jackson Heights",
+      "lat": 40.7505,
+      "lon": -73.884,
+      "borough": "Queens"
+    },
+    {
+      "id": "elmhurst",
+      "name": "Taiwanese dinner",
+      "sub": "Elmhurst",
+      "lat": 40.7405,
+      "lon": -73.8794,
+      "borough": "Queens"
+    },
+    {
+      "id": "gantry",
+      "name": "Long Island City waterfront",
+      "sub": "Gantry Plaza",
+      "lat": 40.7454,
+      "lon": -73.958,
+      "borough": "Queens"
+    },
+    {
+      "id": "bryant",
+      "name": "Bryant Park",
+      "sub": "",
+      "lat": 40.7536,
+      "lon": -73.9832,
+      "borough": "Manhattan"
+    },
+    {
+      "id": "rock",
+      "name": "Rockefeller Center",
+      "sub": "The big tree, the Nintendo Store",
+      "lat": 40.7587,
+      "lon": -73.9787,
+      "borough": "Manhattan"
+    },
+    {
+      "id": "apollo",
+      "name": "Apollo Bagels",
+      "sub": "",
+      "lat": 40.752,
+      "lon": -73.9912,
+      "borough": "Manhattan"
+    },
+    {
+      "id": "penn",
+      "name": "Penn Station",
+      "sub": "Moleskine notebooks",
+      "lat": 40.7506,
+      "lon": -73.9935,
+      "borough": "Manhattan"
+    },
+    {
+      "id": "highline",
+      "name": "The High Line",
+      "sub": "",
+      "lat": 40.748,
+      "lon": -74.0048,
+      "borough": "Manhattan"
+    },
+    {
+      "id": "little",
+      "name": "Little Island",
+      "sub": "",
+      "lat": 40.742,
+      "lon": -74.0103,
+      "borough": "Manhattan"
+    },
+    {
+      "id": "chelsea",
+      "name": "Chelsea Market",
+      "sub": "Amy’s Bread",
+      "lat": 40.7424,
+      "lon": -74.0061,
+      "borough": "Manhattan"
+    },
+    {
+      "id": "wsp",
+      "name": "Washington Square Park",
+      "sub": "And the Village around it",
+      "lat": 40.7308,
+      "lon": -73.9973,
+      "borough": "Manhattan"
+    },
+    {
+      "id": "myka",
+      "name": "Myka",
+      "sub": "Frozen yogurt",
+      "lat": 40.7348,
+      "lon": -73.9889,
+      "borough": "Manhattan"
+    },
+    {
+      "id": "eataly",
+      "name": "Eataly Flatiron",
+      "sub": "Gelato, croissant, colored pasta",
+      "lat": 40.7423,
+      "lon": -73.9897,
+      "borough": "Manhattan"
+    },
+    {
+      "id": "times",
+      "name": "Times Square",
+      "sub": "",
+      "lat": 40.758,
+      "lon": -73.9855,
+      "borough": "Manhattan"
+    },
+    {
+      "id": "kokoro",
+      "name": "Kokoro Cat Café",
+      "sub": "Flushing",
+      "lat": 40.7598,
+      "lon": -73.8344,
+      "borough": "Queens"
+    },
+    {
+      "id": "wvillage",
+      "name": "West Village",
+      "sub": "Seventh Avenue, brick and rain",
+      "lat": 40.734,
+      "lon": -74.002,
+      "borough": "Manhattan"
+    },
+    {
+      "id": "threelives",
+      "name": "Three Lives & Co.",
+      "sub": "The bookstore",
+      "lat": 40.7351,
+      "lon": -74.0006,
+      "borough": "Manhattan"
+    },
+    {
+      "id": "columbus",
+      "name": "Columbus Circle",
+      "sub": "Williams Sonoma",
+      "lat": 40.7681,
+      "lon": -73.9819,
+      "borough": "Manhattan"
+    },
+    {
+      "id": "cpark",
+      "name": "Central Park",
+      "sub": "Rock scaling, Bethesda Fountain, 4 silly rats",
+      "lat": 40.769,
+      "lon": -73.974,
+      "borough": "Manhattan"
+    },
+    {
+      "id": "tryon",
+      "name": "Fort Tryon Park",
+      "sub": "Rock scaling, The Cloisters",
+      "lat": 40.8627,
+      "lon": -73.933,
+      "borough": "Manhattan"
+    },
+    {
+      "id": "hudson",
+      "name": "Hudson Yards",
+      "sub": "",
+      "lat": 40.7538,
+      "lon": -74.0021,
+      "borough": "Manhattan"
+    },
+    {
+      "id": "wtc",
+      "name": "World Trade Center",
+      "sub": "The Oculus, the 9/11 Memorial, Eataly",
+      "lat": 40.7118,
+      "lon": -74.0122,
+      "borough": "Manhattan"
+    },
+    {
+      "id": "gct",
+      "name": "Grand Central Terminal",
+      "sub": "The whispering wall",
+      "lat": 40.7527,
+      "lon": -73.9772,
+      "borough": "Manhattan"
+    },
+    {
+      "id": "fmcp",
+      "name": "Flushing Meadows",
+      "sub": "The Unisphere",
+      "lat": 40.7466,
+      "lon": -73.8448,
+      "borough": "Queens"
+    },
+    {
+      "id": "willets",
+      "name": "Mets–Willets Point",
+      "sub": "The 7 train",
+      "lat": 40.7546,
+      "lon": -73.8456,
+      "borough": "Queens"
+    },
+    {
+      "id": "hos",
+      "name": "Hall of Science",
+      "sub": "",
+      "lat": 40.7471,
+      "lon": -73.8517,
+      "borough": "Queens"
+    },
+    {
+      "id": "wallst",
+      "name": "Wall Street",
+      "sub": "",
+      "lat": 40.7064,
+      "lon": -74.009,
+      "borough": "Manhattan"
+    },
+    {
+      "id": "eacre",
+      "name": "The Elevated Acre",
+      "sub": "Rooftop park over the East River",
+      "lat": 40.7032,
+      "lon": -74.0084,
+      "borough": "Manhattan"
+    }
+  ],
+  "routes": {
+    "2026-11-24": [
+      "jfk",
+      "home",
+      "bryant",
+      "rock",
+      "elmhurst",
+      "gantry",
+      "home"
+    ],
+    "2026-11-25": [
+      "home",
+      "apollo",
+      "penn",
+      "highline",
+      "little",
+      "chelsea",
+      "wsp",
+      "myka",
+      "eataly",
+      "times",
+      "kokoro",
+      "home",
+      "wvillage",
+      "threelives",
+      "columbus",
+      "cpark",
+      "home"
+    ],
+    "2026-11-26": [
+      "home",
+      "tryon",
+      "penn",
+      "highline",
+      "hudson",
+      "wtc",
+      "gct",
+      "home"
+    ],
+    "2026-11-27": [
+      "home",
+      "willets",
+      "fmcp",
+      "hos",
+      "willets",
+      "home",
+      "wvillage",
+      "threelives",
+      "wtc",
+      "wallst",
+      "eacre",
+      "wtc",
+      "threelives",
+      "home"
+    ]
+  },
+  "totals": {
+    "steps": 95221
   }
 }

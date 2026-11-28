@@ -1,0 +1,79 @@
+#!/usr/bin/env python3
+"""Builds the NYC trip site's data and images.
+
+Reads  nyc-trip/trip.json, nyc-trip/nyc-map.json and nyc-trip/photos/
+Writes public/nyc/data.js, public/nyc/img/<id>.jpg (1600px) and public/nyc/img/s/<id>.jpg (720px)
+
+Only photos marked "featured" in trip.json are published.
+Run: python3 scripts/build-nyc.py
+"""
+import json
+import os
+import shutil
+
+from PIL import Image
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+SRC = os.path.join(ROOT, 'nyc-trip')
+OUT = os.path.join(ROOT, 'public', 'nyc')
+
+trip = json.load(open(os.path.join(SRC, 'trip.json')))
+geo = json.load(open(os.path.join(SRC, 'nyc-map.json')))
+lon0, lat0, lon1, lat1 = geo['bbox']
+
+
+def project(lon, lat):
+    return round((lon - lon0) * geo['cos'] * geo['k'], 1), round((lat1 - lat) * geo['k'], 1)
+
+
+os.makedirs(os.path.join(OUT, 'img', 's'), exist_ok=True)
+keep = set()
+photos = []
+for p in trip['photos']:
+    if not p.get('featured'):
+        continue
+    src = os.path.join(SRC, p['file'])
+    big = os.path.join(OUT, 'img', f"{p['id']}.jpg")
+    small = os.path.join(OUT, 'img', 's', f"{p['id']}.jpg")
+    shutil.copyfile(src, big)
+    im = Image.open(src)
+    im.thumbnail((720, 720), Image.LANCZOS)
+    im.save(small, quality=74, optimize=True, progressive=True)
+    keep.add(f"{p['id']}.jpg")
+    photos.append({k: p[k] for k in ('id', 'date', 'time', 'place', 'caption', 'w', 'h', 'placeId')
+                   if k in p} | ({'exif': p['exif']} if p.get('exif') else {}))
+
+# drop images that are no longer featured
+for d in (os.path.join(OUT, 'img'), os.path.join(OUT, 'img', 's')):
+    for f in os.listdir(d):
+        if f.endswith('.jpg') and f not in keep:
+            os.remove(os.path.join(d, f))
+
+places = []
+for pl in trip['places']:
+    x, y = project(pl['lon'], pl['lat'])
+    days = [d for d, r in trip['routes'].items() if pl['id'] in r]
+    places.append({k: pl[k] for k in ('id', 'name', 'sub', 'borough')} | {'x': x, 'y': y, 'days': days})
+
+data = {
+    'title': 'New York',
+    'dates': trip['dates'],
+    'totals': trip['totals'],
+    'days': [{k: d[k] for k in ('date', 'label', 'title', 'steps', 'entries') if k in d}
+             | ({'stepsNote': d['steps_note']} if d.get('steps_note') else {}) for d in trip['days']],
+    'places': places,
+    'routes': trip['routes'],
+    'photos': photos,
+    'map': {'w': geo['w'], 'h': geo['h'], 'boroughs': geo['boroughs'],
+            'labels': [
+                {'t': 'Manhattan', 'x': project(-73.9712, 40.7831)},
+                {'t': 'Queens', 'x': project(-73.8270, 40.7180)},
+                {'t': 'Brooklyn', 'x': project(-73.9442, 40.6650)},
+                {'t': 'The Bronx', 'x': project(-73.8648, 40.8448)},
+                {'t': 'Hudson River', 'x': project(-74.0300, 40.7850), 'water': True, 'rot': -72},
+                {'t': 'East River', 'x': project(-73.9620, 40.7300), 'water': True, 'rot': -62},
+            ]},
+}
+with open(os.path.join(OUT, 'data.js'), 'w') as f:
+    f.write('window.TRIP=' + json.dumps(data, ensure_ascii=False, separators=(',', ':')) + ';\n')
+print(f'{len(photos)} photos, {len(places)} places -> public/nyc/')
