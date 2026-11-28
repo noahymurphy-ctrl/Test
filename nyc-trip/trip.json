@@ -597,6 +597,19 @@
       "h": 1600
     },
     {
+      "id": "0925",
+      "file": "photos/0925.jpg",
+      "date": "2026-11-24",
+      "time": "12:20",
+      "place": "JFK Airport",
+      "caption": "Off the plane",
+      "w": 1600,
+      "h": 1200,
+      "approxTime": true,
+      "featured": true,
+      "placeId": "jfk"
+    },
+    {
       "id": "0738",
       "file": "photos/0738.jpg",
       "date": "2026-11-24",
@@ -615,6 +628,19 @@
       "caption": "Scallion pancake and beef stew",
       "w": 1200,
       "h": 1600,
+      "featured": true,
+      "placeId": "elmhurst"
+    },
+    {
+      "id": "0931",
+      "file": "photos/0931.jpg",
+      "date": "2026-11-24",
+      "time": "19:22",
+      "place": "Taiwanese dinner",
+      "caption": "Beef noodle soup, all at once",
+      "w": 1600,
+      "h": 1200,
+      "approxTime": true,
       "featured": true,
       "placeId": "elmhurst"
     },
@@ -706,6 +732,19 @@
       "h": 1600
     },
     {
+      "id": "0928",
+      "file": "photos/0928.jpg",
+      "date": "2026-11-24",
+      "time": "21:30",
+      "place": "Home base",
+      "caption": "Trader Joe’s snack haul",
+      "w": 1200,
+      "h": 1600,
+      "approxTime": true,
+      "featured": true,
+      "placeId": "home"
+    },
+    {
       "id": "0749",
       "file": "photos/0749.jpg",
       "date": "2026-11-25",
@@ -738,6 +777,19 @@
       "caption": "Bagel break",
       "w": 1200,
       "h": 1600,
+      "featured": true,
+      "placeId": "apollo"
+    },
+    {
+      "id": "0934",
+      "file": "photos/0934.jpg",
+      "date": "2026-11-25",
+      "time": "08:45",
+      "place": "Apollo Bagels",
+      "caption": "Everything bagels",
+      "w": 1200,
+      "h": 1600,
+      "approxTime": true,
       "featured": true,
       "placeId": "apollo"
     },
@@ -795,6 +847,19 @@
       "h": 1600
     },
     {
+      "id": "0937",
+      "file": "photos/0937.jpg",
+      "date": "2026-11-25",
+      "time": "09:43",
+      "place": "Little Island",
+      "caption": "Downtown from Little Island",
+      "w": 1600,
+      "h": 1200,
+      "approxTime": true,
+      "featured": true,
+      "placeId": "little"
+    },
+    {
       "id": "0756",
       "file": "photos/0756.jpg",
       "date": "2026-11-25",
@@ -837,6 +902,19 @@
       "caption": "Baskets of bread at Amy’s",
       "w": 1200,
       "h": 1600
+    },
+    {
+      "id": "0926",
+      "file": "photos/0926.jpg",
+      "date": "2026-11-25",
+      "time": "10:05",
+      "place": "Chelsea Market",
+      "caption": "Hot chocolate and a chocolate twist",
+      "w": 1200,
+      "h": 1600,
+      "approxTime": true,
+      "featured": true,
+      "placeId": "chelsea"
     },
     {
       "id": "0761",
@@ -921,6 +999,19 @@
       "caption": "Froyo with all the toppings",
       "w": 1200,
       "h": 1600,
+      "featured": true,
+      "placeId": "myka"
+    },
+    {
+      "id": "0929",
+      "file": "photos/0929.jpg",
+      "date": "2026-11-25",
+      "time": "11:04",
+      "place": "Myka",
+      "caption": "Matcha froyo",
+      "w": 1200,
+      "h": 1600,
+      "approxTime": true,
       "featured": true,
       "placeId": "myka"
     },
@@ -1097,6 +1188,45 @@
       "placeId": "cpark"
     },
     {
+      "id": "0932",
+      "file": "photos/0932.jpg",
+      "date": "2026-11-25",
+      "time": "19:52",
+      "place": "Central Park",
+      "caption": "Rock scaling under Billionaires’ Row",
+      "w": 1200,
+      "h": 1600,
+      "approxTime": true,
+      "featured": true,
+      "placeId": "cpark"
+    },
+    {
+      "id": "0935",
+      "file": "photos/0935.jpg",
+      "date": "2026-11-25",
+      "time": "20:15",
+      "place": "Central Park",
+      "caption": "Reading under the lamp",
+      "w": 1200,
+      "h": 1600,
+      "approxTime": true,
+      "featured": true,
+      "placeId": "cpark"
+    },
+    {
+      "id": "0938",
+      "file": "photos/0938.jpg",
+      "date": "2026-11-25",
+      "time": "20:16",
+      "place": "Central Park",
+      "caption": "Writing in the notebook",
+      "w": 1600,
+      "h": 1200,
+      "approxTime": true,
+      "featured": true,
+      "placeId": "cpark"
+    },
+    {
       "id": "0788",
       "file": "photos/0788.jpg",
       "date": "2026-11-25",
@@ -1177,6 +1307,19 @@
       "h": 1600
     },
     {
+      "id": "0927",
+      "file": "photos/0927.jpg",
+      "date": "2026-11-26",
+      "time": "10:04",
+      "place": "Fort Tryon Park",
+      "caption": "The ginkgo",
+      "w": 1200,
+      "h": 1600,
+      "approxTime": true,
+      "featured": true,
+      "placeId": "tryon"
+    },
+    {
       "id": "0803",
       "file": "photos/0803.jpg",
       "date": "2026-11-26",
@@ -1217,6 +1360,19 @@
       "caption": "Under the gold",
       "w": 1200,
       "h": 1600
+    },
+    {
+      "id": "0930",
+      "file": "photos/0930.jpg",
+      "date": "2026-11-26",
+      "time": "11:45",
+      "place": "Kuro Kirin Café",
+      "caption": "Cranberry scone and cardamom bun",
+      "w": 1200,
+      "h": 1600,
+      "approxTime": true,
+      "featured": true,
+      "placeId": "kuro"
     },
     {
       "id": "0808",
@@ -1350,6 +1506,19 @@
       "placeId": "wtc"
     },
     {
+      "id": "0933",
+      "file": "photos/0933.jpg",
+      "date": "2026-11-26",
+      "time": "17:46",
+      "place": "World Trade Center",
+      "caption": "Under One World Trade",
+      "w": 1200,
+      "h": 1600,
+      "approxTime": true,
+      "featured": true,
+      "placeId": "wtc"
+    },
+    {
       "id": "0821",
       "file": "photos/0821.jpg",
       "date": "2026-11-26",
@@ -1380,6 +1549,19 @@
       "caption": "Thanksgiving crowds",
       "w": 1200,
       "h": 1600
+    },
+    {
+      "id": "0936",
+      "file": "photos/0936.jpg",
+      "date": "2026-11-26",
+      "time": "18:17",
+      "place": "Grand Central Terminal",
+      "caption": "Grand Central",
+      "w": 1200,
+      "h": 1600,
+      "approxTime": true,
+      "featured": true,
+      "placeId": "gct"
     },
     {
       "id": "0825",
@@ -2042,6 +2224,14 @@
       "borough": "Manhattan"
     },
     {
+      "id": "kuro",
+      "name": "Kuro Kirin Café",
+      "sub": "Inwood, by Fort Tryon",
+      "lat": 40.8651,
+      "lon": -73.9246,
+      "borough": "Manhattan"
+    },
+    {
       "id": "hudson",
       "name": "Hudson Yards",
       "sub": "",
@@ -2138,6 +2328,7 @@
     "2026-11-26": [
       "home",
       "tryon",
+      "kuro",
       "penn",
       "highline",
       "hudson",

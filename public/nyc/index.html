@@ -166,9 +166,41 @@ section { scroll-margin-top: 60px; }
 .ctl svg { width: 14px; height: 14px; }
 .play { height: 34px; padding: 0 14px 0 11px; border-radius: 999px; background: var(--ink); color: var(--land); font-size: 13px; font-weight: 500; display: inline-flex; align-items: center; gap: 7px; }
 .play svg { width: 12px; height: 12px; }
-.play-status { font-size: 12px; font-weight: 500; color: var(--ink-2); background: color-mix(in srgb, var(--card) 88%, transparent); padding: 6px 10px; border-radius: 999px;
-  opacity: 0; transition: opacity .3s; max-width: 48vw; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.play-status.show { opacity: 1; }
+.pin.ahead { opacity: .28; }
+.trail path { fill: none; stroke: var(--ink); stroke-width: 2; vector-effect: non-scaling-stroke; stroke-linecap: round; }
+
+/* ---------- presentation (Play the trip) ---------- */
+.map-card.presenting { position: fixed; inset: 0; z-index: 70; border-radius: 0; box-shadow: none; grid-template-columns: 1fr; grid-template-rows: 1fr; animation: present-in .5s var(--ease); }
+@keyframes present-in { from { opacity: 0; } }
+.map-card.presenting .map-stage { height: 100%; min-height: 0; touch-action: none; cursor: default; }
+.map-card.presenting .panel, .map-card.presenting .map-ui, .map-card.presenting .zoomhint, .map-card.presenting .hint { display: none; }
+.show { display: none; }
+.map-card.presenting .show { display: block; position: absolute; inset: 0; z-index: 12; pointer-events: none; }
+.show-top { position: absolute; left: 0; right: 0; top: 0; display: flex; align-items: center; gap: 8px; pointer-events: auto;
+  padding: calc(12px + env(safe-area-inset-top)) 12px 30px; background: linear-gradient(var(--water) 30%, transparent); }
+.show-prog { flex: 1; height: 3px; border-radius: 2px; background: var(--line-2); overflow: hidden; margin-right: 4px; }
+.show-prog i { display: block; height: 100%; width: 0; background: var(--ink); transition: width .9s var(--ease); }
+.show-btn { width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; background: color-mix(in srgb, var(--card) 90%, transparent);
+  box-shadow: 0 0 0 1px var(--line-2); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+.show-btn svg { width: 12px; height: 12px; }
+.show-card { position: absolute; left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom)); height: 0; border-radius: 18px; overflow: hidden; pointer-events: auto;
+  background: color-mix(in srgb, var(--card) 90%, transparent); backdrop-filter: blur(20px) saturate(1.2); -webkit-backdrop-filter: blur(20px) saturate(1.2);
+  box-shadow: var(--shadow), 0 0 0 1px var(--line); opacity: 0; transform: translateY(18px);
+  transition: height .6s var(--ease), opacity .5s var(--ease), transform .7s var(--ease); }
+.show-card.on { opacity: 1; transform: none; }
+@media (min-width: 720px) { .show-card { left: 20px; right: auto; bottom: 20px; width: 400px; } }
+.sc { position: absolute; left: 0; right: 0; top: 0; padding: 16px; transition: opacity .5s var(--ease), transform .6s var(--ease); }
+.sc.enter { opacity: 0; transform: translateY(10px); }
+.sc.leave { opacity: 0; transform: translateY(-6px); transition-duration: .35s; }
+.show-card.moving .sc:not(.leave) { opacity: .4; }
+.sc-name { font-family: var(--serif); font-size: 32px; line-height: 1; letter-spacing: -.035em; margin: 6px 0 4px; }
+.sc-sub { font-size: 14px; color: var(--ink-2); }
+.sc-ph { display: flex; gap: 6px; margin-top: 14px; height: min(34vw, 168px); }
+.sc-ph button { flex: 1; min-width: 0; border-radius: 10px; overflow: hidden; background: var(--paper-2); }
+.sc-ph img { width: 100%; height: 100%; object-fit: cover; }
+.show-paused { position: absolute; left: 50%; top: 40%; translate: -50% -50%; background: var(--ink); color: var(--land); font-size: 13px; font-weight: 500;
+  padding: 8px 14px; border-radius: 999px; opacity: 0; transition: opacity .3s; }
+.show.paused .show-paused { opacity: .9; }
 .hint { position: absolute; left: 50%; bottom: 60px; translate: -50% 0; z-index: 11; background: var(--ink); color: var(--land); font-size: 13px; padding: 7px 12px;
   border-radius: 999px; opacity: 0; transition: opacity .3s; pointer-events: none; white-space: nowrap; }
 .hint.show { opacity: .92; }
@@ -348,10 +380,18 @@ footer .sig { font-family: var(--serif); font-size: clamp(38px, 5.5vw, 60px); li
           </div>
           <div class="map-ui bl">
             <button class="play" id="play"><svg viewBox="0 0 12 12" fill="currentColor"><path d="M2.5 1.5v9L10.5 6z"/></svg><span>Play the trip</span></button>
-            <span class="play-status" id="playStatus"></span>
           </div>
           <div class="zoomhint meta" id="zoomhint">Zoom in for more</div>
           <div class="hint" id="hint"></div>
+          <div class="show" id="show">
+            <div class="show-top">
+              <div class="show-prog"><i id="showBar"></i></div>
+              <button class="show-btn" id="showPause" aria-label="Pause"></button>
+              <button class="show-btn" id="showClose" aria-label="Close"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 2l8 8M10 2l-8 8"/></svg></button>
+            </div>
+            <div class="show-card" id="showCard" aria-live="polite"></div>
+            <div class="show-paused">Paused · tap to resume</div>
+          </div>
         </div>
         <aside class="panel" aria-live="polite"><div class="panel-in" id="panel"></div></aside>
       </div>
@@ -445,7 +485,7 @@ const countUp = el => {
 };
 setTimeout(() => document.querySelectorAll('#stats b').forEach(countUp), 500);
 
-const deckIds = ['0814', '0803', '0748', '0773', '0868', '0821', '5764', '0750'];
+const deckIds = ['0927', '0814', '0937', '0748', '0773', '0932', '0868', '5764', '0821', '0750'];
 const deck = $('#deck');
 const cards = deckIds.map(id => photos.find(p => p.id === id)).filter(Boolean).map((p, i) => {
   const c = h('figure', { class: 'card' });
@@ -566,13 +606,13 @@ for (const p of T.places) {
   const el = h('button', { class: 'pin' + (ph.length ? '' : ' note'), 'aria-label': `${p.name}${ph.length ? `, ${ph.length} photo${ph.length > 1 ? 's' : ''}` : ', from the notebook'}` });
   el.innerHTML = `<span class="dot"></span><span class="lab">${esc(p.name)}</span>` +
     (ph.length ? `<span class="peek"><img src="${img(ph[0].id, 1)}" alt="" loading="lazy" decoding="async">${ph.length > 1 ? `<b>${ph.length}</b>` : ''}</span>` : '');
-  el.addEventListener('click', e => { if (dragged) return; e.stopPropagation(); stopPlay(); select(p.id, true); });
+  el.addEventListener('click', e => { if (dragged || presenting) return; e.stopPropagation(); stopPlay(); select(p.id, true); });
   pinsEl.appendChild(el);
   pinEls[p.id] = { el, lab: el.querySelector('.lab'), pk: el.querySelector('.peek'), p, w: 0 };
 }
 
 // view: screen = map * S + T
-let S = 1, TX = 0, TY = 0, W = 0, H = 0, fitS = 1, dayFilter = null, selected = null;
+let S = 1, TX = 0, TY = 0, W = 0, H = 0, fitS = 1, dayFilter = null, selected = null, presenting = false, cur = null, trav = null;
 const LABEL_AT = 1.7, PEEK_AT = 3.4;
 const bounds = ids => {
   const pts = ids.map(id => places[id]), xs = pts.map(p => p.x), ys = pts.map(p => p.y);
@@ -611,7 +651,7 @@ const render = () => {
   for (const p of peekOrder) {
     const pe = pinEls[p.id]; if (!pe.pk) continue;
     const x = p.x * S + TX, y = p.y * S + TY, r = [x - 32, y - 74, x + 32, y - 12];
-    const want = selected === p.id || (z > PEEK_AT && inDay(p));
+    const want = !presenting && (selected === p.id || (z > PEEK_AT && inDay(p)));
     const ok = want && x > -40 && x < W + 40 && y > 0 && y < H + 80 && !boxes.some(q => r[0] < q[2] && r[2] > q[0] && r[1] < q[3] && r[3] > q[1]);
     if (ok) boxes.push(r);
     pe.pk.classList.toggle('show', !!ok);
@@ -622,12 +662,13 @@ const render = () => {
     pe.el.style.transform = `translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0)`;
     if (!pe.w) pe.w = pe.lab.offsetWidth || p.name.length * 7 + 14;
     const r = [x + 9, y - 10, x + 11 + pe.w, y + 10];
-    const want = selected === p.id || (z > LABEL_AT && inDay(p) && (byPlace[p.id] || z > LABEL_AT * 1.6));
+    const want = presenting ? p.id === cur : selected === p.id || (z > LABEL_AT && inDay(p) && (byPlace[p.id] || z > LABEL_AT * 1.6));
     const ok = want && !boxes.some(q => r[0] < q[2] && r[2] > q[0] && r[1] < q[3] && r[3] > q[1]);
     if (ok) boxes.push(r);
     pe.lab.classList.toggle('show', !!ok);
   }
   zoomHint.style.opacity = z > PEEK_AT ? 0 : 1;
+  if (trav) traveler.style.transform = `translate3d(${(trav.x * S + TX).toFixed(1)}px,${(trav.y * S + TY).toFixed(1)}px,0)`;
 };
 const zoomHint = $('#zoomhint');
 
@@ -693,7 +734,7 @@ const fling = () => {
 const hintEl = $('#hint'); let hintT = 0;
 const showHint = t => { hintEl.textContent = t; hintEl.classList.add('show'); clearTimeout(hintT); hintT = setTimeout(() => hintEl.classList.remove('show'), 1400); };
 stage.addEventListener('pointerdown', e => {
-  if (e.pointerType === 'touch' || e.button !== 0 || e.target.closest('.map-ui')) return;
+  if (presenting || e.pointerType === 'touch' || e.button !== 0 || e.target.closest('.map-ui')) return;
   drag = { x: e.clientX, y: e.clientY, tx: TX, ty: TY }; dragged = false; stopPlay(); stopFling(); cancelAnimationFrame(anim); track(e.clientX, e.clientY);
 });
 addEventListener('pointermove', e => {
@@ -703,8 +744,9 @@ addEventListener('pointermove', e => {
   if (dragged) { TX = drag.tx + dx; TY = drag.ty + dy; track(e.clientX, e.clientY); apply(); }
 });
 addEventListener('pointerup', () => { if (drag) { drag = null; stage.classList.remove('dragging'); if (dragged) fling(); setTimeout(() => dragged = false, 0); } });
-stage.addEventListener('dblclick', e => { if (e.target.closest('.map-ui, .pin')) return; const r = stage.getBoundingClientRect(); stopPlay(); zoomAt(1.8, e.clientX - r.left, e.clientY - r.top); });
+stage.addEventListener('dblclick', e => { if (presenting || e.target.closest('.map-ui, .pin')) return; const r = stage.getBoundingClientRect(); stopPlay(); zoomAt(1.8, e.clientX - r.left, e.clientY - r.top); });
 stage.addEventListener('wheel', e => {
+  if (presenting) { e.preventDefault(); return; }
   if (e.ctrlKey || e.metaKey) {
     e.preventDefault(); stopPlay();
     const r = stage.getBoundingClientRect();
@@ -716,11 +758,12 @@ let touch = null;
 const tinfo = ts => { const a = ts[0], b = ts[1] || ts[0]; return { x: (a.clientX + b.clientX) / 2, y: (a.clientY + b.clientY) / 2, d: Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY) }; };
 const full = () => card.classList.contains('full');
 stage.addEventListener('touchstart', e => {
-  if (e.target.closest('.map-ui')) return;
+  if (presenting || e.target.closest('.map-ui')) return;
   if (e.touches.length === 2 || (full() && e.touches.length === 1)) { touch = { ...tinfo(e.touches), s: S, tx: TX, ty: TY, n: e.touches.length }; dragged = false; stopPlay(); stopFling(); cancelAnimationFrame(anim); }
   else touch = null;
 }, { passive: true });
 stage.addEventListener('touchmove', e => {
+  if (presenting) return;
   if (e.touches.length === 1 && !full()) return;
   if (!touch || touch.n !== e.touches.length) { touch = { ...tinfo(e.touches), s: S, tx: TX, ty: TY, n: e.touches.length }; return; }
   e.preventDefault();
@@ -732,7 +775,10 @@ stage.addEventListener('touchmove', e => {
   apply();
 }, { passive: false });
 stage.addEventListener('touchend', e => { const had = !!touch; touch = null; if (e.touches.length === 0) { if (had && dragged) fling(); else samples = []; setTimeout(() => dragged = false, 0); } });
-stage.addEventListener('click', e => { if (!dragged && !e.target.closest('.pin, .map-ui')) { stopPlay(); select(null); } });
+stage.addEventListener('click', e => {
+  if (presenting) { if (!e.target.closest('.show-card, .show-top')) setPaused(!paused); return; }
+  if (!dragged && !e.target.closest('.pin, .map-ui')) select(null);
+});
 
 // day filter
 const chipsEl = $('#dayChips');
@@ -787,57 +833,142 @@ const select = (id, fly) => {
   if (id && fly) focusPlace(id);
 };
 
-// play the trip
-let playing = false, playToken = 0;
-const playBtn = $('#play'), playStatus = $('#playStatus');
-const PLAY = '<svg viewBox="0 0 12 12" fill="currentColor"><path d="M2.5 1.5v9L10.5 6z"/></svg><span>Play the trip</span>';
-const PAUSE = '<svg viewBox="0 0 12 12" fill="currentColor"><rect x="2.5" y="1.5" width="2.5" height="9" rx=".8"/><rect x="7" y="1.5" width="2.5" height="9" rx=".8"/></svg><span>Pause</span>';
-const sleep = ms => new Promise(r => setTimeout(r, ms));
-const moveTraveler = (a, b, dur) => new Promise(res => {
-  const t0 = performance.now();
+// play the trip: a full-screen tour, camera glides stop to stop, one card crossfades
+const showEl = $('#show'), showCard = $('#showCard'), showBar = $('#showBar'), pauseBtn = $('#showPause'), playBtn = $('#play');
+const trailG = document.createElementNS(NS, 'g'); trailG.setAttribute('class', 'trail'); vp.appendChild(trailG);
+const PAUSE_I = '<svg viewBox="0 0 12 12" fill="currentColor"><rect x="2.5" y="1.5" width="2.5" height="9" rx=".8"/><rect x="7" y="1.5" width="2.5" height="9" rx=".8"/></svg>';
+const PLAY_I = '<svg viewBox="0 0 12 12" fill="currentColor"><path d="M3 1.5v9L10.5 6z"/></svg>';
+let playToken = 0, paused = false;
+// time only moves while not paused; resolves false if the tour was closed
+const tween = (dur, fn, tok, motion = true) => new Promise(res => {
+  if (reduce && motion) dur = 1;
+  let el = 0, last = performance.now();
   const step = t => {
-    const k = Math.min(1, (t - t0) / dur), e = k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
-    traveler.style.transform = `translate3d(${(a.x + (b.x - a.x) * e) * S + TX}px,${(a.y + (b.y - a.y) * e) * S + TY}px,0)`;
-    if (k < 1) requestAnimationFrame(step); else res();
+    if (tok !== playToken) return res(false);
+    if (!paused) el += Math.min(48, t - last);
+    last = t;
+    const k = Math.min(1, el / dur); fn(k);
+    if (k < 1) requestAnimationFrame(step); else res(true);
   };
   requestAnimationFrame(step);
 });
-const stopPlay = () => {
-  if (!playing) return;
-  playing = false; playToken++; playBtn.innerHTML = PLAY;
-  playStatus.classList.remove('show'); traveler.style.opacity = 0;
+const hold = (ms, tok) => tween(ms, () => {}, tok, false);
+const ease = k => k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
+const easeS = k => (1 - Math.cos(Math.PI * k)) / 2;
+// aim the camera at the open part of the screen: above the card on phones, beside it on wider screens
+const wide = () => W >= 720;
+const cardSpace = () => Math.min(H * .44, 340);
+const focusPt = () => wide() ? { x: (440 + W) / 2, y: H / 2 + 10 } : { x: W / 2, y: (76 + H - cardSpace()) / 2 };
+const viewArea = () => wide() ? { w: W - 520, h: H - 160 } : { w: W - 56, h: H - 120 - cardSpace() };
+const setCam = (x, y, s) => { const f = focusPt(); S = s; TX = f.x - x * s; TY = f.y - y * s; render(); };
+const camNow = () => { const f = focusPt(); return { x: (f.x - TX) / S, y: (f.y - TY) / S, s: S }; };
+const fitIds = ids => { const b = bounds(ids), v = viewArea(); return { x: (b[0] + b[2]) / 2, y: (b[1] + b[3]) / 2, s: Math.min(v.w / Math.max(b[2] - b[0], 30), v.h / Math.max(b[3] - b[1], 30)) * .92 }; };
+const glide = (to, dur, tok) => { const a = camNow(); return tween(dur, k => { const e = ease(k); setCam(a.x + (to.x - a.x) * e, a.y + (to.y - a.y) * e, a.s * Math.pow(to.s / a.s, e)); }, tok); };
+const segCtrl = (a, b) => ({ x: (a.x + b.x) / 2 - (b.y - a.y) * .14, y: (a.y + b.y) / 2 + (b.x - a.x) * .14 });
+const travel = (a, b, sEnd, tok) => {
+  const c = segCtrl(a, b), len = Math.hypot(b.x - a.x, b.y - a.y), v = viewArea();
+  const s0 = S, sMid = Math.min(s0, sEnd, Math.min(v.w, v.h) * .75 / Math.max(len, 1));
+  const dip = Math.min(0, Math.log(sMid) - (Math.log(s0) + Math.log(sEnd)) / 2);
+  const dur = Math.max(1200, Math.min(2800, 900 + len * Math.sqrt(s0 * sEnd) * .8));
+  const path = document.createElementNS(NS, 'path'); trailG.appendChild(path);
+  return tween(dur, k => {
+    const e = easeS(k), u = 1 - e;
+    const pt = { x: u * u * a.x + 2 * u * e * c.x + e * e * b.x, y: u * u * a.y + 2 * u * e * c.y + e * e * b.y };
+    path.setAttribute('d', `M${a.x},${a.y}Q${a.x + (c.x - a.x) * e},${a.y + (c.y - a.y) * e} ${pt.x},${pt.y}`);
+    trav = pt;
+    setCam(pt.x, pt.y, Math.exp(Math.log(s0) + (Math.log(sEnd) - Math.log(s0)) * e + dip * Math.sin(Math.PI * e)));
+  }, tok);
 };
-playBtn.onclick = async e => {
-  e.stopPropagation();
-  if (playing) return stopPlay();
-  playing = true; const tok = ++playToken; playBtn.innerHTML = PAUSE; playStatus.classList.add('show');
-  const live = () => tok === playToken;
-  for (const d of dayFilter ? [dayFilter] : DAYS) {
-    setDay(d, false); select(null);
-    playStatus.textContent = `${T.days[dayIdx(d)].label} · ${T.days[dayIdx(d)].title}`;
-    await flyTo(viewFor(bounds(T.routes[d])), 1100); if (!live()) return;
-    await sleep(400); if (!live()) return;
-    const stops = stopsOf(d);
-    traveler.style.opacity = 1;
+// the card: build the next layer early so its photos are decoded before it shows
+const prep = html => {
+  const l = h('div', { class: 'sc enter' }, html);
+  const imgs = [...l.querySelectorAll('img')];
+  const ready = Promise.race([Promise.all(imgs.map(i => i.decode().catch(() => {}))), new Promise(r => setTimeout(r, 800))]);
+  return { l, ready, photos: imgs.length };
+};
+const swapCard = async ({ l, ready }) => {
+  await ready;
+  const old = [...showCard.querySelectorAll('.sc:not(.leave)')];
+  showCard.appendChild(l);
+  showCard.style.height = l.offsetHeight + 'px';
+  showCard.classList.add('on');
+  old.forEach(o => { o.classList.add('leave'); setTimeout(() => o.remove(), 500); });
+  setTimeout(() => l.classList.remove('enter'), old.length ? 160 : 30);
+  l.querySelectorAll('.sc-ph button').forEach(b => b.onclick = e => {
+    e.stopPropagation(); setPaused(true);
+    openLb(b.dataset.id, photos.filter(q => q.placeId === b.dataset.p && q.date === b.dataset.d));
+  });
+};
+const dayOf = d => T.days[dayIdx(d)];
+const introCard = (d, i, total) => prep(`<div class="meta">Day ${i + 1} of ${total}${dayOf(d).steps ? ` · ${n(dayOf(d).steps)} steps` : ''}</div>
+  <div class="sc-name">${esc(dayOf(d).label)}</div><div class="sc-sub">${esc(dayOf(d).title)}</div>`);
+const stopCard = (d, k, stops, p) => {
+  const ph = stops.indexOf(p.id) === k ? (byPlace[p.id] || []).filter(q => q.date === d).slice(0, 3) : [];
+  return prep(`<div class="meta">${esc(dayOf(d).label)} · ${k + 1} of ${stops.length}</div>
+    <div class="sc-name">${esc(p.name)}</div>${p.sub ? `<div class="sc-sub">${esc(p.sub)}</div>` : ''}
+    ${ph.length ? `<div class="sc-ph">${ph.map(q => `<button data-id="${q.id}" data-p="${p.id}" data-d="${d}" aria-label="${esc(q.caption)}"><img src="${img(q.id, 1)}" alt="${esc(q.caption)}"></button>`).join('')}</div>` : ''}`);
+};
+const setPaused = v => {
+  paused = v; showEl.classList.toggle('paused', v);
+  pauseBtn.innerHTML = v ? PLAY_I : PAUSE_I; pauseBtn.setAttribute('aria-label', v ? 'Play' : 'Pause');
+};
+const startShow = async () => {
+  if (presenting) return;
+  const days = dayFilter ? [dayFilter] : DAYS, tok = ++playToken;
+  presenting = true; cur = null; trav = null;
+  stopFling(); cancelAnimationFrame(anim); select(null); setPaused(false);
+  card.classList.remove('full'); card.classList.add('presenting'); document.body.style.overflow = 'hidden';
+  const total = days.reduce((t, d) => t + stopsOf(d).length, 0); let done = 0; showBar.style.width = '0%';
+  await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+  resize();
+  for (let i = 0; i < days.length; i++) {
+    const d = days[i], stops = stopsOf(d), zStop = Math.min(fitIds(T.routes[d]).s * 2.4, fitS * 7);
+    setDay(d, false); routeEls[d].style.opacity = .14;
+    trailG.innerHTML = ''; trav = null; cur = null; traveler.style.opacity = 0;
+    stops.forEach(id => pinEls[id].el.classList.add('ahead'));
+    await swapCard(introCard(d, i, days.length));
+    if (!await glide(fitIds(T.routes[d]), i ? 1600 : 1300, tok)) return;
+    if (!await hold(1400, tok)) return;
+    let prev = null;
     for (let k = 0; k < stops.length; k++) {
-      const p = places[stops[k]];
-      if (k) await moveTraveler(places[stops[k - 1]], p, 650);
-      if (!live()) return;
-      playStatus.textContent = `${SHORT[d]} · ${k + 1} of ${stops.length} · ${p.name}`;
-      if (byPlace[p.id] && stops.indexOf(p.id) === k) {
-        traveler.style.opacity = 0; select(p.id, false);
-        await focusPlace(p.id); if (!live()) return;
-        await sleep(1800); if (!live()) return;
-        select(null);
-        await flyTo(viewFor(bounds(T.routes[d])), 800); if (!live()) return;
-        traveler.style.opacity = 1;
-      } else { pinEls[p.id].el.classList.add('sel'); await sleep(420); pinEls[p.id].el.classList.remove('sel'); }
-      if (!live()) return;
+      const p = places[stops[k]], next = stopCard(d, k, stops, p);
+      if (!prev) { if (!await glide({ x: p.x, y: p.y, s: zStop }, 1400, tok)) return; trav = { x: p.x, y: p.y }; traveler.style.opacity = 1; render(); }
+      else { showCard.classList.add('moving'); const ok = await travel(prev, p, zStop, tok); showCard.classList.remove('moving'); if (!ok) return; }
+      cur = p.id; pinEls[p.id].el.classList.remove('ahead'); render();
+      showBar.style.width = (++done / total * 100) + '%';
+      await swapCard(next); if (tok !== playToken) return;
+      if (!await hold(next.photos ? 2600 + 700 * (next.photos - 1) : 1300, tok)) return;
+      prev = p;
     }
-    traveler.style.opacity = 0; await sleep(400);
+    cur = null; render();
+    if (!await hold(500, tok)) return;
   }
-  stopPlay(); setDay(dayFilter, false);
+  traveler.style.opacity = 0; cur = null;
+  await swapCard(prep(`<div class="meta">November 24 – 27</div><div class="sc-name">That’s the trip</div>
+    <div class="sc-sub">${n(T.totals.steps)} steps · ${T.places.length} places · ${photos.length} photos</div>`));
+  if (!await glide(fitIds(T.places.map(p => p.id)), 1600, tok)) return;
+  if (!await hold(2400, tok)) return;
+  endShow();
 };
+const endShow = () => {
+  if (!presenting) return;
+  playToken++; presenting = false; cur = null; trav = null; setPaused(false);
+  traveler.style.opacity = 0; trailG.innerHTML = '';
+  document.querySelectorAll('.pin.ahead').forEach(e => e.classList.remove('ahead'));
+  showCard.classList.remove('on'); showCard.style.height = '0px'; showCard.innerHTML = '';
+  card.classList.remove('presenting'); document.body.style.overflow = '';
+  setDay(null, false);
+  requestAnimationFrame(() => { resize(); fitView(); });
+};
+const stopPlay = endShow;
+playBtn.onclick = e => { e.stopPropagation(); startShow(); };
+pauseBtn.onclick = e => { e.stopPropagation(); setPaused(!paused); };
+$('#showClose').onclick = e => { e.stopPropagation(); endShow(); };
+addEventListener('keydown', e => {
+  if (!presenting || lb.classList.contains('open')) return;
+  if (e.key === 'Escape') endShow();
+  if (e.key === ' ') { e.preventDefault(); setPaused(!paused); }
+});
 
 /* ---------- days ---------- */
 const maxSteps = Math.max(...T.days.map(d => d.steps || 0));
