@@ -192,3 +192,13 @@ Framed prints with camera data: 0748, 0760, 0820. 5764 (giant pigeon, Hall of Sc
 
 ## Site direction
 Fun and interactive · great typography · black, white and cream · optimized for Mac and mobile · super smooth and clean.
+
+## Saturday, Nov 28
+*Source: `notebook/07-sat.jpg`*
+
+- Ricky's Cafe (diner) — Noah: buttermilk pancakes; Ryan (large): sausage, eggs, potatoes
+- Noah solo excursion
+- Long Island City Park / Hunters Point
+- Subway was closed, so a small walk home
+
+Photos: Vernon Blvd, the Gantry Plaza skyline, Hunters Point South (gull, geese, Williamsburg Bridge), Vernon Blvd–Jackson Av station, feet up at home. Friday night: Elmhurst Av street-food skewers (0948, 0951). Times are estimates.

@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <title>New York, November 2026</title>
-<meta name="description" content="Four days in New York, from a pocket notebook and 40 photos." />
+<meta name="description" content="Five days in New York, from a pocket notebook and the best photos." />
 <meta name="theme-color" content="#f3eee4" media="(prefers-color-scheme: light)" />
 <meta name="theme-color" content="#0f0f0e" media="(prefers-color-scheme: dark)" />
 <meta name="mobile-web-app-capable" content="yes" />
@@ -240,7 +240,7 @@ section { scroll-margin-top: 60px; }
 
 /* ---------- days ---------- */
 .days-sec { padding-bottom: 60px; }
-.day { content-visibility: auto; contain-intrinsic-size: auto 1200px; display: grid; grid-template-columns: 290px 1fr; gap: clamp(20px, 4vw, 56px); padding: clamp(40px, 6vw, 72px) 0; border-top: 1px solid var(--line-2); }
+.day { display: grid; grid-template-columns: 290px 1fr; gap: clamp(20px, 4vw, 56px); padding: clamp(40px, 6vw, 72px) 0; border-top: 1px solid var(--line-2); }
 .day-side { position: sticky; top: 76px; align-self: start; }
 .day-n { font-family: var(--serif); font-size: clamp(104px, 12vw, 150px); line-height: .78; letter-spacing: -.06em; margin-left: -.04em; }
 .day-w { font-size: 17px; font-weight: 600; letter-spacing: -.02em; margin: 18px 0 2px; }
@@ -321,6 +321,7 @@ footer .sig { font-family: var(--serif); font-size: clamp(38px, 5.5vw, 60px); li
       <a href="#d-2026-11-25" class="hide-sm">Wed</a>
       <a href="#d-2026-11-26" class="hide-sm">Thu</a>
       <a href="#d-2026-11-27" class="hide-sm">Fri</a>
+      <a href="#d-2026-11-28" class="hide-sm">Sat</a>
       <button class="theme" id="theme" aria-label="Switch light or dark">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 0 0 0 17z" fill="currentColor"/></svg>
       </button>
@@ -332,9 +333,9 @@ footer .sig { font-family: var(--serif); font-size: clamp(38px, 5.5vw, 60px); li
   <section class="hero">
     <div class="wrap">
       <div>
-        <div class="meta">November 24 – 27, 2026 · Thanksgiving week</div>
+        <div class="meta">November 24 – 28, 2026 · Thanksgiving week</div>
         <h1 class="title" id="title" aria-label="New York">New York</h1>
-        <p class="lede">Four days, one pocket notebook, and a lot of walking.</p>
+        <p class="lede">Five days, one pocket notebook, and a lot of walking.</p>
         <div class="stats" id="stats"></div>
       </div>
       <div class="deck" id="deck" aria-label="Photo deck. Tap to shuffle."></div>
@@ -421,7 +422,7 @@ const h = (tag, attrs = {}, html = '') => { const e = document.createElement(tag
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const DAYS = T.days.map(d => d.date);
-const SHORT = { '2026-11-24': 'Tue', '2026-11-25': 'Wed', '2026-11-26': 'Thu', '2026-11-27': 'Fri' };
+const SHORT = { '2026-11-24': 'Tue', '2026-11-25': 'Wed', '2026-11-26': 'Thu', '2026-11-27': 'Fri', '2026-11-28': 'Sat' };
 const dayIdx = d => DAYS.indexOf(d);
 const places = Object.fromEntries(T.places.map(p => [p.id, p]));
 const photos = T.photos.slice().sort((a, b) => (a.date + a.time).localeCompare(b.date + b.time));
@@ -796,8 +797,8 @@ const renderPanel = () => {
     const d = dayFilter ? T.days[dayIdx(dayFilter)] : null;
     const list = d ? T.routes[dayFilter].filter((x, k, a) => a.indexOf(x) === k).map(id => places[id])
       : T.places.slice().sort((a, b) => prio(b) - prio(a));
-    panel.innerHTML = `<div class="meta">${d ? `${d.label} · ${n(d.steps)} steps` : 'Nov 24 – 27'}</div>
-      <h3>${d ? esc(d.title) : `${T.places.length} places in four days`}</h3>
+    panel.innerHTML = `<div class="meta">${d ? `${d.label}${d.steps ? ` · ${n(d.steps)} steps` : ''}` : 'Nov 24 – 28'}</div>
+      <h3>${d ? esc(d.title) : `${T.places.length} places in five days`}</h3>
       <div class="legend"><span><span class="k"></span>Photos</span><span><span class="k note"></span>Notebook only</span></div>
       <ul class="plist">${list.map(p => `<li><button data-id="${p.id}"><span><span class="k ${byPlace[p.id] ? '' : 'note'}"></span>${esc(p.name)}</span><span class="meta">${byPlace[p.id]?.length || ''}</span></button></li>`).join('')}</ul>`;
     panel.querySelectorAll('.plist button').forEach(b => b.onclick = () => { stopPlay(); select(b.dataset.id, true); });
@@ -923,7 +924,7 @@ const startShow = async () => {
     if (!await hold(500, tok)) return;
   }
   traveler.style.opacity = 0; cur = null;
-  await swapCard(prep(`<div class="meta">November 24 – 27</div><div class="sc-name">That’s the trip</div>
+  await swapCard(prep(`<div class="meta">November 24 – 28</div><div class="sc-name">That’s the trip</div>
     <div class="sc-sub">${n(T.totals.steps)} steps · ${T.places.length} places · ${photos.length} photos</div>`));
   if (!await glide(fitIds(T.places.map(p => p.id)), 1600, tok)) return;
   if (!await hold(2400, tok)) return;

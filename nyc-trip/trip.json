@@ -2,7 +2,7 @@
   "title": "NYC",
   "dates": {
     "start": "2026-11-24",
-    "end": "2026-11-27"
+    "end": "2026-11-28"
   },
   "people": [
     "Noah",
@@ -499,6 +499,46 @@
         }
       ],
       "steps_note": "as of 6:34 PM"
+    },
+    {
+      "date": "2026-11-28",
+      "label": "Saturday",
+      "title": "Pancakes, then a solo walk on the water",
+      "steps": null,
+      "pages": [
+        "07-sat.jpg"
+      ],
+      "entries": [
+        {
+          "text": "Ricky’s Cafe",
+          "type": "food",
+          "items": [
+            "Buttermilk pancakes (Noah)",
+            "Sausage, eggs, potatoes, large (Ryan)"
+          ]
+        },
+        {
+          "text": "Noah solo excursion",
+          "type": "activity",
+          "who": [
+            "Noah"
+          ]
+        },
+        {
+          "text": "Long Island City Park / Hunters Point",
+          "type": "place",
+          "who": [
+            "Noah"
+          ]
+        },
+        {
+          "text": "Subway was closed, so a small walk home",
+          "type": "travel",
+          "who": [
+            "Noah"
+          ]
+        }
+      ]
     }
   ],
   "extras": {
@@ -2049,6 +2089,230 @@
       "caption": "Sourdough, knife, done",
       "w": 1600,
       "h": 1200
+    },
+    {
+      "id": "0948",
+      "file": "photos/0948.jpg",
+      "date": "2026-11-27",
+      "time": "20:20",
+      "place": "Elmhurst Av street food",
+      "caption": "Elmhurst Av at night",
+      "w": 1200,
+      "h": 1600,
+      "approxTime": true,
+      "featured": true,
+      "placeId": "elmave"
+    },
+    {
+      "id": "0951",
+      "file": "photos/0951.jpg",
+      "date": "2026-11-27",
+      "time": "20:35",
+      "place": "Elmhurst Av street food",
+      "caption": "Skewers from the cart",
+      "w": 1200,
+      "h": 1600,
+      "approxTime": true,
+      "featured": true,
+      "placeId": "elmave"
+    },
+    {
+      "id": "0950",
+      "file": "photos/0950.jpg",
+      "date": "2026-11-28",
+      "time": "09:15",
+      "place": "Ricky’s Cafe",
+      "caption": "Orange juice",
+      "w": 1200,
+      "h": 1600,
+      "approxTime": true,
+      "featured": true,
+      "placeId": "rickys"
+    },
+    {
+      "id": "0959",
+      "file": "photos/0959.jpg",
+      "date": "2026-11-28",
+      "time": "09:56",
+      "place": "Home base",
+      "caption": "Weekend service on the 7",
+      "w": 1200,
+      "h": 1600,
+      "approxTime": true
+    },
+    {
+      "id": "0960",
+      "file": "photos/0960.jpg",
+      "date": "2026-11-28",
+      "time": "13:30",
+      "place": "Vernon Blvd",
+      "caption": "Vernon Blvd and the church spire",
+      "w": 1200,
+      "h": 1600,
+      "approxTime": true,
+      "featured": true,
+      "placeId": "vernon"
+    },
+    {
+      "id": "0961",
+      "file": "photos/0961.jpg",
+      "date": "2026-11-28",
+      "time": "13:35",
+      "place": "Vernon Blvd",
+      "caption": "Happy Dogs",
+      "w": 1200,
+      "h": 1600,
+      "approxTime": true
+    },
+    {
+      "id": "0965",
+      "file": "photos/0965.jpg",
+      "date": "2026-11-28",
+      "time": "14:00",
+      "place": "Long Island City waterfront",
+      "caption": "The gantry and Midtown",
+      "w": 1600,
+      "h": 1200,
+      "approxTime": true,
+      "featured": true,
+      "placeId": "gantry"
+    },
+    {
+      "id": "0964",
+      "file": "photos/0964.jpg",
+      "date": "2026-11-28",
+      "time": "14:01",
+      "place": "Long Island City waterfront",
+      "caption": "The UN across the river",
+      "w": 1200,
+      "h": 1600,
+      "approxTime": true
+    },
+    {
+      "id": "0963",
+      "file": "photos/0963.jpg",
+      "date": "2026-11-28",
+      "time": "14:15",
+      "place": "Hunters Point South Park",
+      "caption": "Tudor City from Hunters Point",
+      "w": 1200,
+      "h": 1600,
+      "approxTime": true,
+      "featured": true,
+      "placeId": "hps"
+    },
+    {
+      "id": "0966",
+      "file": "photos/0966.jpg",
+      "date": "2026-11-28",
+      "time": "14:25",
+      "place": "Hunters Point South Park",
+      "caption": "The lawn",
+      "w": 1200,
+      "h": 1600,
+      "approxTime": true
+    },
+    {
+      "id": "0967",
+      "file": "photos/0967.jpg",
+      "date": "2026-11-28",
+      "time": "14:35",
+      "place": "Hunters Point South Park",
+      "caption": "A gull on the river",
+      "w": 1200,
+      "h": 1600,
+      "approxTime": true,
+      "featured": true,
+      "placeId": "hps"
+    },
+    {
+      "id": "0971",
+      "file": "photos/0971.jpg",
+      "date": "2026-11-28",
+      "time": "14:40",
+      "place": "Hunters Point South Park",
+      "caption": "Canada goose",
+      "w": 1200,
+      "h": 1600,
+      "approxTime": true,
+      "featured": true,
+      "placeId": "hps"
+    },
+    {
+      "id": "0970",
+      "file": "photos/0970.jpg",
+      "date": "2026-11-28",
+      "time": "14:42",
+      "place": "Hunters Point South Park",
+      "caption": "Geese along the rocks",
+      "w": 1200,
+      "h": 1600,
+      "approxTime": true
+    },
+    {
+      "id": "0972",
+      "file": "photos/0972.jpg",
+      "date": "2026-11-28",
+      "time": "14:50",
+      "place": "Hunters Point South Park",
+      "caption": "Geese and downtown",
+      "w": 1200,
+      "h": 1600,
+      "approxTime": true,
+      "featured": true,
+      "placeId": "hps"
+    },
+    {
+      "id": "0968",
+      "file": "photos/0968.jpg",
+      "date": "2026-11-28",
+      "time": "15:05",
+      "place": "Hunters Point South Park",
+      "caption": "South toward the Williamsburg Bridge",
+      "w": 1600,
+      "h": 1200,
+      "approxTime": true,
+      "featured": true,
+      "placeId": "hps"
+    },
+    {
+      "id": "0969",
+      "file": "photos/0969.jpg",
+      "date": "2026-11-28",
+      "time": "15:10",
+      "place": "Hunters Point South Park",
+      "caption": "Williamsburg Bridge in silhouette",
+      "w": 1600,
+      "h": 1200,
+      "approxTime": true,
+      "featured": true,
+      "placeId": "hps"
+    },
+    {
+      "id": "0973",
+      "file": "photos/0973.jpg",
+      "date": "2026-11-28",
+      "time": "15:25",
+      "place": "Vernon Blvd",
+      "caption": "Vernon Blvd–Jackson Av, closed",
+      "w": 1200,
+      "h": 1600,
+      "approxTime": true,
+      "featured": true,
+      "placeId": "vernon"
+    },
+    {
+      "id": "0947",
+      "file": "photos/0947.jpg",
+      "date": "2026-11-28",
+      "time": "16:30",
+      "place": "Home base",
+      "caption": "Feet up after the walk home",
+      "w": 1200,
+      "h": 1600,
+      "approxTime": true,
+      "featured": true,
+      "placeId": "home"
     }
   ],
   "video": {
@@ -2294,6 +2558,38 @@
       "lat": 40.7032,
       "lon": -74.0084,
       "borough": "Manhattan"
+    },
+    {
+      "id": "rickys",
+      "name": "Ricky’s Cafe",
+      "sub": "Diner breakfast, Jackson Heights",
+      "lat": 40.7488,
+      "lon": -73.8909,
+      "borough": "Queens"
+    },
+    {
+      "id": "elmave",
+      "name": "Elmhurst Av street food",
+      "sub": "Skewers from the cart at Broadway",
+      "lat": 40.7424,
+      "lon": -73.8822,
+      "borough": "Queens"
+    },
+    {
+      "id": "vernon",
+      "name": "Vernon Blvd",
+      "sub": "Long Island City",
+      "lat": 40.7436,
+      "lon": -73.953,
+      "borough": "Queens"
+    },
+    {
+      "id": "hps",
+      "name": "Hunters Point South Park",
+      "sub": "Geese, gulls and the East River",
+      "lat": 40.7405,
+      "lon": -73.9605,
+      "borough": "Queens"
     }
   ],
   "routes": {
@@ -2350,6 +2646,18 @@
       "eacre",
       "wtc",
       "threelives",
+      "home",
+      "elmave",
+      "home"
+    ],
+    "2026-11-28": [
+      "home",
+      "rickys",
+      "home",
+      "vernon",
+      "gantry",
+      "hps",
+      "vernon",
       "home"
     ]
   },
