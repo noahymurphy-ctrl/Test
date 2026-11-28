@@ -2117,6 +2117,19 @@
       "placeId": "elmave"
     },
     {
+      "id": "0947",
+      "file": "photos/0947.jpg",
+      "date": "2026-11-27",
+      "time": "21:15",
+      "place": "Home base",
+      "caption": "Feet up, Friday night",
+      "w": 1200,
+      "h": 1600,
+      "approxTime": true,
+      "featured": true,
+      "placeId": "home"
+    },
+    {
       "id": "0950",
       "file": "photos/0950.jpg",
       "date": "2026-11-28",
@@ -2126,8 +2139,7 @@
       "w": 1200,
       "h": 1600,
       "approxTime": true,
-      "featured": true,
-      "placeId": "rickys"
+      "note": "left off the site at Noah’s request"
     },
     {
       "id": "0959",
@@ -2300,19 +2312,6 @@
       "approxTime": true,
       "featured": true,
       "placeId": "vernon"
-    },
-    {
-      "id": "0947",
-      "file": "photos/0947.jpg",
-      "date": "2026-11-28",
-      "time": "16:30",
-      "place": "Home base",
-      "caption": "Feet up after the walk home",
-      "w": 1200,
-      "h": 1600,
-      "approxTime": true,
-      "featured": true,
-      "placeId": "home"
     }
   ],
   "video": {
