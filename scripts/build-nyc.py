@@ -2,11 +2,13 @@
 """Builds the NYC trip site's data and images.
 
 Reads  nyc-trip/trip.json, nyc-trip/nyc-map.json and nyc-trip/photos/
-Writes public/nyc/data.js, public/nyc/img/<id>.jpg (1600px) and public/nyc/img/s/<id>.jpg (720px)
+Writes public/nyc/data.js, public/nyc/img/<id>.jpg (1600px), public/nyc/img/s/<id>.jpg (720px)
+       and public/nyc/sw.js (offline cache, versioned by content hash)
 
 Only photos marked "featured" in trip.json are published.
 Run: python3 scripts/build-nyc.py
 """
+import hashlib
 import json
 import os
 import shutil
@@ -77,3 +79,14 @@ data = {
 with open(os.path.join(OUT, 'data.js'), 'w') as f:
     f.write('window.TRIP=' + json.dumps(data, ensure_ascii=False, separators=(',', ':')) + ';\n')
 print(f'{len(photos)} photos, {len(places)} places -> public/nyc/')
+
+# service worker: precache the app shell + small images, cache big ones as they're viewed
+shell = ['./', 'index.html', 'data.js', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/apple-touch-icon.png']
+small = [f'img/s/{p["id"]}.jpg' for p in photos]
+h = hashlib.sha256()
+for f in shell[1:] + small + [f'img/{p["id"]}.jpg' for p in photos]:
+    h.update(open(os.path.join(OUT, f), 'rb').read())
+sw = open(os.path.join(ROOT, 'scripts', 'nyc-sw-template.js')).read()
+sw = sw.replace('__VERSION__', h.hexdigest()[:10]).replace('__PRECACHE__', json.dumps(shell + small))
+open(os.path.join(OUT, 'sw.js'), 'w').write(sw)
+print('sw.js version', h.hexdigest()[:10])

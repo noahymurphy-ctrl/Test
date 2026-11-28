@@ -7,6 +7,13 @@
 <meta name="description" content="Four days in New York, from a pocket notebook and 40 photos." />
 <meta name="theme-color" content="#f3eee4" media="(prefers-color-scheme: light)" />
 <meta name="theme-color" content="#0f0f0e" media="(prefers-color-scheme: dark)" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="default" />
+<meta name="apple-mobile-web-app-title" content="New York" />
+<link rel="manifest" href="manifest.webmanifest" />
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png" />
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500&family=Geist:wght@300..650&display=swap" rel="stylesheet" />
@@ -90,7 +97,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .stat span { display: block; margin-top: 8px; }
 @media (max-width: 860px) { .hero .wrap { grid-template-columns: 1fr; } .deck { width: min(100% - 28px, 440px); margin-top: 8px; } }
 
-.deck { position: relative; aspect-ratio: 4 / 5; width: min(100%, 430px); justify-self: center; touch-action: pan-y; }
+.deck { isolation: isolate; position: relative; aspect-ratio: 4 / 5; width: min(100%, 430px); justify-self: center; touch-action: pan-y; }
 .deck .card { position: absolute; inset: 0; margin: 0; border-radius: 10px; overflow: hidden; background: var(--card); box-shadow: var(--shadow);
   transition: transform .7s var(--ease), opacity .5s; cursor: pointer; will-change: transform; }
 .deck .card img { width: 100%; height: 100%; object-fit: cover; user-select: none; -webkit-user-drag: none; pointer-events: none; }
@@ -112,7 +119,7 @@ section { scroll-margin-top: 60px; }
 .map-card { display: grid; grid-template-columns: 1fr 330px; border-radius: 14px; overflow: hidden; background: var(--card); box-shadow: 0 0 0 1px var(--line-2); }
 .map-stage { position: relative; height: min(76vh, 740px); min-height: 460px; overflow: hidden; background: var(--water); touch-action: pan-y; cursor: grab; user-select: none; -webkit-user-select: none; }
 .map-stage.dragging { cursor: grabbing; }
-.map-stage > svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.map-stage > svg { position: absolute; left: -50%; top: -50%; width: 200%; height: 200%; display: block; transform-origin: 25% 25%; will-change: transform; }
 .boro { fill: var(--land); stroke: var(--coast); stroke-width: .8; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
 .route { fill: none; stroke: var(--ink); stroke-width: 1.3; vector-effect: non-scaling-stroke; stroke-linecap: round; stroke-linejoin: round; opacity: 0; transition: opacity .5s var(--ease); }
 .overlay { position: absolute; inset: 0; pointer-events: none; }
@@ -201,7 +208,7 @@ section { scroll-margin-top: 60px; }
 
 /* ---------- days ---------- */
 .days-sec { padding-bottom: 60px; }
-.day { display: grid; grid-template-columns: 290px 1fr; gap: clamp(20px, 4vw, 56px); padding: clamp(40px, 6vw, 72px) 0; border-top: 1px solid var(--line-2); }
+.day { content-visibility: auto; contain-intrinsic-size: auto 1200px; display: grid; grid-template-columns: 290px 1fr; gap: clamp(20px, 4vw, 56px); padding: clamp(40px, 6vw, 72px) 0; border-top: 1px solid var(--line-2); }
 .day-side { position: sticky; top: 76px; align-self: start; }
 .day-n { font-family: var(--serif); font-size: clamp(104px, 12vw, 150px); line-height: .78; letter-spacing: -.06em; margin-left: -.04em; }
 .day-w { font-size: 17px; font-weight: 600; letter-spacing: -.02em; margin: 18px 0 2px; }
@@ -247,6 +254,8 @@ footer .sig { font-family: var(--serif); font-size: clamp(38px, 5.5vw, 60px); li
 .lb-stage img { position: absolute; inset: 0 56px; margin: auto; width: auto; height: auto; max-width: calc(100% - 112px); max-height: 100%; object-fit: contain;
   border-radius: 4px; transition: opacity .25s, transform .45s var(--ease); }
 .lb-stage img.out { opacity: 0; transform: scale(.985); }
+.lb-stage img.drag { transition: none; }
+.lb { transition: opacity .35s var(--ease), visibility 0s .35s, background-color .2s; }
 .lb-nav { position: absolute; top: 50%; translate: 0 -50%; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: rgba(255,255,255,.08); }
 .lb-nav:hover { background: rgba(255,255,255,.16); }
 .lb-nav.p { left: 8px; } .lb-nav.n { right: 8px; }
@@ -256,6 +265,27 @@ footer .sig { font-family: var(--serif); font-size: clamp(38px, 5.5vw, 60px); li
 .lb-cap p { margin: 3px 0 0; color: rgba(243,238,228,.6); font-size: 14px; }
 .lb-cap .meta { color: rgba(243,238,228,.5); }
 @media (max-width: 640px) { .lb-stage img { inset: 0 8px; max-width: calc(100% - 16px); } .lb-nav { display: none; } }
+
+/* ---------- app tab bar (phones + installed app) ---------- */
+.tabs { position: fixed; left: 0; right: 0; bottom: 0; z-index: 50; display: none; justify-content: space-around;
+  padding: 6px 8px calc(6px + env(safe-area-inset-bottom)); background: color-mix(in srgb, var(--paper) 82%, transparent);
+  backdrop-filter: blur(18px) saturate(1.3); -webkit-backdrop-filter: blur(18px) saturate(1.3); border-top: 1px solid var(--line); }
+.tabs a { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 6px 0 2px; color: var(--ink-3); text-decoration: none;
+  font-size: 11px; font-weight: 500; transition: color .25s; -webkit-user-select: none; user-select: none; }
+.tabs a svg { width: 22px; height: 22px; transition: transform .35s var(--ease); }
+.tabs a.on { color: var(--ink); }
+.tabs a:active svg { transform: scale(.86); }
+@media (max-width: 640px) {
+  .tabs { display: flex; }
+  .nav a { display: none; }
+  body { padding-bottom: calc(62px + env(safe-area-inset-bottom)); }
+  .map-card.full { bottom: calc(62px + env(safe-area-inset-bottom)); }
+}
+@media (display-mode: standalone) {
+  html, body { overscroll-behavior-y: none; }
+  .bar, .tabs, .map-ui, .seg, .play { -webkit-user-select: none; user-select: none; }
+  img { -webkit-touch-callout: none; }
+}
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
@@ -346,6 +376,12 @@ footer .sig { font-family: var(--serif); font-size: clamp(38px, 5.5vw, 60px); li
   </div>
 </footer>
 
+<nav class="tabs" id="tabs" aria-label="Sections">
+  <a href="#top" data-s="top" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="4" y="6" width="13" height="14" rx="2"/><path d="M8 3.5h10a2 2 0 0 1 2 2V17"/></svg>Photos</a>
+  <a href="#map" data-s="map"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.2"/></svg>Map</a>
+  <a href="#days" data-s="days"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M5 4.5h11a3 3 0 0 1 3 3v12H8a3 3 0 0 1-3-3z"/><path d="M5 16.5a3 3 0 0 1 3-3h11M9 8h6"/></svg>Days</a>
+</nav>
+
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Photo viewer">
   <div class="lb-top"><span class="meta" id="lbCount"></span>
     <button class="lb-x" id="lbX" aria-label="Close"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 3l10 10M13 3L3 13"/></svg></button></div>
@@ -384,7 +420,13 @@ $('#theme').onclick = () => {
   const dark = root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
   root.dataset.theme = dark ? 'light' : 'dark';
   try { localStorage.setItem('nyc-theme', root.dataset.theme); } catch {}
+  syncMeta();
 };
+function syncMeta() {
+  if (!root.dataset.theme) return;
+  document.querySelectorAll('meta[name="theme-color"]').forEach(m => { m.removeAttribute('media'); m.content = root.dataset.theme === 'dark' ? '#0f0f0e' : '#f3eee4'; });
+}
+syncMeta();
 const bar = $('#bar');
 addEventListener('scroll', () => bar.classList.toggle('scrolled', scrollY > 8), { passive: true });
 
@@ -436,12 +478,16 @@ deck.appendChild(h('div', { class: 'deck-hint meta' }, 'Tap or swipe'));
 /* ---------- lightbox ---------- */
 const lb = $('#lb'), lbImg = $('#lbImg');
 let lbList = photos, lbI = 0, lastFocus = null;
-const lbShow = i => {
+const lbShow = (i, dir = 0) => {
   lbI = (i + lbList.length) % lbList.length;
   const p = lbList[lbI];
   lbImg.classList.add('out');
   const im = new Image(); im.src = img(p.id);
-  const swap = () => { lbImg.src = im.src; lbImg.alt = p.caption; lbImg.classList.remove('out'); };
+  const swap = () => {
+    lbImg.src = im.src; lbImg.alt = p.caption;
+    if (dir) { lbImg.classList.add('drag'); lbImg.style.transform = `translateX(${dir * 48}px)`; lbImg.offsetWidth; lbImg.classList.remove('drag'); lbImg.style.transform = ''; }
+    lbImg.classList.remove('out');
+  };
   im.decode ? im.decode().then(swap, swap) : (im.onload = swap);
   $('#lbH').textContent = p.caption;
   $('#lbP2').textContent = `${p.place} · ${T.days[dayIdx(p.date)].label}, ${fmtTime(p.time)}`;
@@ -455,17 +501,39 @@ const openLb = (id, list = photos) => {
   lb.classList.add('open'); document.body.style.overflow = 'hidden'; $('#lbX').focus();
 };
 const closeLb = () => { lb.classList.remove('open'); document.body.style.overflow = card.classList.contains('full') ? 'hidden' : ''; lastFocus?.focus?.(); };
-$('#lbX').onclick = closeLb; $('#lbP').onclick = () => lbShow(lbI - 1); $('#lbN').onclick = () => lbShow(lbI + 1);
+$('#lbX').onclick = closeLb;
 lb.addEventListener('click', e => { if (e.target === lb || e.target.id === 'lbStage') closeLb(); });
 addEventListener('keydown', e => {
   if (!lb.classList.contains('open')) return;
   if (e.key === 'Escape') closeLb();
-  if (e.key === 'ArrowRight') lbShow(lbI + 1);
-  if (e.key === 'ArrowLeft') lbShow(lbI - 1);
+  if (e.key === 'ArrowRight') lbShow(lbI + 1, 1);
+  if (e.key === 'ArrowLeft') lbShow(lbI - 1, -1);
 });
-let lbx = null;
-$('#lbStage').addEventListener('touchstart', e => lbx = e.touches[0].clientX, { passive: true });
-$('#lbStage').addEventListener('touchend', e => { if (lbx == null) return; const d = e.changedTouches[0].clientX - lbx; if (Math.abs(d) > 50) lbShow(lbI + (d < 0 ? 1 : -1)); lbx = null; });
+let lt = null;
+const lbStage = $('#lbStage');
+lbStage.addEventListener('touchstart', e => { if (e.touches.length === 1) lt = { x: e.touches[0].clientX, y: e.touches[0].clientY, t: performance.now(), axis: null }; else lt = null; }, { passive: true });
+lbStage.addEventListener('touchmove', e => {
+  if (!lt) return;
+  const dx = e.touches[0].clientX - lt.x, dy = e.touches[0].clientY - lt.y;
+  if (!lt.axis && Math.hypot(dx, dy) > 8) lt.axis = Math.abs(dx) > Math.abs(dy) ? 'x' : 'y';
+  if (!lt.axis) return;
+  e.preventDefault(); lbImg.classList.add('drag'); lt.dx = dx; lt.dy = dy;
+  if (lt.axis === 'x') lbImg.style.transform = `translateX(${dx}px)`;
+  else { const k = Math.max(0, dy); lbImg.style.transform = `translateY(${k}px) scale(${1 - Math.min(k, 400) / 2000})`; lb.style.backgroundColor = `rgba(12,12,11,${1 - Math.min(k, 300) / 450})`; }
+}, { passive: false });
+lbStage.addEventListener('touchend', () => {
+  if (!lt || !lt.axis) return (lt = null);
+  const v = (lt.axis === 'x' ? lt.dx : lt.dy) / Math.max(1, performance.now() - lt.t);
+  lbImg.classList.remove('drag'); lb.style.backgroundColor = '';
+  if (lt.axis === 'x' && (Math.abs(lt.dx) > 70 || Math.abs(v) > .45)) {
+    const dir = lt.dx < 0 ? 1 : -1;
+    lbImg.style.transform = `translateX(${-dir * innerWidth * .6}px)`; lbImg.classList.add('out');
+    setTimeout(() => { lbImg.style.transform = ''; lbShow(lbI + dir, dir); }, 180);
+  } else if (lt.axis === 'y' && (lt.dy > 110 || v > .5)) { lbImg.style.transform = ''; closeLb(); }
+  else lbImg.style.transform = '';
+  lt = null;
+});
+$('#lbP').onclick = () => lbShow(lbI - 1, -1); $('#lbN').onclick = () => lbShow(lbI + 1, 1);
 
 /* ---------- map ---------- */
 const stage = $('#stage'), vp = $('#vp'), pinsEl = $('#pins'), labelsEl = $('#labels'), panel = $('#panel'), card = $('#mapCard');
@@ -516,10 +584,24 @@ const viewFor = (b, pad = 60) => {
   return { s, tx: W / 2 - (b[0] + b[2]) / 2 * s, ty: H / 2 + 14 - (b[1] + b[3]) / 2 * s };
 };
 const clampS = s => Math.max(fitS * .6, Math.min(fitS * 16, s));
+const svgEl = $('#svg');
+let cS = null, cX = 0, cY = 0, commitT = 0;
+const commitLand = () => {
+  cS = S; cX = TX; cY = TY;
+  vp.setAttribute('transform', `translate(${(TX + W / 2).toFixed(2)},${(TY + H / 2).toFixed(2)}) scale(${S.toFixed(5)})`);
+  svgEl.style.transform = '';
+};
+const drawLand = () => {
+  if (cS === null) return commitLand();
+  const k = S / cS, dx = TX - cX * k, dy = TY - cY * k;
+  if (k > 2.5 || k < .5 || Math.abs(dx) > W * .45 || Math.abs(dy) > H * .45) return commitLand();
+  svgEl.style.transform = `translate3d(${dx.toFixed(2)}px,${dy.toFixed(2)}px,0) scale(${k.toFixed(5)})`;
+  clearTimeout(commitT); commitT = setTimeout(commitLand, 140);
+};
 let raf = 0;
 const apply = () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(render); };
 const render = () => {
-  vp.setAttribute('transform', `translate(${TX.toFixed(2)},${TY.toFixed(2)}) scale(${S.toFixed(4)})`);
+  drawLand();
   const z = S / fitS;
   for (const l of labelEls) { l.e.style.transform = `translate3d(${(l.x * S + TX).toFixed(1)}px,${(l.y * S + TY).toFixed(1)}px,0)`; l.e.style.opacity = z > 3 ? 0 : 1; }
   const inDay = p => !dayFilter || p.days.includes(dayFilter);
@@ -556,13 +638,13 @@ const resize = () => {
   const v = viewFor(bounds(T.places.map(p => p.id)));
   fitS = v.s;
   if (first) { S = v.s; TX = v.tx; TY = v.ty; } else { TX = W / 2 - cx * S; TY = H / 2 - cy * S; }
-  render();
+  cS = null; render();
 };
 new ResizeObserver(resize).observe(stage);
 
 let anim = 0;
 const flyTo = (v, dur = 900) => {
-  cancelAnimationFrame(anim);
+  cancelAnimationFrame(anim); stopFling();
   if (reduce) dur = 1;
   const a = { s: S, cx: (W / 2 - TX) / S, cy: (H / 2 - TY) / S };
   const b = { s: v.s, cx: (W / 2 - v.tx) / v.s, cy: (H / 2 - v.ty) / v.s };
@@ -590,21 +672,37 @@ $('#zfull').onclick = () => {
 };
 addEventListener('keydown', e => { if (e.key === 'Escape' && card.classList.contains('full') && !lb.classList.contains('open')) $('#zfull').click(); });
 
-// gestures
-let dragged = false, drag = null;
+// gestures, with a little momentum when you let go
+let dragged = false, drag = null, samples = [], flingRaf = 0;
+const track = (x, y) => { const t = performance.now(); samples.push({ x, y, t }); while (samples.length > 2 && t - samples[0].t > 90) samples.shift(); };
+const stopFling = () => { cancelAnimationFrame(flingRaf); samples = []; };
+const fling = () => {
+  if (samples.length < 2 || reduce) return (samples = []);
+  const a = samples[0], b = samples[samples.length - 1], dt = Math.max(16, b.t - a.t);
+  if (performance.now() - b.t > 60) return (samples = []);
+  let vx = (b.x - a.x) / dt, vy = (b.y - a.y) / dt, last = performance.now();
+  samples = [];
+  const step = t => {
+    const d = Math.min(32, t - last); last = t;
+    TX += vx * d; TY += vy * d; const f = Math.pow(.94, d / 16); vx *= f; vy *= f;
+    apply();
+    if (Math.hypot(vx, vy) > .02) flingRaf = requestAnimationFrame(step);
+  };
+  flingRaf = requestAnimationFrame(step);
+};
 const hintEl = $('#hint'); let hintT = 0;
 const showHint = t => { hintEl.textContent = t; hintEl.classList.add('show'); clearTimeout(hintT); hintT = setTimeout(() => hintEl.classList.remove('show'), 1400); };
 stage.addEventListener('pointerdown', e => {
   if (e.pointerType === 'touch' || e.button !== 0 || e.target.closest('.map-ui')) return;
-  drag = { x: e.clientX, y: e.clientY, tx: TX, ty: TY }; dragged = false; stopPlay();
+  drag = { x: e.clientX, y: e.clientY, tx: TX, ty: TY }; dragged = false; stopPlay(); stopFling(); cancelAnimationFrame(anim); track(e.clientX, e.clientY);
 });
 addEventListener('pointermove', e => {
   if (!drag) return;
   const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
   if (!dragged && Math.hypot(dx, dy) > 4) { dragged = true; stage.classList.add('dragging'); }
-  if (dragged) { TX = drag.tx + dx; TY = drag.ty + dy; apply(); }
+  if (dragged) { TX = drag.tx + dx; TY = drag.ty + dy; track(e.clientX, e.clientY); apply(); }
 });
-addEventListener('pointerup', () => { if (drag) { drag = null; stage.classList.remove('dragging'); setTimeout(() => dragged = false, 0); } });
+addEventListener('pointerup', () => { if (drag) { drag = null; stage.classList.remove('dragging'); if (dragged) fling(); setTimeout(() => dragged = false, 0); } });
 stage.addEventListener('dblclick', e => { if (e.target.closest('.map-ui, .pin')) return; const r = stage.getBoundingClientRect(); stopPlay(); zoomAt(1.8, e.clientX - r.left, e.clientY - r.top); });
 stage.addEventListener('wheel', e => {
   if (e.ctrlKey || e.metaKey) {
@@ -619,7 +717,7 @@ const tinfo = ts => { const a = ts[0], b = ts[1] || ts[0]; return { x: (a.client
 const full = () => card.classList.contains('full');
 stage.addEventListener('touchstart', e => {
   if (e.target.closest('.map-ui')) return;
-  if (e.touches.length === 2 || (full() && e.touches.length === 1)) { touch = { ...tinfo(e.touches), s: S, tx: TX, ty: TY, n: e.touches.length }; dragged = false; stopPlay(); }
+  if (e.touches.length === 2 || (full() && e.touches.length === 1)) { touch = { ...tinfo(e.touches), s: S, tx: TX, ty: TY, n: e.touches.length }; dragged = false; stopPlay(); stopFling(); cancelAnimationFrame(anim); }
   else touch = null;
 }, { passive: true });
 stage.addEventListener('touchmove', e => {
@@ -629,11 +727,11 @@ stage.addEventListener('touchmove', e => {
   const r = stage.getBoundingClientRect(), c = tinfo(e.touches);
   const ns = touch.n === 2 && touch.d > 0 ? clampS(touch.s * c.d / touch.d) : touch.s;
   const mx = (touch.x - r.left - touch.tx) / touch.s, my = (touch.y - r.top - touch.ty) / touch.s;
-  S = ns; TX = c.x - r.left - mx * S; TY = c.y - r.top - my * S;
+  S = ns; TX = c.x - r.left - mx * S; TY = c.y - r.top - my * S; track(c.x, c.y);
   if (Math.hypot(c.x - touch.x, c.y - touch.y) > 6 || Math.abs(c.d - touch.d) > 6) dragged = true;
   apply();
 }, { passive: false });
-stage.addEventListener('touchend', e => { touch = null; if (e.touches.length === 0) setTimeout(() => dragged = false, 0); });
+stage.addEventListener('touchend', e => { const had = !!touch; touch = null; if (e.touches.length === 0) { if (had && dragged) fling(); else samples = []; setTimeout(() => dragged = false, 0); } });
 stage.addEventListener('click', e => { if (!dragged && !e.target.closest('.pin, .map-ui')) { stopPlay(); select(null); } });
 
 // day filter
@@ -777,6 +875,24 @@ const io = new IntersectionObserver(es => es.forEach(e => {
   io.unobserve(e.target);
 }), { rootMargin: '0px 0px -8% 0px' });
 document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+// tab bar follows the scroll
+const tabs = [...document.querySelectorAll('#tabs a')];
+const secs = { top: $('.hero'), map: $('#map'), days: $('#days') };
+const tabIO = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return;
+  const k = Object.keys(secs).find(k => secs[k] === e.target);
+  tabs.forEach(t => t.classList.toggle('on', t.dataset.s === k));
+}), { rootMargin: '-45% 0px -50% 0px' });
+Object.values(secs).forEach(s => tabIO.observe(s));
+tabs.forEach(t => t.addEventListener('click', e => {
+  e.preventDefault();
+  const el = secs[t.dataset.s];
+  scrollTo({ top: t.dataset.s === 'top' ? 0 : el.getBoundingClientRect().top + scrollY - 52, behavior: reduce ? 'auto' : 'smooth' });
+}));
+
+// works offline once installed (GitHub Pages); harmless where service workers aren't allowed
+if ('serviceWorker' in navigator) addEventListener('load', () => { try { navigator.serviceWorker.register('sw.js').catch(() => {}); } catch {} });
 
 setDay(null, false);
 })();
