@@ -83,7 +83,7 @@ A static PWA at **`/Test/frame/`** (source in `public/frame/`, no build step). P
 
 A photo journal of a four-day NYC trip at **`/Test/nyc/`** (static, in `public/nyc/`). Interactive black-and-white map of every stop with the best photos at each place, a day-by-day section copied from the notebook, and a photo viewer.
 
-**Live:** https://noahymurphy-ctrl.github.io/Test/nyc/
+**Moved:** now lives in its own repository, https://github.com/noahymurphy-ctrl/NYC (site: https://noahymurphy-ctrl.github.io/NYC/). /Test/nyc/ redirects there.
 
 - Source data: `nyc-trip/trip.json` (notebook transcription, places, routes, photo captions; `featured: true` marks the 40 published photos), `nyc-trip/photos/` (all 122 kept photos), `nyc-trip/nyc-map.json` (simplified borough outlines from NYC Open Data)
 - Rebuild after changing the data: `python3 scripts/build-nyc.py`
