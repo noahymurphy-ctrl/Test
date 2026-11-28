@@ -104,17 +104,35 @@ html.ready .stat { transform: translate3d(0,10px,0); }
 .stats { display: flex; gap: clamp(24px, 4vw, 48px); margin-top: 36px; flex-wrap: wrap; }
 .stat b { display: block; font-size: clamp(24px, 2.6vw, 30px); font-weight: 500; line-height: 1; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
 .stat span { display: block; margin-top: 8px; }
-@media (max-width: 860px) { .hero .wrap { grid-template-columns: 1fr; } .deck { width: min(100% - 28px, 440px); margin-top: 8px; } }
+@media (max-width: 860px) { .hero .wrap { grid-template-columns: 1fr; } .strip-wrap { margin-inline: -16px; } }
 
-.deck { isolation: isolate; position: relative; aspect-ratio: 4 / 5; width: min(100%, 430px); justify-self: center; touch-action: pan-y; }
-.deck .card { position: absolute; inset: 0; margin: 0; border-radius: 10px; overflow: hidden; background: var(--card); box-shadow: 0 1px 2px rgba(20,20,19,.08), 0 8px 24px rgba(20,20,19,.10);
-  cursor: grab; opacity: 0; visibility: hidden; backface-visibility: hidden; -webkit-user-select: none; user-select: none; }
-.deck.dragging .card { cursor: grabbing; }
-.deck .card img { width: 100%; height: 100%; object-fit: cover; user-select: none; -webkit-user-drag: none; pointer-events: none; }
-.deck .card figcaption { position: absolute; left: 0; right: 0; bottom: 0; padding: 48px 16px 14px; color: #f6f2ea; font-size: 13px; font-weight: 500;
+/* photo strip: native scrolling (120 Hz on ProMotion); tilt and scale follow scroll position in CSS */
+.strip-wrap { position: relative; min-width: 0; opacity: 0; transform: translate3d(0,16px,0); }
+html.ready .strip-wrap { animation: rise 1s .45s var(--ease) both; }
+.strip { display: flex; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: none;
+  padding: 14px 8% 20px; scroll-padding-inline: 8%; outline: none; -webkit-user-select: none; user-select: none; }
+.strip::-webkit-scrollbar { display: none; }
+.strip.dragging { scroll-snap-type: none; cursor: grabbing; }
+.strip figure { flex: 0 0 84%; margin: 0 1%; aspect-ratio: 4 / 5; position: relative; border-radius: 12px; overflow: hidden; background: var(--paper-2);
+  scroll-snap-align: center; scroll-snap-stop: always; cursor: pointer;
+  box-shadow: 0 1px 2px rgba(20,20,19,.08), 0 10px 28px rgba(20,20,19,.12); }
+.strip img { width: 100%; height: 100%; object-fit: cover; -webkit-user-drag: none; pointer-events: none; }
+.strip figcaption { position: absolute; left: 0; right: 0; bottom: 0; padding: 48px 16px 14px; color: #f6f2ea; font-size: 13px; font-weight: 500;
   background: linear-gradient(transparent, rgba(0,0,0,.5)); display: flex; justify-content: space-between; gap: 8px; }
-.deck .card figcaption span + span { opacity: .75; font-weight: 400; }
-.deck-hint { position: absolute; bottom: -32px; left: 0; right: 0; text-align: center; }
+.strip figcaption span + span { opacity: .75; font-weight: 400; }
+@supports (animation-timeline: view()) {
+  .strip figure { animation: strip-card linear both; animation-timeline: view(inline); }
+  @keyframes strip-card {
+    0% { transform: translate3d(8%,0,0) scale(.84) rotate(-6deg); opacity: .5; }
+    50% { transform: none; opacity: 1; }
+    100% { transform: translate3d(-8%,0,0) scale(.84) rotate(6deg); opacity: .5; }
+  }
+}
+.strip-ui { display: flex; align-items: center; justify-content: center; gap: 14px; margin-top: 2px; }
+.strip-ui button { width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; color: var(--ink-2); transition: background .2s, color .2s; }
+.strip-ui button:hover { background: var(--paper-2); color: var(--ink); }
+.strip-ui svg { width: 14px; height: 14px; }
+@media (pointer: coarse) { .strip-ui button { display: none; } }
 
 /* ---------- sections ---------- */
 section { scroll-margin-top: 60px; }
@@ -339,7 +357,14 @@ footer .sig { font-family: var(--serif); font-size: clamp(38px, 5.5vw, 60px); li
         <p class="lede">Five days, one pocket notebook, and a lot of walking.</p>
         <div class="stats" id="stats"></div>
       </div>
-      <div class="deck" id="deck" aria-label="Photo deck. Tap to shuffle."></div>
+      <div class="strip-wrap">
+        <div class="strip" id="strip" tabindex="0" role="region" aria-label="Photos, swipe sideways"></div>
+        <div class="strip-ui">
+          <button id="stripP" aria-label="Previous photo"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 2.5L4.5 7 9 11.5"/></svg></button>
+          <span class="meta" id="stripN">1 / 10</span>
+          <button id="stripN2" aria-label="Next photo"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 2.5L9.5 7 5 11.5"/></svg></button>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -464,104 +489,32 @@ const fontsIn = Promise.race([document.fonts ? document.fonts.load('400 120px "E
 fontsIn.then(() => requestAnimationFrame(() => root.classList.add('ready')));
 
 const deckIds = ['0927', '0814', '0937', '0748', '0773', '0932', '0868', '5764', '0821', '0750'];
-// photo stack: every card is a small spring, so drags, throws and the shuffle all glide
-const deck = $('#deck');
-const cards = deckIds.map(id => photos.find(p => p.id === id)).filter(Boolean).map((p, i) => {
-  const el = h('figure', { class: 'card' });
-  el.innerHTML = `<img ${i < 3 ? 'src' : 'data-src'}="img/m/${p.id}.jpg" alt="${esc(p.caption)}" decoding="async" draggable="false"><figcaption><span>${esc(p.place)}</span><span>${SHORT[p.date]} ${fmtTime(p.time)}</span></figcaption>`;
-  deck.appendChild(el);
-  return { el, x: 0, y: 28, r: 0, s: .96, o: 0, vx: 0, vy: 0, vr: 0, vs: 0, vo: 0, t: null, vis: false };
+// photo strip: the browser scrolls it natively, so the finger drag runs at the display's full refresh rate
+const strip = $('#strip'), stripN = $('#stripN');
+const stripPhotos = deckIds.map(id => photos.find(p => p.id === id)).filter(Boolean);
+strip.innerHTML = stripPhotos.map((p, i) => `<figure data-id="${p.id}"><img src="img/m/${p.id}.jpg" alt="${esc(p.caption)}" ${i > 2 ? 'loading="lazy"' : ''} decoding="async" draggable="false"><figcaption><span>${esc(p.place)}</span><span>${SHORT[p.date]} ${fmtTime(p.time)}</span></figcaption></figure>`).join('');
+const figs = [...strip.children];
+let stripI = 0;
+const stripIO = new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting) { stripI = figs.indexOf(e.target); stripN.textContent = `${stripI + 1} / ${figs.length}`; }
+}), { root: strip, threshold: .6 });
+figs.forEach(f => stripIO.observe(f));
+const stripGo = d => figs[Math.max(0, Math.min(figs.length - 1, stripI + d))].scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'nearest', inline: 'center' });
+$('#stripP').onclick = () => stripGo(-1); $('#stripN2').onclick = () => stripGo(1);
+strip.addEventListener('keydown', e => { if (e.key === 'ArrowRight') { e.preventDefault(); stripGo(1); } if (e.key === 'ArrowLeft') { e.preventDefault(); stripGo(-1); } });
+// mouse: drag to scroll (touch and trackpads already scroll natively)
+let md = null, mdMoved = false;
+strip.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse' || e.button) return; md = { x: e.clientX, l: strip.scrollLeft }; mdMoved = false; });
+addEventListener('pointermove', e => {
+  if (!md) return; const dx = e.clientX - md.x;
+  if (!mdMoved && Math.abs(dx) > 4) { mdMoved = true; strip.classList.add('dragging'); }
+  if (mdMoved) strip.scrollLeft = md.l - dx;
 });
-const TILT = [-.8, 3, -4.5, 5.5, -6.5];
-const pose = k => k > 4 ? { x: 30, y: -25, r: -6.5, s: .85, o: 0 } : { x: k * 6, y: k * -5, r: TILT[k], s: 1 - k * .03, o: 1 };
-const mix = (a, b, t) => ({ x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t, r: a.r + (b.r - a.r) * t, s: a.s + (b.s - a.s) * t, o: a.o + (b.o - a.o) * t });
-const KEYS = ['x', 'y', 'r', 's', 'o'], EPS = { x: .1, y: .1, r: .02, s: .0005, o: .002 };
-let order = cards.map((_, i) => i), dragX = 0, dragging = false, flying = null, deckRaf = 0, deckLast = 0;
-const dw = () => deck.offsetWidth || 400;
-const aim = () => {
-  const t = Math.min(1, Math.abs(dragX) / (dw() * .6));
-  order.forEach((ci, k) => {
-    const c = cards[ci]; if (c === flying) return;
-    c.el.style.zIndex = 100 - k;
-    c.t = k === 0 ? { x: dragX, y: Math.abs(dragX) * .04, r: TILT[0] + dragX / 16, s: 1, o: 1 } : mix(pose(k), pose(k - 1), t);
-  });
-};
-const recycle = () => {
-  const c = flying; flying = null;
-  const p = pose(order.indexOf(cards.indexOf(c)));
-  Object.assign(c, { x: p.x, y: p.y + 14, r: p.r, s: p.s * .95, o: 0, vx: 0, vy: 0, vr: 0, vs: 0, vo: 0 });
-  aim();
-};
-const deckTick = now => {
-  const dt = Math.min(1 / 30, (now - deckLast) / 1000); deckLast = now;
-  const K = reduce ? 2000 : 230, D = reduce ? 90 : 25;
-  let moving = false;
-  for (const c of cards) {
-    const held = dragging && c === cards[order[0]];
-    for (const k of KEYS) {
-      const g = c.t[k];
-      if (held && (k === 'x' || k === 'r' || k === 'y')) { c[k] = g; continue; }
-      c['v' + k] += ((g - c[k]) * K - c['v' + k] * D) * dt;
-      c[k] += c['v' + k] * dt;
-      if (Math.abs(g - c[k]) > EPS[k] || Math.abs(c['v' + k]) > EPS[k]) moving = true; else { c[k] = g; c['v' + k] = 0; }
-    }
-    c.el.style.transform = `translate3d(${c.x.toFixed(2)}px,${c.y.toFixed(2)}px,0) rotate(${c.r.toFixed(3)}deg) scale(${c.s.toFixed(4)})`;
-    c.el.style.opacity = Math.max(0, Math.min(1, c.o)).toFixed(3);
-    const vis = c.o > .01;
-    if (vis !== c.vis) { c.vis = vis; c.el.style.visibility = vis ? 'visible' : 'hidden'; c.el.style.willChange = vis ? 'transform, opacity' : 'auto'; }
-  }
-  if (flying && Math.abs(flying.x) > dw() * 1.15) { recycle(); moving = true; }
-  deckRaf = moving || dragging ? requestAnimationFrame(deckTick) : 0;
-};
-const kick = () => { aim(); if (!deckRaf) { deckLast = performance.now(); deckRaf = requestAnimationFrame(deckTick); } };
-const throwTop = (dir, v = 0) => {
-  if (flying) recycle();
-  const c = cards[order[0]];
-  flying = c; order.push(order.shift());
-  c.el.style.zIndex = 200;
-  c.t = { x: dir * dw() * 1.4, y: 40, r: TILT[0] + dir * 24, s: 1, o: 1 };
-  c.vx = dir * Math.max(1500, Math.abs(v)); c.vr = dir * 60;
-  dragX = 0; kick();
-  const next = cards[order[0]].el.querySelector('img'); next.decode?.().catch(() => {});
-};
-let dpid = null, dsx = 0, dsy = 0, dlx = 0, dlt = 0, dvel = 0, daxis = null;
-deck.addEventListener('pointerdown', e => {
-  if (e.pointerType === 'mouse' && e.button) return;
-  dpid = e.pointerId; dsx = dlx = e.clientX; dsy = e.clientY; dlt = performance.now(); dvel = 0; daxis = null;
+addEventListener('pointerup', () => {
+  if (!md) return; md = null;
+  if (mdMoved) { const keep = strip.scrollLeft; strip.classList.remove('dragging'); strip.scrollLeft = keep; const c = figs.reduce((b, f) => Math.abs(f.offsetLeft + f.offsetWidth / 2 - strip.scrollLeft - strip.clientWidth / 2) < Math.abs(b.offsetLeft + b.offsetWidth / 2 - strip.scrollLeft - strip.clientWidth / 2) ? f : b); c.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' }); }
 });
-deck.addEventListener('pointermove', e => {
-  if (e.pointerId !== dpid) return;
-  const dx = e.clientX - dsx, dy = e.clientY - dsy;
-  if (!daxis && Math.hypot(dx, dy) > 6) {
-    daxis = Math.abs(dx) > Math.abs(dy) ? 'x' : 'y';
-    if (daxis === 'x') { dragging = true; deck.classList.add('dragging'); try { deck.setPointerCapture(dpid); } catch {} }
-  }
-  if (daxis !== 'x') return;
-  const t = performance.now(); dvel = dvel * .6 + .4 * (e.clientX - dlx) / Math.max(1, t - dlt) * 1000; dlx = e.clientX; dlt = t;
-  dragX = dx; kick();
-});
-const release = (e, cancelled) => {
-  if (e.pointerId !== dpid) return; dpid = null;
-  const wasDrag = daxis === 'x'; daxis = null;
-  if (!wasDrag) { if (!cancelled) throwTop(1); return; }
-  dragging = false; deck.classList.remove('dragging');
-  if (performance.now() - dlt > 80) dvel = 0;
-  const dir = Math.sign(dragX || dvel) || 1;
-  if (!cancelled && (Math.abs(dragX) > dw() * .25 || Math.abs(dvel) > 500)) { const c = cards[order[0]]; c.vx = dvel; throwTop(dir, dvel); }
-  else { cards[order[0]].vx = dvel * .3; dragX = 0; kick(); }
-};
-deck.addEventListener('pointerup', e => release(e, false));
-deck.addEventListener('pointercancel', e => release(e, true));
-deck.addEventListener('keydown', e => { if (e.key === 'ArrowRight' || e.key === 'Enter' || e.key === ' ') { e.preventDefault(); throwTop(1); } if (e.key === 'ArrowLeft') throwTop(-1); });
-deck.tabIndex = 0;
-// the stack settles in after the headline, once its first photos are decoded; the rest load when the page is idle
-cards.forEach((c, i) => { const p = pose(i); c.x = p.x; c.y = p.y + 36 + i * 6; c.r = p.r; c.s = p.s * .97; });
-const firstDecoded = Promise.race([Promise.all(cards.slice(0, 3).map(c => c.el.querySelector('img').decode().catch(() => {}))), new Promise(r => setTimeout(r, 2500))]);
-Promise.all([fontsIn, firstDecoded]).then(() => setTimeout(kick, 350));
-const loadRest = () => cards.slice(3).forEach(c => { const im = c.el.querySelector('img'); if (im.dataset.src) { im.src = im.dataset.src; delete im.dataset.src; } });
-addEventListener('load', () => (window.requestIdleCallback || (f => setTimeout(f, 1200)))(loadRest, { timeout: 3000 }));
-deck.addEventListener('pointerdown', loadRest, { once: true });
-deck.appendChild(h('div', { class: 'deck-hint meta' }, 'Tap or swipe'));
+strip.addEventListener('click', e => { if (mdMoved) return; const f = e.target.closest('figure'); if (f) openLb(f.dataset.id, stripPhotos); });
 
 /* ---------- lightbox ---------- */
 const lb = $('#lb'), lbImg = $('#lbImg');
