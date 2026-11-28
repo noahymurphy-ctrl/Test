@@ -9,7 +9,7 @@
 <meta name="theme-color" content="#0f0f0e" media="(prefers-color-scheme: dark)" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@300..650&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500&family=Geist:wght@300..650&display=swap" rel="stylesheet" />
 <style>
 :root {
   --paper: #f3eee4;
@@ -24,7 +24,7 @@
   --land: #f8f4ec;
   --coast: rgba(20,20,19,.38);
   --shadow: 0 1px 2px rgba(20,20,19,.06), 0 10px 30px rgba(20,20,19,.08);
-  --serif: "Instrument Serif", "Iowan Old Style", Georgia, serif;
+  --serif: "EB Garamond", "Adobe Garamond Pro", Garamond, Georgia, serif;
   --sans: "Geist", -apple-system, "SF Pro Text", system-ui, sans-serif;
   --ease: cubic-bezier(.2,.7,.1,1);
   color-scheme: light;
@@ -80,9 +80,9 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 /* ---------- hero ---------- */
 .hero { padding: clamp(28px, 6vw, 80px) 0 clamp(48px, 8vw, 110px); overflow-x: clip; }
 .hero .wrap { display: grid; grid-template-columns: 1.15fr .85fr; gap: clamp(28px, 5vw, 80px); align-items: center; }
-.title { font-family: var(--serif); font-weight: 400; font-size: clamp(80px, 15vw, 190px); line-height: .84; letter-spacing: -.035em; margin: 14px 0 0; }
+.title { font-family: var(--serif); font-weight: 400; font-size: clamp(84px, 11.5vw, 172px); line-height: .8; letter-spacing: -.055em; margin: 18px 0 0 -.04em; white-space: nowrap; }
+.title .w { display: inline-block; }
 .title .l { display: inline-block; opacity: 0; transform: translateY(.3em); animation: rise 1s var(--ease) forwards; }
-.title em { font-style: italic; }
 @keyframes rise { to { opacity: 1; transform: none; } }
 .lede { font-size: clamp(17px, 1.6vw, 19px); line-height: 1.5; color: var(--ink-2); margin: 26px 0 0; max-width: 26em; }
 .stats { display: flex; gap: clamp(24px, 4vw, 48px); margin-top: 36px; flex-wrap: wrap; }
@@ -102,8 +102,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 /* ---------- sections ---------- */
 section { scroll-margin-top: 60px; }
 .sec-head { display: flex; align-items: end; justify-content: space-between; gap: 16px 32px; margin-bottom: 24px; flex-wrap: wrap; }
-.sec-head h2 { font-family: var(--serif); font-weight: 400; font-size: clamp(44px, 6.5vw, 76px); line-height: .92; letter-spacing: -.03em; margin: 0; }
-.sec-head h2 em { color: var(--ink-3); }
+.sec-head h2 { font-family: var(--serif); font-weight: 400; font-size: clamp(48px, 7vw, 84px); line-height: .86; letter-spacing: -.045em; margin: 0; }
 .sec-head p { margin: 0; color: var(--ink-2); max-width: 28em; font-size: 15px; }
 .reveal { opacity: 0; transform: translateY(20px); transition: opacity .9s var(--ease), transform .9s var(--ease); }
 .reveal.in { opacity: 1; transform: none; }
@@ -204,7 +203,7 @@ section { scroll-margin-top: 60px; }
 .days-sec { padding-bottom: 60px; }
 .day { display: grid; grid-template-columns: 290px 1fr; gap: clamp(20px, 4vw, 56px); padding: clamp(40px, 6vw, 72px) 0; border-top: 1px solid var(--line-2); }
 .day-side { position: sticky; top: 76px; align-self: start; }
-.day-n { font-family: var(--serif); font-size: clamp(96px, 11vw, 140px); line-height: .8; letter-spacing: -.04em; }
+.day-n { font-family: var(--serif); font-size: clamp(104px, 12vw, 150px); line-height: .78; letter-spacing: -.06em; margin-left: -.04em; }
 .day-w { font-size: 17px; font-weight: 600; letter-spacing: -.02em; margin: 18px 0 2px; }
 .day-t { color: var(--ink-2); margin: 0 0 18px; font-size: 15px; }
 .steps { margin: 0 0 20px; }
@@ -234,8 +233,7 @@ section { scroll-margin-top: 60px; }
 /* ---------- footer ---------- */
 footer { border-top: 1px solid var(--line-2); padding: 48px 0 calc(56px + env(safe-area-inset-bottom)); }
 footer .wrap { display: flex; justify-content: space-between; align-items: end; gap: 20px; flex-wrap: wrap; }
-footer .sig { font-family: var(--serif); font-size: clamp(34px, 5vw, 54px); line-height: .95; letter-spacing: -.02em; }
-footer .sig em { color: var(--ink-3); }
+footer .sig { font-family: var(--serif); font-size: clamp(38px, 5.5vw, 60px); line-height: .9; letter-spacing: -.04em; }
 
 /* ---------- lightbox ---------- */
 .lb { position: fixed; inset: 0; z-index: 80; background: #0c0c0b; color: #f3eee4; display: grid; grid-template-rows: auto minmax(0,1fr) auto; grid-template-columns: minmax(0,1fr);
@@ -288,7 +286,7 @@ footer .sig em { color: var(--ink-3); }
     <div class="wrap">
       <div>
         <div class="meta">November 24 – 27, 2026 · Thanksgiving week</div>
-        <h1 class="title" id="title" aria-label="New York">New <em>York</em></h1>
+        <h1 class="title" id="title" aria-label="New York">New York</h1>
         <p class="lede">Four days, one pocket notebook, and a lot of walking.</p>
         <div class="stats" id="stats"></div>
       </div>
@@ -299,7 +297,7 @@ footer .sig em { color: var(--ink-3); }
   <section class="map-sec" id="map">
     <div class="wrap">
       <div class="sec-head reveal">
-        <h2>Everywhere <em>we went</em></h2>
+        <h2>Everywhere we went</h2>
         <p>Every dot is a place. Zoom in to see names and photos, or tap a dot to open it.</p>
       </div>
       <div class="map-card reveal" id="mapCard">
@@ -333,7 +331,7 @@ footer .sig em { color: var(--ink-3); }
   <section class="days-sec" id="days">
     <div class="wrap">
       <div class="sec-head reveal" style="margin-bottom:8px">
-        <h2>Day <em>by day</em></h2>
+        <h2>Day by day</h2>
         <p>Copied from the notebook, with the best photos from each day.</p>
       </div>
       <div id="dayList"></div>
@@ -343,7 +341,7 @@ footer .sig em { color: var(--ink-3); }
 
 <footer>
   <div class="wrap">
-    <div class="sig">Written in a Moleskine,<br><em>rebuilt here.</em></div>
+    <div class="sig">Written in a Moleskine,<br>rebuilt here.</div>
     <div class="meta" id="foot"></div>
   </div>
 </footer>
@@ -393,7 +391,7 @@ addEventListener('scroll', () => bar.classList.toggle('scrolled', scrollY > 8), 
 /* ---------- hero ---------- */
 const sp = w => [...w].map(c => `<span class="l">${c}</span>`).join('');
 const title = $('#title');
-title.innerHTML = `${sp('New')} <em>${sp('York')}</em>`;
+title.innerHTML = `<span class="w">${sp('New')}</span> <span class="w">${sp('York')}</span>`;
 title.querySelectorAll('.l').forEach((l, i) => l.style.animationDelay = `${120 + i * 55}ms`);
 
 $('#stats').innerHTML = [[T.days.length, 'days'], [T.places.length, 'places'], [T.totals.steps, 'steps'], [photos.length, 'photos']]
