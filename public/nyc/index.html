@@ -298,24 +298,9 @@ footer .sig { font-family: var(--serif); font-size: clamp(38px, 5.5vw, 60px); li
 .lb-cap .meta { color: rgba(243,238,228,.5); }
 @media (max-width: 640px) { .lb-stage img { inset: 0 8px; max-width: calc(100% - 16px); } .lb-nav { display: none; } }
 
-/* ---------- app tab bar (phones + installed app) ---------- */
-.tabs { position: fixed; left: 0; right: 0; bottom: 0; z-index: 50; display: none; justify-content: space-around;
-  padding: 6px 8px calc(6px + env(safe-area-inset-bottom)); background: color-mix(in srgb, var(--paper) 82%, transparent);
-  backdrop-filter: blur(18px) saturate(1.3); -webkit-backdrop-filter: blur(18px) saturate(1.3); border-top: 1px solid var(--line); }
-.tabs a { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 6px 0 2px; color: var(--ink-3); text-decoration: none;
-  font-size: 11px; font-weight: 500; transition: color .25s; -webkit-user-select: none; user-select: none; }
-.tabs a svg { width: 22px; height: 22px; transition: transform .35s var(--ease); }
-.tabs a.on { color: var(--ink); }
-.tabs a:active svg { transform: scale(.86); }
-@media (max-width: 640px) {
-  .tabs { display: flex; }
-  .nav a { display: none; }
-  body { padding-bottom: calc(62px + env(safe-area-inset-bottom)); }
-  .map-card.full { bottom: calc(62px + env(safe-area-inset-bottom)); }
-}
 @media (display-mode: standalone) {
   html, body { overscroll-behavior-y: none; }
-  .bar, .tabs, .map-ui, .seg, .play { -webkit-user-select: none; user-select: none; }
+  .bar, .map-ui, .seg, .play { -webkit-user-select: none; user-select: none; }
   img { -webkit-touch-callout: none; }
 }
 
@@ -415,12 +400,6 @@ footer .sig { font-family: var(--serif); font-size: clamp(38px, 5.5vw, 60px); li
     <div class="meta" id="foot"></div>
   </div>
 </footer>
-
-<nav class="tabs" id="tabs" aria-label="Sections">
-  <a href="#top" data-s="top" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="4" y="6" width="13" height="14" rx="2"/><path d="M8 3.5h10a2 2 0 0 1 2 2V17"/></svg>Photos</a>
-  <a href="#map" data-s="map"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.2"/></svg>Map</a>
-  <a href="#days" data-s="days"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M5 4.5h11a3 3 0 0 1 3 3v12H8a3 3 0 0 1-3-3z"/><path d="M5 16.5a3 3 0 0 1 3-3h11M9 8h6"/></svg>Days</a>
-</nav>
 
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Photo viewer">
   <div class="lb-top"><span class="meta" id="lbCount"></span>
@@ -1006,21 +985,6 @@ const io = new IntersectionObserver(es => es.forEach(e => {
   io.unobserve(e.target);
 }), { rootMargin: '0px 0px -8% 0px' });
 document.querySelectorAll('.reveal').forEach(el => io.observe(el));
-
-// tab bar follows the scroll
-const tabs = [...document.querySelectorAll('#tabs a')];
-const secs = { top: $('.hero'), map: $('#map'), days: $('#days') };
-const tabIO = new IntersectionObserver(es => es.forEach(e => {
-  if (!e.isIntersecting) return;
-  const k = Object.keys(secs).find(k => secs[k] === e.target);
-  tabs.forEach(t => t.classList.toggle('on', t.dataset.s === k));
-}), { rootMargin: '-45% 0px -50% 0px' });
-Object.values(secs).forEach(s => tabIO.observe(s));
-tabs.forEach(t => t.addEventListener('click', e => {
-  e.preventDefault();
-  const el = secs[t.dataset.s];
-  scrollTo({ top: t.dataset.s === 'top' ? 0 : el.getBoundingClientRect().top + scrollY - 52, behavior: reduce ? 'auto' : 'smooth' });
-}));
 
 // works offline once installed (GitHub Pages); harmless where service workers aren't allowed
 if ('serviceWorker' in navigator) addEventListener('load', () => { try { navigator.serviceWorker.register('sw.js').catch(() => {}); } catch {} });
