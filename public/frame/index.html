@@ -2,107 +2,311 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover" />
 <title>Frame</title>
-<meta name="description" content="Put any photo in a clean white frame with its camera data underneath." />
-<meta name="theme-color" content="#111113" />
+<meta name="description" content="Put any photo in a clean white frame with its camera data underneath. Saves at full resolution." />
+<meta name="theme-color" content="#000000" />
+<meta name="color-scheme" content="dark" />
 <meta name="mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
 <meta name="apple-mobile-web-app-title" content="Frame" />
+<meta name="format-detection" content="telephone=no" />
 <link rel="manifest" href="manifest.webmanifest" />
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png" />
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
 <style>
-  :root { --bg:#111113; --panel:#1c1c1f; --line:#2c2c30; --text:#f2f2f4; --dim:#8e8e96; --accent:#0a84ff; }
+  :root {
+    --bg: #000; --text: #f5f5f7; --dim: rgba(235, 235, 245, .62); --faint: rgba(235, 235, 245, .32);
+    --fill: rgba(120, 120, 128, .26); --fill-2: rgba(120, 120, 128, .18); --sep: rgba(84, 84, 88, .55);
+    --sheet: #1c1c1e; --row: #2c2c2e; --accent: #0a84ff; --green: #30d158; --warn: #ffd60a;
+    --ease: cubic-bezier(.32, .72, 0, 1); --kb: 0px;
+    --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, "Helvetica Neue", Arial, sans-serif;
+  }
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-  html, body { height: 100%; margin: 0; }
+  html, body { height: 100%; margin: 0; background: var(--bg); overflow: hidden; overscroll-behavior: none; }
   body {
-    background: var(--bg); color: var(--text);
-    font: 15px/1.4 -apple-system, "SF Pro Text", system-ui, "Helvetica Neue", Arial, sans-serif;
-    display: flex; flex-direction: column;
-    padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+    color: var(--text); font: 17px/1.3 var(--font); -webkit-font-smoothing: antialiased;
+    -webkit-text-size-adjust: 100%; -webkit-user-select: none; user-select: none; touch-action: manipulation;
   }
-  header {
-    display: flex; align-items: center; gap: 12px; padding: 12px 16px;
-    border-bottom: 1px solid var(--line); flex-wrap: wrap;
+  button { appearance: none; border: 0; background: none; color: inherit; font: inherit; padding: 0; cursor: pointer; touch-action: manipulation; }
+  button:focus-visible, .seg button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  svg { display: block; flex: none; }
+  [hidden] { display: none !important; }
+
+  #app { position: relative; height: 100%; height: 100dvh; display: flex; flex-direction: column;
+    padding: env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left); }
+
+  /* Ambient light: the photo itself, blurred far behind the print */
+  #ambient { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 0; }
+  #glow { position: absolute; left: -25%; top: -25%; width: 150%; height: 150%; filter: blur(56px) saturate(1.4);
+    opacity: 0; transition: opacity 1.2s ease; }
+  .has-photo #glow { opacity: .5; }
+  #ambient::before { content: ""; position: absolute; inset: 0; opacity: 1; transition: opacity 1s ease;
+    background: radial-gradient(60% 45% at 30% 35%, rgba(255, 120, 70, .22), transparent 70%),
+                radial-gradient(55% 45% at 75% 60%, rgba(90, 110, 255, .2), transparent 70%); }
+  .has-photo #ambient::before { opacity: 0; }
+  #ambient::after { content: ""; position: absolute; inset: 0;
+    background: radial-gradient(120% 85% at 50% 45%, transparent 35%, rgba(0, 0, 0, .7) 100%),
+                linear-gradient(to bottom, transparent 62%, rgba(0, 0, 0, .55)); }
+
+  /* Top bar */
+  .top { position: relative; z-index: 2; height: 52px; display: flex; align-items: center; gap: 8px; padding: 0 12px 0 18px; }
+  .brand { display: flex; align-items: center; gap: 9px; font-size: 19px; font-weight: 700; letter-spacing: -.2px; margin-right: auto; }
+  .brand svg { width: 24px; height: 24px; }
+  .round { width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; background: var(--fill-2);
+    -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px); transition: transform .2s var(--ease), background .2s; }
+  .round svg { width: 20px; height: 20px; }
+  .round:active { transform: scale(.9); background: var(--fill); }
+
+  /* Stage */
+  #stage { position: relative; z-index: 1; flex: 1; min-height: 0; }
+  #print { position: absolute; inset: 0; transition: transform .55s var(--ease); will-change: transform; }
+  #print canvas { position: absolute; display: block; border-radius: 1.5px; background: #fff;
+    box-shadow: 0 30px 60px -18px rgba(0, 0, 0, .8), 0 10px 24px -8px rgba(0, 0, 0, .5), 0 0 0 .5px rgba(255, 255, 255, .08);
+    -webkit-touch-callout: none; }
+  #print canvas.enter { animation: enter .7s var(--ease) both; }
+  @keyframes enter { from { opacity: 0; transform: translateY(18px) scale(.96); } }
+  #print canvas.fade-in { animation: fadeIn .32s ease both; }
+  #print canvas.fade-out { animation: fadeOut .32s ease both; }
+  @keyframes fadeIn { from { opacity: 0; } }
+  @keyframes fadeOut { to { opacity: 0; } }
+
+  .notice { position: absolute; left: 50%; bottom: 6px; transform: translateX(-50%); display: flex; align-items: center; gap: 7px;
+    max-width: calc(100% - 32px); padding: 8px 14px 8px 11px; border-radius: 99px; font-size: 14px; font-weight: 500; white-space: nowrap;
+    background: rgba(40, 40, 42, .72); -webkit-backdrop-filter: blur(24px) saturate(1.6); backdrop-filter: blur(24px) saturate(1.6);
+    box-shadow: 0 0 0 .5px rgba(255, 255, 255, .08); transition: opacity .3s, transform .3s var(--ease); }
+  .notice svg { width: 16px; height: 16px; color: var(--warn); }
+  .notice span { overflow: hidden; text-overflow: ellipsis; color: var(--dim); }
+  .notice b { color: var(--accent); font-weight: 600; }
+  .notice:active { transform: translateX(-50%) scale(.96); }
+  .sheet-up .notice { opacity: 0; pointer-events: none; }
+
+  /* Empty state */
+  #empty { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 30px; padding: 0 28px; text-align: center; cursor: pointer; }
+  .hero { position: relative; width: 236px; height: 214px; }
+  .card { position: absolute; left: 50%; top: 50%; width: 156px; padding: 9px 9px 0; background: #fff; border-radius: 2px;
+    box-shadow: 0 24px 50px -14px rgba(0, 0, 0, .85), 0 4px 10px rgba(0, 0, 0, .35); animation: float 7s ease-in-out infinite; }
+  .card i { display: block; aspect-ratio: 4 / 3; background: var(--g); }
+  .card u { display: flex; justify-content: space-between; padding: 8px 0 9px; text-decoration: none; }
+  .card u::before, .card u::after { content: ""; height: 4px; border-radius: 2px; background: #1d1d1f; box-shadow: 0 7px 0 #c7c7cc; }
+  .card u::before { width: 46%; } .card u::after { width: 30%; }
+  .card u { margin-bottom: 7px; }
+  .c1 { --r: -11deg; --x: -86%; --y: -54%; --g: linear-gradient(160deg, #1b3a5c 0%, #3f7fb0 45%, #a6d1e6 100%); animation-delay: -2s; }
+  .c2 { --r: 9deg; --x: -14%; --y: -46%; --g: linear-gradient(170deg, #1f3d2b 0%, #3f7a4e 50%, #c9d77d 100%); animation-delay: -4.5s; }
+  .c3 { --r: -1deg; --x: -50%; --y: -50%; --g: linear-gradient(180deg, #2a1846 0%, #9d3c6c 42%, #ff8a4c 74%, #ffd27a 100%); z-index: 1; }
+  @keyframes float {
+    0%, 100% { transform: translate(var(--x), var(--y)) rotate(var(--r)); }
+    50% { transform: translate(var(--x), calc(var(--y) - 3%)) rotate(calc(var(--r) * .85)); }
   }
-  h1 { font-size: 17px; font-weight: 650; margin: 0; margin-right: auto; letter-spacing: .2px; }
-  button, .btn {
-    appearance: none; border: 0; border-radius: 10px; padding: 9px 14px; font: inherit; font-weight: 600;
-    background: var(--panel); color: var(--text); cursor: pointer; border: 1px solid var(--line);
+  #empty h1 { margin: 0; font-size: 30px; font-weight: 700; letter-spacing: -.5px; }
+  #empty p { margin: 8px auto 0; max-width: 300px; color: var(--dim); font-size: 16px; line-height: 1.4; }
+  #app.drag #empty .hero { transform: scale(1.06); transition: transform .3s var(--ease); }
+
+  /* Dock */
+  .dock { position: relative; z-index: 2; width: 100%; max-width: 560px; margin: 0 auto;
+    padding: 10px 16px calc(14px + env(safe-area-inset-bottom)); display: flex; flex-direction: column; gap: 12px; }
+  .controls { display: flex; align-items: center; gap: 10px; }
+  .seg { position: relative; flex: 1; display: grid; grid-template-columns: 1fr 1fr; height: 40px; padding: 3px; border-radius: 12px;
+    background: var(--fill-2); -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px); }
+  .seg::before { content: ""; position: absolute; top: 3px; bottom: 3px; left: 3px; width: calc(50% - 3px); border-radius: 9px;
+    background: #636366; box-shadow: 0 3px 8px rgba(0, 0, 0, .25); transition: transform .38s var(--ease); }
+  .seg[data-v="clean"]::before { transform: translateX(100%); }
+  .seg button { position: relative; font-size: 15px; font-weight: 600; color: var(--dim); transition: color .25s; border-radius: 9px; }
+  .seg button[aria-checked="true"] { color: var(--text); }
+  .pill { height: 40px; display: flex; align-items: center; gap: 7px; padding: 0 16px 0 13px; border-radius: 12px; font-size: 15px; font-weight: 600;
+    background: var(--fill-2); -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px); transition: transform .2s var(--ease), opacity .25s, background .2s; }
+  .pill svg { width: 18px; height: 18px; }
+  .pill:active { transform: scale(.95); background: var(--fill); }
+  .pill:disabled { opacity: .35; pointer-events: none; }
+
+  .cta { position: relative; overflow: hidden; height: 56px; border-radius: 16px; background: #f5f5f7; color: #000;
+    font-size: 17px; font-weight: 650; letter-spacing: -.2px; display: flex; align-items: center; justify-content: center; gap: 9px;
+    box-shadow: 0 10px 30px -10px rgba(255, 255, 255, .25); transition: transform .2s var(--ease), background .3s; }
+  .cta:active { transform: scale(.975); }
+  .cta svg { width: 21px; height: 21px; position: relative; }
+  .cta .label { position: relative; }
+  .cta .bar { position: absolute; inset: 0; transform-origin: left; transform: scaleX(0); background: rgba(0, 0, 0, .09); transition: transform .3s ease, opacity .4s; }
+  .cta.busy { background: #d8d8dc; }
+  .cta.busy .bar { opacity: 1; }
+  .cta.attn { animation: attn 1.6s ease-in-out infinite; }
+  @keyframes attn { 50% { box-shadow: 0 0 0 6px rgba(255, 255, 255, .14), 0 10px 30px -10px rgba(255, 255, 255, .25); } }
+  .spin { width: 18px; height: 18px; border-radius: 50%; border: 2.2px solid rgba(0, 0, 0, .18); border-top-color: rgba(0, 0, 0, .7); animation: rot .8s linear infinite; position: relative; }
+  @keyframes rot { to { transform: rotate(360deg); } }
+  .meta { margin: -2px 0 0; text-align: center; font-size: 12.5px; color: var(--faint); font-variant-numeric: tabular-nums; letter-spacing: .1px; min-height: 16px; }
+
+  /* Sheets */
+  #scrim { position: fixed; inset: 0; z-index: 10; background: rgba(0, 0, 0, .45); opacity: 0; pointer-events: none; transition: opacity .45s var(--ease); }
+  #scrim.on { opacity: 1; pointer-events: auto; }
+  #scrim.clear { background: transparent; }
+  .sheet { position: fixed; left: 0; right: 0; bottom: 0; z-index: 11; margin: 0 auto; width: 100%; max-width: 560px;
+    background: rgba(28, 28, 30, .94); -webkit-backdrop-filter: blur(40px) saturate(1.8); backdrop-filter: blur(40px) saturate(1.8);
+    border-radius: 22px 22px 0 0; padding: 0 16px calc(18px + env(safe-area-inset-bottom));
+    box-shadow: 0 -10px 40px rgba(0, 0, 0, .45), 0 0 0 .5px rgba(255, 255, 255, .07);
+    transform: translateY(calc(100% + 40px)); transition: transform .5s var(--ease); visibility: hidden; }
+  .sheet.open { transform: translateY(calc(-1 * var(--kb))); visibility: visible; }
+  .sheet.dragging { transition: none; }
+  .sheet-head { position: relative; display: flex; align-items: center; justify-content: space-between; height: 58px; padding-top: 8px; touch-action: none; }
+  .sheet-head::before { content: ""; position: absolute; top: 6px; left: 50%; width: 36px; height: 5px; margin-left: -18px; border-radius: 3px; background: rgba(235, 235, 245, .3); }
+  .sheet-head h2 { position: absolute; left: 0; right: 0; text-align: center; margin: 0; font-size: 17px; font-weight: 650; pointer-events: none; }
+  .txt { position: relative; z-index: 1; font-size: 17px; color: var(--accent); padding: 8px 4px; }
+  .txt.strong { font-weight: 650; }
+  .txt:active { opacity: .5; }
+  .group { background: var(--row); border-radius: 12px; overflow: hidden; }
+  .row { position: relative; display: flex; align-items: center; min-height: 48px; padding: 0 16px; gap: 12px; }
+  .row + .row::before { content: ""; position: absolute; top: 0; left: 16px; right: 0; height: .5px; background: var(--sep); }
+  .row > span { width: 78px; flex: none; color: var(--text); }
+  .row input { flex: 1; min-width: 0; height: 48px; border: 0; outline: 0; background: none; color: var(--text); font: 17px var(--font);
+    -webkit-user-select: text; user-select: text; }
+  .row input::placeholder { color: var(--faint); }
+  .opt { width: 100%; text-align: left; }
+  .opt .t { flex: 1; padding: 11px 0; }
+  .opt .t div { font-size: 13.5px; color: var(--dim); margin-top: 2px; }
+  .opt .check { width: 20px; height: 20px; color: var(--accent); opacity: 0; }
+  .opt[aria-checked="true"] .check { opacity: 1; }
+  .opt:active { background: rgba(255, 255, 255, .05); }
+  .cap { display: block; margin: 22px 16px 7px; font-size: 13px; color: var(--dim); text-transform: uppercase; letter-spacing: .2px; }
+  .foot { margin: 8px 16px 0; font-size: 13px; color: var(--dim); line-height: 1.4; }
+  .switch { position: relative; width: 51px; height: 31px; flex: none; }
+  .switch input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; z-index: 1; }
+  .switch i { position: absolute; inset: 0; border-radius: 16px; background: rgba(120, 120, 128, .32); transition: background .25s; pointer-events: none; }
+  .switch i::after { content: ""; position: absolute; top: 2px; left: 2px; width: 27px; height: 27px; border-radius: 50%; background: #fff;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, .15), 0 3px 1px rgba(0, 0, 0, .06); transition: transform .3s var(--ease); }
+  .switch input:checked + i { background: var(--green); }
+  .switch input:checked + i::after { transform: translateX(20px); }
+  .switch input:focus-visible + i { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  #toast { position: fixed; z-index: 20; left: 50%; top: calc(env(safe-area-inset-top) + 12px); display: flex; align-items: center; gap: 8px;
+    padding: 11px 18px 11px 14px; border-radius: 99px; font-size: 15px; font-weight: 600; background: rgba(44, 44, 46, .88);
+    -webkit-backdrop-filter: blur(30px); backdrop-filter: blur(30px); box-shadow: 0 10px 30px rgba(0, 0, 0, .4);
+    transform: translate(-50%, -140%); opacity: 0; transition: transform .5s var(--ease), opacity .3s; pointer-events: none; }
+  #toast.on { transform: translate(-50%, 0); opacity: 1; }
+  #toast svg { width: 20px; height: 20px; color: var(--green); }
+
+  @media (min-width: 700px) {
+    .top { padding: 6px 20px 0 26px; }
+    .dock { padding-bottom: calc(22px + env(safe-area-inset-bottom)); }
+    .sheet { bottom: 24px; border-radius: 22px; padding-bottom: 18px; }
   }
-  button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
-  select { background: var(--panel); color: var(--text); border: 1px solid var(--line); border-radius: 10px; padding: 9px 8px; font: inherit; font-weight: 600; }
-  button:disabled { opacity: .35; cursor: default; }
-  .toggle { display: flex; align-items: center; gap: 8px; cursor: pointer; user-select: none; font-weight: 600; }
-  .toggle input { position: absolute; opacity: 0; pointer-events: none; }
-  .track { width: 46px; height: 28px; border-radius: 14px; background: #3a3a3f; position: relative; transition: background .15s; }
-  .track::after {
-    content: ""; position: absolute; top: 2px; left: 2px; width: 24px; height: 24px; border-radius: 50%;
-    background: #fff; transition: transform .15s; box-shadow: 0 1px 3px rgba(0,0,0,.4);
+  /* Phone in landscape: controls move to a column on the right so the print gets the full height */
+  @media (orientation: landscape) and (max-height: 560px) {
+    #app { display: grid; grid-template-columns: minmax(0, 1fr) 340px; grid-template-rows: auto minmax(0, 1fr); }
+    .top { grid-column: 1 / -1; height: 46px; }
+    #stage { grid-column: 1; grid-row: 2; }
+    .dock { grid-column: 2; grid-row: 2; margin: 0; justify-content: center; padding: 0 16px calc(12px + env(safe-area-inset-bottom)) 4px; }
+    #empty { gap: 4px; }
+    .hero { transform: scale(.6); margin: -44px 0; flex: none; }
+    #empty h1 { font-size: 22px; }
+    #empty p { font-size: 14px; margin-top: 4px; }
+    /* Sheets become a side panel over the controls column, so the print stays in view */
+    .sheet { left: auto; right: calc(10px + env(safe-area-inset-right)); top: 10px; bottom: 10px; width: 340px; max-width: none; margin: 0;
+      border-radius: 20px; padding-bottom: 16px; overflow-y: auto; transform: translateX(calc(100% + 40px)); }
+    .sheet.open { transform: none; }
   }
-  .toggle input:checked + .track { background: #30d158; }
-  .toggle input:checked + .track::after { transform: translateX(18px); }
-  .toggle input:focus-visible + .track { outline: 2px solid var(--accent); outline-offset: 2px; }
-  main { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; padding: 16px; position: relative; }
-  canvas#out { max-width: 100%; max-height: 100%; box-shadow: 0 8px 40px rgba(0,0,0,.55); display: none; }
-  #empty {
-    width: min(560px, 100%); border: 2px dashed #3a3a40; border-radius: 18px; padding: 56px 24px; text-align: center;
-    color: var(--dim); cursor: pointer;
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
   }
-  #empty strong { display: block; color: var(--text); font-size: 18px; margin-bottom: 6px; }
-  main.drag #empty { border-color: var(--accent); color: var(--text); }
-  details { border-top: 1px solid var(--line); padding: 8px 16px; }
-  summary { cursor: pointer; color: var(--dim); font-weight: 600; padding: 4px 0; }
-  .fields { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 8px 0 6px; }
-  .fields input {
-    width: 100%; background: var(--panel); color: var(--text); border: 1px solid var(--line); border-radius: 8px;
-    padding: 8px 10px; font: inherit; font-size: 16px;
-  }
-  @media (max-width: 520px) { .fields { grid-template-columns: 1fr; } }
 </style>
 </head>
 <body>
-<header>
-  <h1>Frame</h1>
-  <label class="toggle" title="Off: no data, equal margins on every side">
-    <input type="checkbox" id="data" checked />
-    <span class="track"></span><span>Data</span>
-  </label>
-  <select id="fmt" aria-label="Format"><option value="image/jpeg">JPEG</option><option value="image/png">PNG</option></select>
-  <button id="open">Open</button>
-  <button id="share" class="primary" hidden disabled>Share</button>
-  <button id="save" class="primary" disabled>Save</button>
-</header>
+<div id="app">
+  <div id="ambient" aria-hidden="true"><canvas id="glow" width="40" height="40"></canvas></div>
 
-<div id="note" hidden style="padding:8px 16px;color:#ffd60a;background:#2a2410;font-size:13px"></div>
-<main id="stage">
-  <div id="empty" role="button" tabindex="0">
-    <strong>Choose a photo</strong>
-    Tap here or drop an image. Camera data is read from the photo’s EXIF.
-  </div>
-  <canvas id="out"></canvas>
-</main>
+  <header class="top">
+    <div class="brand">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="2.5" fill="#fff"/><rect x="5.5" y="5.5" width="13" height="9.5" rx=".6" fill="url(#bg1)"/><rect x="5.5" y="17" width="6" height="1.4" rx=".7" fill="#1d1d1f"/><defs><linearGradient id="bg1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5b2a86"/><stop offset=".55" stop-color="#e0527a"/><stop offset="1" stop-color="#ffb36b"/></linearGradient></defs></svg>
+      Frame
+    </div>
+    <button id="btnNew" class="round" aria-label="Choose another photo" hidden>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="15" rx="3"/><circle cx="9" cy="10" r="1.7"/><path d="m21 15.5-4.6-4.6a1.5 1.5 0 0 0-2.1 0L5.5 19.5"/></svg>
+    </button>
+    <button id="btnOpts" class="round" aria-label="Export options">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2.2"/><circle cx="9" cy="17" r="2.2"/></svg>
+    </button>
+  </header>
 
-<details id="edit" hidden>
-  <summary>Edit text</summary>
-  <div class="fields">
-    <input id="f1" placeholder="Settings" aria-label="Settings line" />
-    <input id="f3" placeholder="Camera" aria-label="Camera name" />
-    <input id="f2" placeholder="Date" aria-label="Date" />
-    <input id="f4" placeholder="Lens" aria-label="Lens" />
+  <main id="stage">
+    <div id="empty" role="button" tabindex="0" aria-label="Choose a photo">
+      <div class="hero" aria-hidden="true">
+        <div class="card c1"><i></i><u></u></div>
+        <div class="card c2"><i></i><u></u></div>
+        <div class="card c3"><i></i><u></u></div>
+      </div>
+      <div>
+        <h1>Frame your photos</h1>
+        <p>A clean white border with the camera details underneath. Saved at full resolution.</p>
+      </div>
+    </div>
+    <div id="print" hidden></div>
+    <button id="notice" class="notice" hidden>
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M10.3 3.9a2 2 0 0 1 3.4 0l8 13.6A2 2 0 0 1 20 20.5H4a2 2 0 0 1-1.7-3L10.3 4Zm1.7 4.6a1 1 0 0 0-1 1v4.2a1 1 0 1 0 2 0V9.5a1 1 0 0 0-1-1Zm0 9.3a1.2 1.2 0 1 0 0-2.4 1.2 1.2 0 0 0 0 2.4Z"/></svg>
+      <span id="noticeText"></span><b>Edit</b>
+    </button>
+  </main>
+
+  <footer class="dock">
+    <div class="controls" id="controls" hidden>
+      <div class="seg" id="mode" role="radiogroup" aria-label="Style" data-v="data">
+        <button role="radio" data-v="data" aria-checked="true">Data</button>
+        <button role="radio" data-v="clean" aria-checked="false">Clean</button>
+      </div>
+      <button id="btnEdit" class="pill" aria-label="Edit text">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16v4Z"/><path d="m13.5 6.5 4 4"/></svg>
+        Edit
+      </button>
+    </div>
+    <button id="cta" class="cta"><span class="bar"></span><span id="ctaIcon"></span><span class="label" id="ctaLabel">Choose Photo</span></button>
+    <p class="meta" id="meta">Private. Your photos never leave this device.</p>
+  </footer>
+</div>
+
+<div id="scrim"></div>
+
+<section class="sheet" id="editSheet" role="dialog" aria-modal="true" aria-labelledby="editTitle">
+  <div class="sheet-head">
+    <button class="txt" id="editReset">Reset</button>
+    <h2 id="editTitle">Edit Text</h2>
+    <button class="txt strong" data-close>Done</button>
   </div>
-</details>
+  <div class="group">
+    <label class="row"><span>Settings</span><input id="f1" placeholder="ISO 100 | ƒ/1.8 | 1/120s | 24mm" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="next" /></label>
+    <label class="row"><span>Date</span><input id="f2" placeholder="1 Jan 2026" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="next" /></label>
+    <label class="row"><span>Camera</span><input id="f3" placeholder="iPhone 16 Pro" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="next" /></label>
+    <label class="row"><span>Lens</span><input id="f4" placeholder="Lens" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="done" /></label>
+  </div>
+  <p class="foot">Only changes the text on the print. The photo’s own date, camera and location are still saved with it.</p>
+</section>
+
+<section class="sheet" id="optSheet" role="dialog" aria-modal="true" aria-labelledby="optTitle">
+  <div class="sheet-head">
+    <span></span>
+    <h2 id="optTitle">Export</h2>
+    <button class="txt strong" data-close>Done</button>
+  </div>
+  <span class="cap">Format</span>
+  <div class="group" role="radiogroup" aria-label="Format">
+    <button class="row opt" role="radio" data-fmt="jpeg"><div class="t">JPEG<div>Maximum quality, no visible compression</div></div><svg class="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></button>
+    <button class="row opt" role="radio" data-fmt="png"><div class="t">PNG<div>Lossless, much larger files</div></div><svg class="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></button>
+  </div>
+  <span class="cap">Metadata</span>
+  <div class="group">
+    <label class="row"><div class="t" style="flex:1;padding:11px 0">Include location<div style="font-size:13.5px;color:var(--dim);margin-top:2px">Keep where the photo was taken</div></div><span class="switch"><input type="checkbox" id="optLoc" checked /><i></i></span></label>
+  </div>
+  <p class="foot">Every export is full resolution with the original wide color. The date taken and camera details are kept, so it lands right next to the original in Photos.</p>
+  <p class="foot" id="installTip" hidden>Tip: tap Share, then <b>Add to Home Screen</b> to use Frame like an app.</p>
+</section>
+
+<div id="toast" role="status" aria-live="polite"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span id="toastText"></span></div>
 
 <input type="file" id="file" accept="image/*" hidden />
 
+<script src="encoder.js"></script>
 <script>
 'use strict'
 const $ = (id) => document.getElementById(id)
-const out = $('out'), stage = $('stage')
+const app = $('app'), stage = $('stage'), printEl = $('print')
 
-// ---- Layout constants, measured from the reference print (all in units `u`, photo width = REF_W u) ----
+// ---- Print layout, measured from the reference print (units `u`; photo width = REF_W u) ----
 const REF_W = 1358       // photo width
 const MARGIN = 40        // border: top / left / right, and gap above the text
 const LINE1_Y = 40       // line 1 centre, below the photo
@@ -110,207 +314,676 @@ const LINE2_Y = 76       // line 2 centre, below the photo
 const FOOT = 128         // space below the photo when data is shown
 const FONT = 22          // text size
 const COL2 = 0.6         // right column starts at 60% of the photo width
+const TEXT_FONT = '-apple-system, "SF Pro Text", system-ui, "Helvetica Neue", Arial, sans-serif'
 
-const state = { img: null, name: 'photo', text: { l1: '', l2: '', r1: '', r2: '' } }
-const showData = () => $('data').checked
+const store = {
+  get(k, d) { try { const v = localStorage.getItem(k); return v === null ? d : v } catch (e) { return d } },
+  set(k, v) { try { localStorage.setItem(k, v) } catch (e) { /* private mode */ } },
+}
+const S = {
+  img: null, iw: 0, ih: 0, name: 'photo', tags: null, auto: null, text: { l1: '', l2: '', r1: '', r2: '' },
+  wide: false, preview: null, ver: 0,
+  mode: store.get('frame.data', '1') === '0' ? 'clean' : 'data',
+  format: store.get('frame.format', 'jpeg') === 'png' ? 'png' : 'jpeg',
+  location: store.get('frame.loc', '1') !== '0',
+  out: null, job: 0, progress: 0, busy: false, error: false, wantSave: false, needTap: false,
+}
+const withData = () => S.mode === 'data'
 
-// ---- Minimal EXIF reader (JPEG, HEIC, anything with an "Exif\0\0" TIFF block) ----
-function readExif(buf) {
-  const u8 = new Uint8Array(buf, 0, Math.min(buf.byteLength, 8 * 1024 * 1024))
+// ======================================================================
+// EXIF: read every tag we care about (JPEG, HEIC, bare TIFF) and write a clean copy
+// ======================================================================
+const T_SIZE = { 1: 1, 2: 1, 3: 2, 4: 4, 5: 8, 7: 1, 9: 4, 10: 8 }
+function findTiffs(u8) {
   const isTiff = (i) => (u8[i] === 0x49 && u8[i + 1] === 0x49 && u8[i + 2] === 0x2a && u8[i + 3] === 0) || (u8[i] === 0x4d && u8[i + 1] === 0x4d && u8[i + 2] === 0 && u8[i + 3] === 0x2a)
-  const cands = []
+  const out = []
   for (let i = 0; i < u8.length - 12; i++) {
-    if (u8[i] === 0x45 && u8[i + 1] === 0x78 && u8[i + 2] === 0x69 && u8[i + 3] === 0x66 && u8[i + 4] === 0 && u8[i + 5] === 0 && isTiff(i + 6)) cands.push(i + 6)
+    if (u8[i] === 0x45 && u8[i + 1] === 0x78 && u8[i + 2] === 0x69 && u8[i + 3] === 0x66 && u8[i + 4] === 0 && u8[i + 5] === 0 && isTiff(i + 6)) out.push(i + 6)
   }
-  if (!cands.length) for (let i = 0; i < u8.length - 12 && cands.length < 8; i++) if (isTiff(i)) cands.push(i) // HEIC / bare TIFF
-  for (const at of cands) {
-    let r = {}
-    try { r = parseTiff(buf, at) } catch (e) { /* try next */ }
-    if (r.iso || r.exposure || r.fnumber || r.model) return r
-  }
-  return {}
+  if (!out.length) for (let i = 0; i < u8.length - 12 && out.length < 8; i++) if (isTiff(i)) out.push(i) // HEIC / bare TIFF
+  return out
 }
 function parseTiff(buf, at) {
-  const dv = new DataView(buf, at)
+  const dv = new DataView(buf, at), len = dv.byteLength
   const le = dv.getUint16(0) === 0x4949
-  const u16 = (o) => dv.getUint16(o, le), u32 = (o) => dv.getUint32(o, le)
-  const SZ = { 1: 1, 2: 1, 3: 2, 4: 4, 5: 8, 7: 1, 9: 4, 10: 8 }
-  const tags = {}
-  function ifd(off, wanted) {
-    if (off + 2 > dv.byteLength) return
+  const u16 = (o) => dv.getUint16(o, le), u32 = (o) => dv.getUint32(o, le), i32 = (o) => dv.getInt32(o, le)
+  function ifd(off) {
+    const map = new Map()
+    if (!off || off + 2 > len) return map
     const n = u16(off)
     for (let i = 0; i < n; i++) {
       const e = off + 2 + i * 12
-      if (e + 12 > dv.byteLength) return
+      if (e + 12 > len) break
       const tag = u16(e), type = u16(e + 2), cnt = u32(e + 4)
-      if (!wanted.includes(tag)) continue
-      const size = (SZ[type] || 1) * cnt
-      const vo = size <= 4 ? e + 8 : u32(e + 8)
-      if (vo + size > dv.byteLength) continue
+      if (!T_SIZE[type] || cnt > 65536) continue
+      const size = T_SIZE[type] * cnt, vo = size <= 4 ? e + 8 : u32(e + 8)
+      if (vo + size > len) continue
       let v
-      if (type === 2) { v = ''; for (let k = 0; k < cnt; k++) { const c = dv.getUint8(vo + k); if (!c) break; v += String.fromCharCode(c) }; v = v.trim() }
-      else if (type === 3) v = u16(vo)
-      else if (type === 4) v = u32(vo)
-      else if (type === 5) { const d = u32(vo + 4); v = d ? u32(vo) / d : 0 }
-      else continue
-      tags[tag] = v
+      if (type === 1 || type === 7) v = new Uint8Array(buf.slice(at + vo, at + vo + cnt))
+      else if (type === 2) { v = ''; for (let k = 0; k < cnt; k++) { const c = dv.getUint8(vo + k); if (!c) break; v += String.fromCharCode(c) } v = v.trim() }
+      else {
+        v = []
+        for (let k = 0; k < cnt; k++) {
+          const p = vo + k * T_SIZE[type]
+          v.push(type === 3 ? u16(p) : type === 4 ? u32(p) : type === 9 ? i32(p) : type === 5 ? [u32(p), u32(p + 4)] : [i32(p), i32(p + 4)])
+        }
+      }
+      map.set(tag, { type, v })
     }
+    return map
   }
-  const first = u32(4)
-  ifd(first, [0x010f, 0x0110, 0x8769])
-  if (first + 2 > dv.byteLength) return {}
-  const exifPtr = (() => {
-    const n = u16(first)
-    for (let i = 0; i < n; i++) { const e = first + 2 + i * 12; if (u16(e) === 0x8769) return u32(e + 8) }
-    return 0
-  })()
-  if (exifPtr) ifd(exifPtr, [0x829a, 0x829d, 0x8827, 0x8833, 0x9003, 0x920a, 0xa405, 0xa434])
-  return {
-    make: tags[0x010f], model: tags[0x0110], exposure: tags[0x829a], fnumber: tags[0x829d], iso: tags[0x8827] || tags[0x8833],
-    date: tags[0x9003], focal: tags[0x920a], focal35: tags[0xa405], lens: tags[0xa434],
-  }
+  const ifd0 = ifd(u32(4))
+  const ptr = (t) => (ifd0.get(t) && ifd0.get(t).v[0]) || 0
+  return { ifd0, exif: ifd(ptr(0x8769)), gps: ifd(ptr(0x8825)) }
 }
+function readExif(buf) {
+  const u8 = new Uint8Array(buf, 0, Math.min(buf.byteLength, 8 * 1024 * 1024))
+  for (const at of findTiffs(u8)) {
+    try {
+      const t = parseTiff(buf, at)
+      if (t.exif.size || t.ifd0.has(0x0110)) return t
+    } catch (e) { /* try the next candidate */ }
+  }
+  return { ifd0: new Map(), exif: new Map(), gps: new Map() }
+}
+const tagNum = (m, t) => { const e = m.get(t); if (!e || typeof e.v === 'string' || !e.v.length) return 0; const x = e.v[0]; return Array.isArray(x) ? (x[1] ? x[0] / x[1] : 0) : x }
+const tagStr = (m, t) => { const e = m.get(t); return e && typeof e.v === 'string' ? e.v : '' }
 
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
-function textFromExif(x) {
-  const bits = []
-  if (x.iso) bits.push('ISO ' + x.iso)
-  if (x.fnumber) bits.push('ƒ/' + (Math.round(x.fnumber * 10) / 10))
-  if (x.exposure) bits.push(x.exposure >= 1 ? Math.round(x.exposure * 10) / 10 + 's' : '1/' + Math.round(1 / x.exposure) + 's')
-  const fl = x.focal35 || (x.focal && Math.round(x.focal * 10) / 10)
-  if (fl) bits.push(fl + 'mm')
-  let date = ''
-  const m = /^(\d{4}):(\d\d):(\d\d)/.exec(x.date || '')
-  if (m) date = `${+m[3]} ${MONTHS[+m[2] - 1]} ${m[1]}`
-  return { l1: bits.join(' | '), l2: date, r1: x.model || '', r2: x.lens || '' }
+function describe(tags) {
+  const x = tags.exif, bits = [], miss = []
+  const iso = tagNum(x, 0x8827) || tagNum(x, 0x8833), f = tagNum(x, 0x829d)
+  const expE = x.get(0x829a), fl = tagNum(x, 0xa405) || Math.round(tagNum(x, 0x920a) * 10) / 10
+  if (iso) bits.push('ISO ' + iso); else miss.push('ISO')
+  if (f) bits.push('ƒ/' + Math.round(f * 10) / 10); else miss.push('aperture')
+  const ex = tagNum(x, 0x829a)
+  if (ex) {
+    const r = expE.v[0]
+    bits.push(ex >= 1 ? Math.round(ex * 10) / 10 + 's' : r[0] === 1 ? '1/' + r[1] + 's' : '1/' + Math.round(1 / ex) + 's')
+  } else miss.push('shutter speed')
+  if (fl) bits.push(fl + 'mm'); else miss.push('focal length')
+  const m = /^(\d{4}):(\d\d):(\d\d)/.exec(tagStr(x, 0x9003) || tagStr(x, 0x9004) || '')
+  const date = m && +m[2] >= 1 && +m[2] <= 12 ? `${+m[3]} ${MONTHS[+m[2] - 1]} ${m[1]}` : ''
+  if (!date) miss.push('date')
+  const model = tagStr(tags.ifd0, 0x0110), lens = tagStr(x, 0xa434)
+  if (!model) miss.push('camera')
+  if (!lens) miss.push('lens')
+  return { text: { l1: bits.join(' | '), l2: date, r1: model, r2: lens }, miss }
 }
 
-// ---- Rendering ----
-// `photoW` is the drawn photo width in px; everything else scales from it.
-function layout(photoW, withData) {
-  const u = photoW / REF_W
-  const m = Math.round(MARGIN * u)
-  const photoH = Math.round(photoW * state.img.naturalHeight / state.img.naturalWidth)
-  const bottom = withData ? Math.round(FOOT * u) : m
-  return { u, m, photoW: Math.round(photoW), photoH, W: Math.round(photoW) + 2 * m, H: m + photoH + bottom }
-}
+// Fresh, minimal EXIF for the export (big-endian TIFF). Keeps capture details, date and (optionally) GPS;
+// drops the maker note and thumbnail, and resets orientation because the pixels are already upright.
+const KEEP_0 = [0x010f, 0x0110, 0x0132, 0x013b, 0x8298]
+const KEEP_EXIF = [0x829a, 0x829d, 0x8822, 0x8827, 0x8830, 0x9003, 0x9004, 0x9010, 0x9011, 0x9012, 0x9201, 0x9202, 0x9203, 0x9204,
+  0x9205, 0x9207, 0x9209, 0x920a, 0x9290, 0x9291, 0x9292, 0xa402, 0xa403, 0xa405, 0xa406, 0xa432, 0xa433, 0xa434]
+function buildExif(tags, w, h, wide, keepGps) {
+  const pick = (src, keep) => { const m = new Map(); for (const t of keep) if (src.has(t)) m.set(t, src.get(t)); return m }
+  const i0 = pick(tags.ifd0, KEEP_0), ex = pick(tags.exif, KEEP_EXIF)
+  const gps = keepGps ? new Map(tags.gps) : new Map()
+  i0.set(0x0112, { type: 3, v: [1] })
+  i0.set(0x0131, { type: 2, v: 'Frame' })
+  i0.set(0x8769, { type: 4, v: [0] })
+  if (gps.size) i0.set(0x8825, { type: 4, v: [0] })
+  ex.set(0x9000, { type: 7, v: new Uint8Array([0x30, 0x32, 0x33, 0x32]) })
+  ex.set(0xa001, { type: 3, v: [wide ? 0xffff : 1] })
+  ex.set(0xa002, { type: 4, v: [w] })
+  ex.set(0xa003, { type: 4, v: [h] })
 
-function fitText(ctx, str, weight, px, maxW) {
-  ctx.font = `${weight} ${px}px -apple-system, "SF Pro Text", system-ui, "Helvetica Neue", Arial, sans-serif`
-  const w = ctx.measureText(str).width
-  if (w > maxW && maxW > 0) {
-    const s = Math.max(maxW / w, 0.4)
-    ctx.font = `${weight} ${px * s}px -apple-system, "SF Pro Text", system-ui, "Helvetica Neue", Arial, sans-serif`
+  const valBytes = ({ type, v }) => {
+    if (type === 1 || type === 7) return v
+    if (type === 2) return Uint8Array.from(v + '\0', (c) => c.charCodeAt(0) & 255)
+    const sz = T_SIZE[type], b = new Uint8Array(sz * v.length), dv = new DataView(b.buffer)
+    v.forEach((x, i) => {
+      const p = i * sz
+      if (type === 3) dv.setUint16(p, x)
+      else if (type === 4) dv.setUint32(p, x)
+      else if (type === 9) dv.setInt32(p, x)
+      else if (type === 5) { dv.setUint32(p, x[0]); dv.setUint32(p + 4, x[1]) }
+      else { dv.setInt32(p, x[0]); dv.setInt32(p + 4, x[1]) }
+    })
+    return b
   }
+  const count = (e, b) => (e.type === 2 || e.type === 1 || e.type === 7 ? b.length : e.v.length)
+  const size = (m) => { let s = 2 + m.size * 12 + 4; for (const e of m.values()) { const n = valBytes(e).length; if (n > 4) s += n + (n & 1) } return s }
+  const o0 = 8, oEx = o0 + size(i0), oGps = oEx + size(ex)
+  i0.get(0x8769).v = [oEx]
+  if (gps.size) i0.get(0x8825).v = [oGps]
+  const total = oGps + (gps.size ? size(gps) : 0)
+  const out = new Uint8Array(total), dv = new DataView(out.buffer)
+  out.set([0x4d, 0x4d, 0, 0x2a]); dv.setUint32(4, o0)
+  const write = (m, off) => {
+    const keys = [...m.keys()].sort((a, b) => a - b)
+    dv.setUint16(off, keys.length)
+    let data = off + 2 + keys.length * 12 + 4
+    keys.forEach((t, i) => {
+      const e = m.get(t), b = valBytes(e), p = off + 2 + i * 12
+      dv.setUint16(p, t); dv.setUint16(p + 2, e.type); dv.setUint32(p + 4, count(e, b))
+      if (b.length <= 4) out.set(b, p + 8)
+      else { dv.setUint32(p + 8, data); out.set(b, data); data += b.length + (b.length & 1) }
+    })
+    dv.setUint32(off + 2 + keys.length * 12, 0)
+  }
+  write(i0, o0); write(ex, oEx); if (gps.size) write(gps, oGps)
+  return out
 }
 
-function render(canvas, photoW, withData) {
-  const L = layout(photoW, withData)
-  canvas.width = L.W; canvas.height = L.H
-  const ctx = canvas.getContext('2d')
+// ---- Wide colour: detect a P3 / wide-gamut source, and build a Display P3 ICC profile for the export ----
+const P3_CANVAS = (() => {
+  try {
+    const c = document.createElement('canvas').getContext('2d', { colorSpace: 'display-p3' })
+    return !!c && (!c.getContextAttributes || c.getContextAttributes().colorSpace === 'display-p3')
+  } catch (e) { return false }
+})()
+function indexOf(u8, pat, limit) {
+  const n = Math.min(u8.length, limit) - pat.length, p0 = pat[0]
+  outer: for (let i = 0; i <= n; i++) {
+    if (u8[i] !== p0) continue
+    for (let k = 1; k < pat.length; k++) if (u8[i + k] !== pat[k]) continue outer
+    return i
+  }
+  return -1
+}
+function isWideGamut(buf) {
+  const u8 = new Uint8Array(buf), lim = 2 * 1024 * 1024
+  for (const name of ['Display P3', 'DCI-P3', 'P3 D65', 'Adobe RGB', 'ProPhoto', 'Rec2020', 'BT.2020']) {
+    const a = Uint8Array.from(name, (c) => c.charCodeAt(0))
+    const w = new Uint8Array(a.length * 2); a.forEach((c, i) => { w[i * 2 + 1] = c })
+    if (indexOf(u8, a, lim) >= 0 || indexOf(u8, w, lim) >= 0) return true
+  }
+  const nclx = indexOf(u8, Uint8Array.of(0x63, 0x6f, 0x6c, 0x72, 0x6e, 0x63, 0x6c, 0x78), lim) // 'colrnclx'
+  if (nclx >= 0) { const prim = (u8[nclx + 8] << 8) | u8[nclx + 9]; return prim === 9 || prim === 11 || prim === 12 }
+  return false
+}
+let P3_ICC = null
+function p3Profile() {
+  if (P3_ICC) return P3_ICC
+  const s15 = (v) => Math.round(v * 65536)
+  const blk = (sig, nums, extra) => { const b = new DataView(new ArrayBuffer(8 + (extra || 0) + nums.length * 4)); ;[...sig].forEach((c, i) => b.setUint8(i, c.charCodeAt(0))); return b }
+  const xyz = (x, y, z) => { const b = blk('XYZ ', [x, y, z]); [x, y, z].forEach((v, i) => b.setInt32(8 + i * 4, s15(v))); return b.buffer }
+  const sf32 = (m) => { const b = blk('sf32', m); m.forEach((v, i) => b.setInt32(8 + i * 4, s15(v))); return b.buffer }
+  const para = () => { const p = [2.4, 1 / 1.055, 0.055 / 1.055, 1 / 12.92, 0.04045], b = blk('para', p, 4); b.setUint16(8, 3); p.forEach((v, i) => b.setInt32(12 + i * 4, s15(v))); return b.buffer }
+  const mluc = (s) => {
+    const b = new DataView(new ArrayBuffer(28 + s.length * 2))
+    ;[...'mluc'].forEach((c, i) => b.setUint8(i, c.charCodeAt(0)))
+    b.setUint32(8, 1); b.setUint32(12, 12); b.setUint16(16, 0x656e); b.setUint16(18, 0x5553); b.setUint32(20, s.length * 2); b.setUint32(24, 28)
+    for (let i = 0; i < s.length; i++) b.setUint16(28 + i * 2, s.charCodeAt(i))
+    return b.buffer
+  }
+  const trc = para()
+  const tags = [
+    ['desc', mluc('Display P3')], ['cprt', mluc('No copyright, use freely')], ['wtpt', xyz(0.964203, 1, 0.824905)],
+    ['rXYZ', xyz(0.515102, 0.241196, -0.001053)], ['gXYZ', xyz(0.291965, 0.692245, 0.041885)], ['bXYZ', xyz(0.157153, 0.066561, 0.784073)],
+    ['rTRC', trc], ['gTRC', trc], ['bTRC', trc],
+    ['chad', sf32([1.047882, 0.022919, -0.050217, 0.029587, 0.990479, -0.017059, -0.009232, 0.015076, 0.751678])],
+  ]
+  const tableEnd = 128 + 4 + tags.length * 12
+  const offsets = new Map(); let end = tableEnd
+  for (const [, d] of tags) if (!offsets.has(d)) { offsets.set(d, end); end += (d.byteLength + 3) & ~3 }
+  const out = new Uint8Array(end), dv = new DataView(out.buffer)
+  const sig = (o, s) => [...s].forEach((c, i) => out[o + i] = c.charCodeAt(0))
+  dv.setUint32(0, end); dv.setUint32(8, 0x04300000); sig(12, 'mntr'); sig(16, 'RGB '); sig(20, 'XYZ ')
+  ;[2026, 1, 1, 0, 0, 0].forEach((v, i) => dv.setUint16(24 + i * 2, v)); sig(36, 'acsp'); sig(40, 'APPL')
+  dv.setInt32(68, s15(0.9642)); dv.setInt32(72, s15(1)); dv.setInt32(76, s15(0.8249))
+  dv.setUint32(128, tags.length)
+  tags.forEach(([s, d], i) => { const p = 132 + i * 12; sig(p, s); dv.setUint32(p + 4, offsets.get(d)); dv.setUint32(p + 8, d.byteLength) })
+  for (const [d, o] of offsets) out.set(new Uint8Array(d), o)
+  return (P3_ICC = out)
+}
+
+// ======================================================================
+// Rendering
+// ======================================================================
+// Layout at full resolution: the photo is drawn 1:1, everything else scales from its width.
+function layout() {
+  const photoW = S.iw, u = photoW / REF_W, m = Math.round(MARGIN * u), photoH = S.ih
+  const bottom = withData() ? Math.round(FOOT * u) : m
+  return { u, m, photoW, photoH, W: photoW + 2 * m, H: m + photoH + bottom, data: withData() }
+}
+const ctx2d = (c, read) => c.getContext('2d', Object.assign(S.wide && P3_CANVAS ? { colorSpace: 'display-p3' } : {}, read ? { willReadFrequently: true } : {}))
+
+// Paints the print (or the slice starting at row y0) into ctx at `scale`.
+function paint(ctx, L, src, scale, y0) {
+  ctx.setTransform(scale, 0, 0, scale, 0, -y0)
   ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, L.W, L.H)
   ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high'
-  ctx.drawImage(state.img, L.m, L.m, L.photoW, L.photoH)
-  if (!withData) return L
-  const { u, m } = L, t = state.text
+  ctx.drawImage(src, L.m, L.m, L.photoW, L.photoH)
+  if (!L.data) return
+  const { u, m } = L, t = S.text, px = FONT * u
   const y1 = m + L.photoH + LINE1_Y * u, y2 = m + L.photoH + LINE2_Y * u
-  const xR = m + COL2 * L.photoW, right = L.W - m, px = FONT * u
+  const xR = m + COL2 * L.photoW, right = L.W - m
   ctx.textBaseline = 'middle'; ctx.textAlign = 'left'
   const draw = (s, x, y, weight, color, maxW) => {
     if (!s) return
-    fitText(ctx, s, weight, px, maxW); ctx.fillStyle = color; ctx.fillText(s, x, y)
+    ctx.font = `${weight} ${px}px ${TEXT_FONT}`
+    const w = ctx.measureText(s).width
+    if (w > maxW && maxW > 0) ctx.font = `${weight} ${px * Math.max(maxW / w, 0.4)}px ${TEXT_FONT}`
+    ctx.fillStyle = color; ctx.fillText(s, x, y)
   }
   draw(t.l1, m, y1, 600, '#1d1d1f', xR - m - 20 * u)
   draw(t.l2, m, y2, 400, '#8e8e93', xR - m - 20 * u)
   draw(t.r1, xR, y1, 600, '#1d1d1f', right - xR)
   draw(t.r2, xR, y2, 400, '#8e8e93', right - xR)
-  return L
 }
 
-function refresh() {
-  if (!state.img) return
-  const photoW = Math.min(state.img.naturalWidth, 1600)
-  render(out, photoW, showData())
-}
-
-// Full native resolution, JPEG q=1.0 or lossless PNG. Only shrinks if the browser's canvas refuses the size.
-async function exportBlob() {
-  const type = $('fmt').value
-  let photoW = state.img.naturalWidth
-  for (let i = 0; i < 8; i++) {
-    const c = document.createElement('canvas')
-    render(c, photoW, showData())
-    const blob = await new Promise((res) => { try { c.toBlob(res, type, 1) } catch (e) { res(null) } })
-    c.width = c.height = 0
-    if (blob && blob.type === type) return blob
-    photoW = Math.floor(photoW * 0.8)
+// Downscaled copy of the photo for the on-screen preview (halving steps keep it sharp).
+function makePreview(img, maxSide) {
+  let src = img, w = img.naturalWidth, h = img.naturalHeight
+  while (Math.max(w, h) > maxSide) {
+    const k = Math.max(0.5, maxSide / Math.max(w, h))
+    const nw = Math.max(1, Math.round(w * k)), nh = Math.max(1, Math.round(h * k))
+    const c = document.createElement('canvas'); c.width = nw; c.height = nh
+    const x = ctx2d(c); x.imageSmoothingEnabled = true; x.imageSmoothingQuality = 'high'
+    x.drawImage(src, 0, 0, nw, nh)
+    if (src !== img) src.width = src.height = 0
+    src = c; w = nw; h = nh
   }
-  throw new Error('export failed')
+  return src
 }
-const outName = () => state.name.replace(/\.[^.]+$/, '') + '-framed.' + ($('fmt').value === 'image/png' ? 'png' : 'jpg')
 
-// ---- Loading ----
+let canvasEl = null
+function fitBox(L) {
+  const r = stage.getBoundingClientRect()
+  const padX = r.width > 600 ? 48 : 20, padTop = 8, padBottom = $('notice').hidden ? 10 : 54
+  const aw = Math.max(40, r.width - padX * 2), ah = Math.max(40, r.height - padTop - padBottom)
+  const s = Math.min(aw / L.W, ah / L.H)
+  const w = Math.round(L.W * s), h = Math.round(L.H * s)
+  return { w, h, x: Math.round((r.width - w) / 2), y: Math.round(padTop + (ah - h) / 2) }
+}
+function renderPreview(how) {
+  if (!S.img) return
+  const L = layout(), box = fitBox(L), dpr = Math.min(window.devicePixelRatio || 1, 3)
+  let c = canvasEl
+  if (how === 'swap' || how === 'enter' || !c) {
+    c = document.createElement('canvas')
+    if (canvasEl && how === 'swap') {
+      const old = canvasEl
+      old.classList.remove('enter', 'fade-in'); old.classList.add('fade-out')
+      setTimeout(() => old.remove(), 340)
+      c.classList.add('fade-in')
+    } else {
+      printEl.querySelectorAll('canvas').forEach((x) => x.remove())
+      if (how === 'enter') c.classList.add('enter')
+    }
+    printEl.appendChild(c); canvasEl = c
+  }
+  c.width = Math.round(box.w * dpr); c.height = Math.round(box.h * dpr)
+  Object.assign(c.style, { width: box.w + 'px', height: box.h + 'px', left: box.x + 'px', top: box.y + 'px' })
+  paint(ctx2d(c), L, S.preview, c.width / L.W, 0)
+  S.box = box
+  placePrint()
+}
+
+const SIDE_PANEL = window.matchMedia('(orientation: landscape) and (max-height: 560px)')
+// When a sheet is up, slide and shrink the print into the space above it.
+function placePrint() {
+  const open = document.querySelector('.sheet.open')
+  if (!open || !S.box || SIDE_PANEL.matches) { printEl.style.transform = ''; return }
+  const st = stage.getBoundingClientRect(), vv = window.visualViewport
+  const kb = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--kb')) || 0
+  const sheetTop = window.innerHeight - kb - open.offsetHeight - st.top
+  const top = Math.max(8, (vv ? vv.offsetTop : 0) - st.top + 8), bottom = sheetTop - 28
+  const avail = Math.max(60, bottom - top)
+  const s = Math.min(1, avail / S.box.h)
+  const cy = S.box.y + S.box.h / 2
+  printEl.style.transformOrigin = `50% ${cy}px`
+  printEl.style.transform = `translateY(${Math.round(top + avail / 2 - cy)}px) scale(${s.toFixed(4)})`
+}
+
+function paintGlow() {
+  const g = $('glow'), x = g.getContext('2d')
+  x.clearRect(0, 0, 40, 40); x.imageSmoothingEnabled = true; x.imageSmoothingQuality = 'high'
+  x.drawImage(S.preview, 0, 0, 40, 40)
+}
+
+// ======================================================================
+// Export: strips rendered here, encoded on a pool of workers
+// ======================================================================
+const STRIP_PX = 2_000_000
+const pool = { all: [], idle: [], waiting: [] }
+function acquire() {
+  if (!pool.all.length) {
+    const n = Math.max(1, Math.min(4, (navigator.hardwareConcurrency || 4) - 1))
+    for (let i = 0; i < n; i++) {
+      const w = new Worker('encoder.js')
+      w.onmessage = (e) => { const r = w.res; w.res = null; if (r) r(e.data) }
+      w.onerror = (e) => { const r = w.res; w.res = null; if (r) r({ type: 'error', message: e.message || 'worker error' }) }
+      pool.all.push(w); pool.idle.push(w)
+    }
+  }
+  return pool.idle.length ? Promise.resolve(pool.idle.pop()) : new Promise((r) => pool.waiting.push(r))
+}
+function release(w) { const next = pool.waiting.shift(); if (next) next(w); else pool.idle.push(w) }
+const call = (w, msg, transfer) => new Promise((res) => { w.res = res; w.postMessage(msg, transfer || []) })
+
+function stripReader(L) {
+  const rowsPer = Math.max(8, Math.floor(STRIP_PX / L.W / 8) * 8)
+  const c = document.createElement('canvas'); c.width = L.W; c.height = rowsPer
+  const ctx = ctx2d(c, true)
+  const opts = S.wide && P3_CANVAS ? { colorSpace: 'display-p3' } : undefined
+  return {
+    rowsPer,
+    read(y, rows) {
+      paint(ctx, L, S.img, 1, y)
+      let d
+      try { d = ctx.getImageData(0, 0, L.W, rows, opts) } catch (e) { d = ctx.getImageData(0, 0, L.W, rows) }
+      return d.data
+    },
+    free() { c.width = c.height = 0 },
+  }
+}
+
+async function encodeJpeg(id, L, exif, icc) {
+  const strips = stripReader(L), n = Math.ceil(L.H / strips.rowsPer), parts = new Array(n), last = Math.ceil(L.H / 8) - 1
+  let done = 0
+  const jobs = []
+  try {
+    for (let i = 0; i < n; i++) {
+      const w = await acquire()
+      if (id !== S.job) { release(w); break }
+      const y = i * strips.rowsPer, rows = Math.min(strips.rowsPer, L.H - y), data = strips.read(y, rows)
+      jobs.push(call(w, { type: 'band', id, seq: i, data, width: L.W, rows, mcuRow0: y / 8, lastMcuRow: last }, [data.buffer]).then((r) => {
+        release(w)
+        if (r.type !== 'band') throw new Error(r.message || 'encode failed')
+        parts[i] = r.bytes; setProgress(id, ++done / n)
+      }))
+    }
+  } finally { strips.free() }
+  await Promise.all(jobs)
+  if (id !== S.job) return null
+  return new Blob([FrameEncoder.jpegHeader(L.W, L.H, exif, icc), ...parts, Uint8Array.of(0xff, 0xd9)], { type: 'image/jpeg' })
+}
+
+async function encodePng(id, L, exif, icc) {
+  const strips = stripReader(L), n = Math.ceil(L.H / strips.rowsPer), w = await acquire()
+  try {
+    w.postMessage({ type: 'png-begin', id, width: L.W, height: L.H, exif, icc })
+    for (let i = 0; i < n; i++) {
+      if (id !== S.job) { w.postMessage({ type: 'cancel', id }); return null }
+      const y = i * strips.rowsPer, rows = Math.min(strips.rowsPer, L.H - y), data = strips.read(y, rows)
+      const r = await call(w, { type: 'png-strip', id, data, rows }, [data.buffer])
+      if (r.type === 'error') throw new Error(r.message)
+      setProgress(id, ((i + 1) / n) * 0.85)
+    }
+    if (id !== S.job) { w.postMessage({ type: 'cancel', id }); return null }
+    const r = await call(w, { type: 'png-end', id })
+    if (r.type !== 'done') throw new Error(r.message || 'encode failed')
+    return r.blob
+  } finally { strips.free(); release(w) }
+}
+
+const outKey = () => [S.ver, S.mode, S.format, S.location, S.mode === 'data' ? JSON.stringify(S.text) : ''].join('|')
+const baseName = () => S.name.replace(/\.[^.]+$/, '').replace(/[^\w\- ]+/g, '').trim() || 'photo'
+
+let exportTimer = 0
+function invalidate(delay) {
+  if (S.out && S.out.key === outKey()) return syncCta()
+  S.out = null; S.job++; S.busy = !!S.img; S.error = false; S.progress = 0
+  clearTimeout(exportTimer)
+  if (S.img) exportTimer = setTimeout(runExport, delay == null ? 450 : delay)
+  syncCta()
+}
+async function runExport() {
+  const id = ++S.job, key = outKey(), L = layout()
+  S.busy = true; S.error = false; S.progress = 0; syncCta()
+  const t0 = performance.now()
+  try {
+    const wide = S.wide && P3_CANVAS
+    const exif = buildExif(S.tags, L.W, L.H, wide, S.location)
+    const icc = wide ? p3Profile() : null
+    const blob = S.format === 'png' ? await encodePng(id, L, exif, icc) : await encodeJpeg(id, L, exif, icc)
+    if (!blob || id !== S.job) return
+    const ext = S.format === 'png' ? 'png' : 'jpg'
+    S.out = { key, blob, file: new File([blob], `${baseName()}-framed.${ext}`, { type: blob.type, lastModified: Date.now() }), W: L.W, H: L.H, ms: performance.now() - t0 }
+    S.busy = false; S.progress = 1; syncCta()
+    if (S.wantSave) { S.wantSave = false; deliver() }
+  } catch (err) {
+    if (id !== S.job) return
+    console.error(err)
+    S.busy = false; S.error = true; S.wantSave = false; syncCta()
+  }
+}
+function setProgress(id, p) {
+  if (id !== S.job) return
+  S.progress = p
+  $('cta').querySelector('.bar').style.transform = `scaleX(${p.toFixed(3)})`
+}
+
+// ======================================================================
+// Save / share
+// ======================================================================
+const CAN_SHARE = (() => {
+  try { return !!(navigator.canShare && navigator.canShare({ files: [new File([new Uint8Array(1)], 'a.jpg', { type: 'image/jpeg' })] })) } catch (e) { return false }
+})()
+
+async function deliver() {
+  const out = S.out
+  if (!out) return
+  S.needTap = false
+  if (CAN_SHARE && navigator.canShare({ files: [out.file] })) {
+    try {
+      await navigator.share({ files: [out.file] })
+      toast('Saved')
+    } catch (err) {
+      if (err && err.name === 'NotAllowedError') { S.needTap = true; syncCta() }
+      // AbortError: the share sheet was dismissed, nothing to do
+    }
+    syncCta()
+    return
+  }
+  const a = document.createElement('a')
+  a.href = URL.createObjectURL(out.blob); a.download = out.file.name
+  document.body.appendChild(a); a.click(); a.remove()
+  setTimeout(() => URL.revokeObjectURL(a.href), 10000)
+  toast('Downloaded')
+}
+
+function onCta() {
+  if (!S.img) return pick()
+  if (S.out && S.out.key === outKey()) return deliver()
+  S.wantSave = true
+  if (!S.busy || S.error) { clearTimeout(exportTimer); runExport() }
+  syncCta()
+}
+
+const ICONS = {
+  photo: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="15" rx="3"/><circle cx="9" cy="10" r="1.7"/><path d="m21 15.5-4.6-4.6a1.5 1.5 0 0 0-2.1 0L5.5 19.5"/></svg>',
+  save: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5v11M7.5 10.5 12 15l4.5-4.5"/><path d="M4.5 15.5v2a3 3 0 0 0 3 3h9a3 3 0 0 0 3-3v-2"/></svg>',
+  retry: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 1 0 2.4-5.7L4 8.5"/><path d="M4 4v4.5h4.5"/></svg>',
+  spin: '<span class="spin"></span>',
+}
+const fmtMB = (b) => (b >= 1e6 ? (b / 1e6).toFixed(b >= 1e8 ? 0 : 1) + ' MB' : Math.max(1, Math.round(b / 1e3)) + ' KB')
+let lastCta = ''
+function syncCta() {
+  const cta = $('cta'), bar = cta.querySelector('.bar')
+  let icon, label, meta, busy = false, attn = false
+  if (!S.img) { icon = 'photo'; label = 'Choose Photo'; meta = 'Private. Your photos never leave this device.' }
+  else {
+    const L = layout(), dims = `${L.W.toLocaleString()} × ${L.H.toLocaleString()} · ${S.format.toUpperCase()}`
+    const ready = S.out && S.out.key === outKey()
+    if (ready) {
+      icon = 'save'; label = CAN_SHARE ? (S.needTap ? 'Tap to Save' : 'Save to Photos') : 'Download'; attn = S.needTap
+      meta = `${dims} · ${fmtMB(S.out.blob.size)}`
+    } else if (S.error) { icon = 'retry'; label = 'Couldn’t Export. Try Again'; meta = dims }
+    else { busy = true; icon = 'spin'; label = S.wantSave ? 'Saving…' : 'Preparing…'; meta = dims }
+  }
+  const sig = icon + label
+  if (sig !== lastCta) { $('ctaIcon').outerHTML = `<span id="ctaIcon" style="display:contents">${ICONS[icon]}</span>`; $('ctaLabel').textContent = label; lastCta = sig }
+  cta.classList.toggle('busy', busy); cta.classList.toggle('attn', attn)
+  bar.style.opacity = busy ? '1' : '0'
+  if (!busy) bar.style.transform = 'scaleX(0)'
+  $('meta').textContent = meta
+}
+
+let toastTimer = 0
+function toast(msg) {
+  $('toastText').textContent = msg
+  $('toast').classList.add('on')
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => $('toast').classList.remove('on'), 1900)
+}
+
+// ======================================================================
+// Loading
+// ======================================================================
 async function load(file) {
-  if (!file) return
+  if (!file || (file.type && !file.type.startsWith('image/') && !/\.(heic|heif|avif|jpe?g|png|webp|tiff?|gif)$/i.test(file.name || ''))) return
   const buf = await file.arrayBuffer()
-  let exif = {}
-  try { exif = readExif(buf) } catch (e) { /* ignore */ }
   const url = URL.createObjectURL(file)
   const img = new Image()
-  img.src = url
-  try { await img.decode() } catch (e) { alert('Could not open that image.'); URL.revokeObjectURL(url); return }
-  state.img = img; state.name = file.name || 'photo'; state.text = textFromExif(exif)
-  $('f1').value = state.text.l1; $('f2').value = state.text.l2; $('f3').value = state.text.r1; $('f4').value = state.text.r2
-  const miss = []
-  if (!exif.iso) miss.push('ISO')
-  if (!exif.fnumber) miss.push('aperture')
-  if (!exif.exposure) miss.push('shutter speed')
-  if (!exif.focal35 && !exif.focal) miss.push('focal length')
-  if (!state.text.l2) miss.push('date')
-  if (!exif.model) miss.push('camera')
-  if (!exif.lens) miss.push('lens')
-  const note = $('note')
-  note.hidden = !miss.length
-  note.textContent = miss.length === 7
-    ? 'No camera data found in this file (it may have been stripped by the app or share method). Pick the original from Photos, or fill it in under Edit text.'
-    : 'Missing from this photo: ' + miss.join(', ') + '. Those spots are left blank. Fill them in under Edit text if you want.'
-  if (miss.length) $('edit').open = true
-  $('empty').style.display = 'none'; out.style.display = 'block'
-  $('edit').hidden = false; $('save').disabled = false; $('share').disabled = false
-  refresh()
+  img.decoding = 'async'; img.src = url
+  try { await img.decode() } catch (e) { URL.revokeObjectURL(url); toastError('Couldn’t open that image'); return }
+  let tags
+  try { tags = readExif(buf) } catch (e) { tags = { ifd0: new Map(), exif: new Map(), gps: new Map() } }
+  const wide = P3_CANVAS && isWideGamut(buf)
+  if (S.img) URL.revokeObjectURL(S.img.src)
+  if (S.preview && S.preview !== S.img) S.preview.width = 0
+  const d = describe(tags)
+  Object.assign(S, { img, iw: img.naturalWidth, ih: img.naturalHeight, name: file.name || 'photo', tags, auto: d.text, text: { ...d.text }, wide, ver: S.ver + 1, needTap: false, wantSave: false })
+  S.preview = makePreview(img, 2400)
+  fillFields()
+  const nb = $('notice')
+  nb.hidden = !withData() || !d.miss.length
+  $('noticeText').textContent = d.miss.length >= 7 ? 'No camera data in this photo' : 'No ' + listJoin(d.miss) + ' in this photo'
+  S.miss = d.miss
+  app.classList.add('has-photo')
+  $('empty').hidden = true; printEl.hidden = false; $('controls').hidden = false; $('btnNew').hidden = false
+  paintGlow()
+  renderPreview('enter')
+  invalidate(250)
 }
+const listJoin = (a) => (a.length <= 2 ? a.join(' or ') : a.slice(0, -1).join(', ') + ' or ' + a[a.length - 1])
+function toastError(msg) { toast(msg); $('toast').querySelector('svg').style.color = 'var(--warn)'; setTimeout(() => { $('toast').querySelector('svg').style.color = '' }, 2200) }
+function fillFields() { $('f1').value = S.text.l1; $('f2').value = S.text.l2; $('f3').value = S.text.r1; $('f4').value = S.text.r2 }
 
-// ---- Wiring ----
+// ======================================================================
+// Sheets
+// ======================================================================
+function openSheet(id) {
+  closeSheets(true)
+  const sh = $(id)
+  sh.classList.add('open')
+  $('scrim').classList.toggle('clear', id === 'editSheet')
+  $('scrim').classList.add('on')
+  app.classList.add('sheet-up')
+  requestAnimationFrame(placePrint)
+}
+function closeSheets(silent) {
+  if (document.activeElement && document.activeElement.blur) document.activeElement.blur()
+  document.querySelectorAll('.sheet.open').forEach((s) => { s.classList.remove('open'); s.style.transform = '' })
+  $('scrim').classList.remove('on')
+  app.classList.remove('sheet-up')
+  if (!silent) placePrint()
+}
+document.querySelectorAll('[data-close]').forEach((b) => (b.onclick = () => closeSheets()))
+$('scrim').onclick = () => closeSheets()
+
+// Swipe a sheet down to dismiss it
+document.querySelectorAll('.sheet').forEach((sh) => {
+  const head = sh.querySelector('.sheet-head')
+  let y0 = 0, t0 = 0, dy = 0, on = false
+  head.addEventListener('pointerdown', (e) => {
+    if (e.target.closest('button')) return
+    on = true; y0 = e.clientY; t0 = performance.now(); dy = 0
+    sh.classList.add('dragging'); head.setPointerCapture(e.pointerId)
+  })
+  head.addEventListener('pointermove', (e) => {
+    if (!on) return
+    dy = Math.max(0, e.clientY - y0) + Math.min(0, e.clientY - y0) * 0.15
+    sh.style.transform = `translateY(calc(${dy}px - var(--kb)))`
+  })
+  const end = () => {
+    if (!on) return
+    on = false; sh.classList.remove('dragging')
+    const v = dy / Math.max(1, performance.now() - t0)
+    sh.style.transform = ''
+    if (dy > 90 || v > 0.6) closeSheets()
+  }
+  head.addEventListener('pointerup', end); head.addEventListener('pointercancel', end)
+})
+
+// Keep the open sheet above the iOS keyboard
+if (window.visualViewport) {
+  const vv = window.visualViewport
+  const onVV = () => {
+    const kb = Math.max(0, Math.round(window.innerHeight - vv.height - vv.offsetTop))
+    document.documentElement.style.setProperty('--kb', kb + 'px')
+    placePrint()
+  }
+  vv.addEventListener('resize', onVV); vv.addEventListener('scroll', onVV)
+}
+document.addEventListener('focusout', () => setTimeout(() => { if (!document.activeElement || document.activeElement === document.body) window.scrollTo(0, 0) }, 60))
+
+// ======================================================================
+// Wiring
+// ======================================================================
 const pick = () => $('file').click()
-$('open').onclick = pick
+$('file').onchange = (e) => { load(e.target.files[0]); e.target.value = '' }
 $('empty').onclick = pick
 $('empty').onkeydown = (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick() } }
-$('file').onchange = (e) => { load(e.target.files[0]); e.target.value = '' }
-try { $('data').checked = localStorage.getItem('frame.data') !== '0' } catch (e) {}
-$('data').onchange = () => { try { localStorage.setItem('frame.data', showData() ? '1' : '0') } catch (e) {} refresh(); $('edit').style.display = showData() ? '' : 'none' }
-$('edit').style.display = showData() ? '' : 'none'
-for (const [id, k] of [['f1', 'l1'], ['f2', 'l2'], ['f3', 'r1'], ['f4', 'r2']]) $(id).oninput = (e) => { state.text[k] = e.target.value; refresh() }
+$('btnNew').onclick = pick
+$('cta').onclick = onCta
+$('btnEdit').onclick = () => openSheet('editSheet')
+$('notice').onclick = () => openSheet('editSheet')
+$('btnOpts').onclick = () => openSheet('optSheet')
 
-stage.addEventListener('dragover', (e) => { e.preventDefault(); stage.classList.add('drag') })
-stage.addEventListener('dragleave', () => stage.classList.remove('drag'))
-stage.addEventListener('drop', (e) => { e.preventDefault(); stage.classList.remove('drag'); load(e.dataTransfer.files[0]) })
-
-$('save').onclick = async () => {
-  const blob = await exportBlob()
-  const a = document.createElement('a')
-  a.href = URL.createObjectURL(blob); a.download = outName(); a.click()
-  setTimeout(() => URL.revokeObjectURL(a.href), 5000)
-}
-const canShareFiles = () => { try { return navigator.canShare && navigator.canShare({ files: [new File([''], 'a.jpg', { type: 'image/jpeg' })] }) } catch (e) { return false } }
-if (canShareFiles()) {
-  $('share').hidden = false
-  $('share').onclick = async () => {
-    const blob = await exportBlob()
-    try { await navigator.share({ files: [new File([blob], outName(), { type: blob.type })] }) } catch (e) { /* cancelled */ }
+function setMode(m, animate) {
+  S.mode = m
+  store.set('frame.data', m === 'data' ? '1' : '0')
+  const seg = $('mode'); seg.dataset.v = m
+  seg.querySelectorAll('button').forEach((b) => b.setAttribute('aria-checked', String(b.dataset.v === m)))
+  $('btnEdit').disabled = m !== 'data'
+  if (S.img) {
+    $('notice').hidden = m !== 'data' || !S.miss || !S.miss.length
+    renderPreview(animate ? 'swap' : '')
+    invalidate()
   }
 }
+$('mode').querySelectorAll('button').forEach((b) => (b.onclick = () => { if (S.mode !== b.dataset.v) setMode(b.dataset.v, true) }))
+setMode(S.mode, false)
 
-if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {})
+for (const [id, k] of [['f1', 'l1'], ['f2', 'l2'], ['f3', 'r1'], ['f4', 'r2']]) {
+  $(id).addEventListener('input', (e) => { S.text[k] = e.target.value; renderPreview(); invalidate(700) })
+  $(id).addEventListener('keydown', (e) => {
+    if (e.key !== 'Enter') return
+    e.preventDefault()
+    const next = { f1: 'f2', f2: 'f3', f3: 'f4' }[id]
+    if (next) $(next).focus(); else closeSheets()
+  })
+}
+$('editReset').onclick = () => { if (!S.auto) return; S.text = { ...S.auto }; fillFields(); renderPreview(); invalidate() }
+
+function setFormat(f) {
+  S.format = f; store.set('frame.format', f)
+  document.querySelectorAll('[data-fmt]').forEach((b) => b.setAttribute('aria-checked', String(b.dataset.fmt === f)))
+  invalidate(150)
+}
+document.querySelectorAll('[data-fmt]').forEach((b) => (b.onclick = () => setFormat(b.dataset.fmt)))
+setFormat(S.format)
+$('optLoc').checked = S.location
+$('optLoc').onchange = (e) => { S.location = e.target.checked; store.set('frame.loc', S.location ? '1' : '0'); invalidate(150) }
+
+const isIOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)
+$('installTip').hidden = !(isIOS && !navigator.standalone)
+
+// Desktop: drag and drop, paste
+app.addEventListener('dragover', (e) => { e.preventDefault(); app.classList.add('drag') })
+app.addEventListener('dragleave', (e) => { if (!e.relatedTarget) app.classList.remove('drag') })
+app.addEventListener('drop', (e) => { e.preventDefault(); app.classList.remove('drag'); load(e.dataTransfer.files[0]) })
+window.addEventListener('paste', (e) => { const f = [...(e.clipboardData ? e.clipboardData.files : [])].find((x) => x.type.startsWith('image/')); if (f) load(f) })
+
+let resizeTimer = 0
+window.addEventListener('resize', () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(() => renderPreview(), 80) })
+document.addEventListener('touchstart', () => {}, { passive: true }) // enables :active styles on iOS
+document.addEventListener('gesturestart', (e) => e.preventDefault())
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeSheets() })
+
+syncCta()
+
+if ('serviceWorker' in navigator) {
+  const hadController = !!navigator.serviceWorker.controller
+  navigator.serviceWorker.register('sw.js').catch(() => {})
+  // Pick up a new version right away, unless a photo is open
+  navigator.serviceWorker.addEventListener('controllerchange', () => { if (hadController && !S.img) location.reload() })
+}
 </script>
 </body>
 </html>
