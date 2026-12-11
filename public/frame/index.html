@@ -119,6 +119,8 @@
   .pill svg { width: 18px; height: 18px; }
   .pill:active { transform: scale(.95); background: var(--fill); }
   .pill:disabled { opacity: .35; pointer-events: none; }
+  .pill[aria-pressed="true"] { background: rgba(255, 159, 10, .24); color: #ffb340; }
+  .pill[aria-pressed="true"]:active { background: rgba(255, 159, 10, .34); }
 
   .cta { position: relative; overflow: hidden; height: 56px; border-radius: 16px; background: #f5f5f7; color: #000;
     font-size: 17px; font-weight: 650; letter-spacing: -.2px; display: flex; align-items: center; justify-content: center; gap: 9px;
@@ -250,6 +252,10 @@
         <button role="radio" data-v="data" aria-checked="true">Data</button>
         <button role="radio" data-v="clean" aria-checked="false">Clean</button>
       </div>
+      <button id="btnFilm" class="pill" aria-pressed="false" aria-label="Film look">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 3v18M16 3v18M4 7.5h4M4 12h4M4 16.5h4M16 7.5h4M16 12h4M16 16.5h4"/></svg>
+        Film
+      </button>
       <button id="btnEdit" class="pill" aria-label="Edit text">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16v4Z"/><path d="m13.5 6.5 4 4"/></svg>
         Edit
@@ -326,6 +332,7 @@ const S = {
   mode: store.get('frame.data', '1') === '0' ? 'clean' : 'data',
   format: store.get('frame.format', 'jpeg') === 'png' ? 'png' : 'jpeg',
   location: store.get('frame.loc', '1') !== '0',
+  film: store.get('frame.film', '0') === '1', filmPreview: null, filmMap: null,
   out: null, job: 0, progress: 0, busy: false, error: false, wantSave: false, needTap: false,
 }
 const withData = () => S.mode === 'data'
@@ -580,6 +587,34 @@ function makePreview(img, maxSide) {
   return src
 }
 
+// Film look: grain size scales with the photo, so preview and export match at the same viewing size.
+const grainCell = (w, h) => Math.max(1, Math.max(w, h) / 1600)
+// Export strips: the halation map (built with the preview) goes to each worker once per photo.
+function filmOpts(L, y, w) {
+  if (!S.film) return null
+  if (!S.filmMap) previewSrc()
+  const o = { x0: L.m, py0: y - L.m, pw: L.photoW, ph: L.photoH, cell: grainCell(L.photoW, L.photoH), mapKey: S.ver }
+  if (w.mapKey !== S.ver) { o.map = S.filmMap; w.mapKey = S.ver }
+  return o
+}
+function makeFilmPreview(src) {
+  const w = src.naturalWidth || src.width, h = src.naturalHeight || src.height
+  const c = document.createElement('canvas'); c.width = w; c.height = h
+  const x = ctx2d(c, true)
+  x.drawImage(src, 0, 0, w, h)
+  const opts = S.wide && P3_CANVAS ? { colorSpace: 'display-p3' } : undefined
+  let d
+  try { d = x.getImageData(0, 0, w, h, opts) } catch (e) { d = x.getImageData(0, 0, w, h) }
+  S.filmMap = FrameEncoder.filmMap(d.data, w, h)
+  FrameEncoder.film(d.data, w, h, { x0: 0, py0: 0, pw: w, ph: h, cell: grainCell(w, h), map: S.filmMap })
+  x.putImageData(d, 0, 0)
+  return c
+}
+function previewSrc() {
+  if (!S.film) return S.preview
+  return S.filmPreview || (S.filmPreview = makeFilmPreview(S.preview))
+}
+
 let canvasEl = null
 function fitBox(L) {
   const r = stage.getBoundingClientRect()
@@ -608,7 +643,7 @@ function renderPreview(how) {
   }
   c.width = Math.round(box.w * dpr); c.height = Math.round(box.h * dpr)
   Object.assign(c.style, { width: box.w + 'px', height: box.h + 'px', left: box.x + 'px', top: box.y + 'px' })
-  paint(ctx2d(c), L, S.preview, c.width / L.W, 0)
+  paint(ctx2d(c), L, previewSrc(), c.width / L.W, 0)
   S.box = box
   placePrint()
 }
@@ -681,7 +716,7 @@ async function encodeJpeg(id, L, exif, icc) {
       const w = await acquire()
       if (id !== S.job) { release(w); break }
       const y = i * strips.rowsPer, rows = Math.min(strips.rowsPer, L.H - y), data = strips.read(y, rows)
-      jobs.push(call(w, { type: 'band', id, seq: i, data, width: L.W, rows, mcuRow0: y / 8, lastMcuRow: last }, [data.buffer]).then((r) => {
+      jobs.push(call(w, { type: 'band', id, seq: i, data, width: L.W, rows, mcuRow0: y / 8, lastMcuRow: last, film: filmOpts(L, y, w) }, [data.buffer]).then((r) => {
         release(w)
         if (r.type !== 'band') throw new Error(r.message || 'encode failed')
         parts[i] = r.bytes; setProgress(id, ++done / n)
@@ -700,7 +735,7 @@ async function encodePng(id, L, exif, icc) {
     for (let i = 0; i < n; i++) {
       if (id !== S.job) { w.postMessage({ type: 'cancel', id }); return null }
       const y = i * strips.rowsPer, rows = Math.min(strips.rowsPer, L.H - y), data = strips.read(y, rows)
-      const r = await call(w, { type: 'png-strip', id, data, rows }, [data.buffer])
+      const r = await call(w, { type: 'png-strip', id, data, rows, film: filmOpts(L, y, w) }, [data.buffer])
       if (r.type === 'error') throw new Error(r.message)
       setProgress(id, ((i + 1) / n) * 0.85)
     }
@@ -711,7 +746,7 @@ async function encodePng(id, L, exif, icc) {
   } finally { strips.free(); release(w) }
 }
 
-const outKey = () => [S.ver, S.mode, S.format, S.location, S.mode === 'data' ? JSON.stringify(S.text) : ''].join('|')
+const outKey = () => [S.ver, S.mode, S.format, S.location, S.film, S.mode === 'data' ? JSON.stringify(S.text) : ''].join('|')
 const baseName = () => S.name.replace(/\.[^.]+$/, '').replace(/[^\w\- ]+/g, '').trim() || 'photo'
 
 let exportTimer = 0
@@ -733,7 +768,7 @@ async function runExport() {
     const blob = S.format === 'png' ? await encodePng(id, L, exif, icc) : await encodeJpeg(id, L, exif, icc)
     if (!blob || id !== S.job) return
     const ext = S.format === 'png' ? 'png' : 'jpg'
-    S.out = { key, blob, file: new File([blob], `${baseName()}-framed.${ext}`, { type: blob.type, lastModified: Date.now() }), W: L.W, H: L.H, ms: performance.now() - t0 }
+    S.out = { key, blob, file: new File([blob], `${baseName()}-${S.film ? 'film' : 'framed'}.${ext}`, { type: blob.type, lastModified: Date.now() }), W: L.W, H: L.H, ms: performance.now() - t0 }
     S.busy = false; S.progress = 1; syncCta()
     if (S.wantSave) { S.wantSave = false; deliver() }
   } catch (err) {
@@ -798,7 +833,7 @@ function syncCta() {
   let icon, label, meta, busy = false, attn = false
   if (!S.img) { icon = 'photo'; label = 'Choose Photo'; meta = 'Private. Your photos never leave this device.' }
   else {
-    const L = layout(), dims = `${L.W.toLocaleString()} × ${L.H.toLocaleString()} · ${S.format.toUpperCase()}`
+    const L = layout(), dims = `${L.W.toLocaleString()} × ${L.H.toLocaleString()} · ${S.format.toUpperCase()}${S.film ? ' · Film' : ''}`
     const ready = S.out && S.out.key === outKey()
     if (ready) {
       icon = 'save'; label = CAN_SHARE ? (S.needTap ? 'Tap to Save' : 'Save to Photos') : 'Download'; attn = S.needTap
@@ -836,6 +871,8 @@ async function load(file) {
   const wide = P3_CANVAS && isWideGamut(buf)
   if (S.img) URL.revokeObjectURL(S.img.src)
   if (S.preview && S.preview !== S.img) S.preview.width = 0
+  if (S.filmPreview) { S.filmPreview.width = 0; S.filmPreview = null }
+  S.filmMap = null
   const d = describe(tags)
   Object.assign(S, { img, iw: img.naturalWidth, ih: img.naturalHeight, name: file.name || 'photo', tags, auto: d.text, text: { ...d.text }, wide, ver: S.ver + 1, needTap: false, wantSave: false })
   S.preview = makePreview(img, 2400)
@@ -922,6 +959,14 @@ $('empty').onkeydown = (e) => { if (e.key === 'Enter' || e.key === ' ') { e.prev
 $('btnNew').onclick = pick
 $('cta').onclick = onCta
 $('btnEdit').onclick = () => openSheet('editSheet')
+function setFilm(on, animate) {
+  S.film = on
+  store.set('frame.film', on ? '1' : '0')
+  $('btnFilm').setAttribute('aria-pressed', String(on))
+  if (S.img) { renderPreview(animate ? 'swap' : ''); invalidate() }
+}
+$('btnFilm').onclick = () => setFilm(!S.film, true)
+setFilm(S.film, false)
 $('notice').onclick = () => openSheet('editSheet')
 $('btnOpts').onclick = () => openSheet('optSheet')
 
