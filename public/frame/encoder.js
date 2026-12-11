@@ -269,23 +269,189 @@ class PngJob {
   }
 }
 
+// ---------------- Film look ----------------
+// A warm colour-negative look: graded through a 3D LUT, with halation around bright lights,
+// a soft vignette and two-scale grain. Everything is keyed to absolute photo coordinates
+// (grain lattice, vignette, a low-res highlight map), so strips exported separately join seamlessly.
+// `o` = { x0, py0, pw, ph, cell, map }: photo's first column in the strip, photo row of strip row 0,
+// photo size, grain size in px, and the halation map from filmMap().
+const FILM = { grain: 16, vignette: 0.16, halation: 0.7, bloom: 0.1 }
+const LUT_N = 33
+let FILM_LUT = null
+const clamp01 = (x) => (x < 0 ? 0 : x > 1 ? 1 : x)
+const toLin = (c) => (c <= 0.04045 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4))
+const toSrgb = (c) => (c <= 0.0031308 ? c * 12.92 : 1.055 * Math.pow(c, 1 / 2.4) - 0.055)
+function filmGrade(r, g, b) {
+  // Warm white balance, as if shot on daylight stock
+  r = toSrgb(clamp01(toLin(r) * 1.05)); g = toSrgb(clamp01(toLin(g) * 1.01)); b = toSrgb(clamp01(toLin(b) * 0.93))
+  // Hue and saturation in HSV: greens drift olive, blues drift teal, reds stay rich
+  const max = Math.max(r, g, b), min = Math.min(r, g, b), v = max, c = max - min
+  let s = max ? c / max : 0, h = 0
+  if (c) h = (max === r ? ((g - b) / c + 6) % 6 : max === g ? (b - r) / c + 2 : (r - g) / c + 4) * 60
+  const bump = (center, width) => Math.max(0, 1 - Math.abs(((h - center + 540) % 360) - 180) / width)
+  h += -14 * bump(125, 60) - 6 * bump(220, 45) + 5 * bump(10, 25)
+  h = (h + 360) % 360
+  s *= 0.94 - 0.04 * bump(220, 50) - 0.15 * bump(125, 55) + 0.06 * bump(25, 30)
+  s *= 1 - 0.22 * Math.pow(v, 5)                       // highlights wash out, like film
+  const f = (n) => { const k = (n + h / 60) % 6; return v - v * s * Math.max(0, Math.min(k, 4 - k, 1)) }
+  r = f(5); g = f(3); b = f(1)
+  // Tone: gentle S-curve, a soft shoulder, and lifted blacks tinted cool against creamy whites
+  const curve = (x) => { x = Math.pow(x, 0.86); const p = 1.18, a = Math.pow(x, p); return a / (a + Math.pow(1 - x, p)) }
+  return [0.032 + 0.938 * curve(r), 0.036 + 0.924 * curve(g), 0.045 + 0.895 * curve(b)]
+}
+function filmLut() {
+  if (FILM_LUT) return FILM_LUT
+  const n = LUT_N, lut = new Float32Array(n * n * n * 3)
+  for (let bi = 0, p = 0; bi < n; bi++) for (let gi = 0; gi < n; gi++) for (let ri = 0; ri < n; ri++) {
+    const o = filmGrade(ri / (n - 1), gi / (n - 1), bi / (n - 1))
+    lut[p++] = o[0] * 255; lut[p++] = o[1] * 255; lut[p++] = o[2] * 255
+  }
+  return (FILM_LUT = lut)
+}
+
+// Halation map: where the photo's lights are, max-pooled to ~400 px and blurred twice
+// (a tight red halo plus a wide faint bloom). Built from the preview pixels, reused for the export.
+function filmMap(px, w, h) {
+  const k = Math.max(1, Math.max(w, h) / 400), mw = Math.max(2, Math.round(w / k)), mh = Math.max(2, Math.round(h / k))
+  // Lights: bright, or a saturated glow like a lit window (peak channel counts as much as luminance).
+  // The threshold adapts to the photo, so a dim night shot's windows still count as its lights.
+  const lum = new Uint8Array(w * h), hist = new Uint32Array(256)
+  for (let i = 0, p = 0; i < lum.length; i++, p += 4) {
+    const R = px[p], G = px[p + 1], B = px[p + 2], mx = R > G ? (R > B ? R : B) : G > B ? G : B
+    const l = ((R * 54 + G * 183 + B * 19) >> 8) + mx >> 1
+    lum[i] = l; hist[l]++
+  }
+  const pct = (f) => { let n = lum.length * f, v = 255; while (v > 0 && (n -= hist[v]) > 0) v--; return v / 255 }
+  const lo = Math.min(0.82, Math.max(0.6, pct(0.004))), hi = Math.max(lo + 0.08, pct(0.0002))
+  const src = new Float32Array(mw * mh)
+  for (let y = 0; y < h; y++) {
+    const my = Math.min(mh - 1, (y * mh / h) | 0)
+    for (let x = 0, i = y * w; x < w; x++, i++) {
+      const t = (lum[i] / 255 - lo) / (hi - lo), v = t <= 0 ? 0 : t >= 1 ? 1 : t * t * (3 - 2 * t)
+      const j = my * mw + Math.min(mw - 1, (x * mw / w) | 0)
+      if (v > src[j]) src[j] = v
+    }
+  }
+  const blur = (a, r) => {
+    const out = a.slice(), tmp = new Float32Array(a.length), n = 2 * r + 1
+    for (let pass = 0; pass < 3; pass++) {
+      for (let y = 0; y < mh; y++) for (let x = 0; x < mw; x++) {
+        let s = 0
+        for (let d = -r; d <= r; d++) s += out[y * mw + Math.min(mw - 1, Math.max(0, x + d))]
+        tmp[y * mw + x] = s / n
+      }
+      for (let y = 0; y < mh; y++) for (let x = 0; x < mw; x++) {
+        let s = 0
+        for (let d = -r; d <= r; d++) s += tmp[Math.min(mh - 1, Math.max(0, y + d)) * mw + x]
+        out[y * mw + x] = s / n
+      }
+    }
+    return out
+  }
+  const halo = blur(src, 1), wide = blur(src, 10), map = new Float32Array(mw * mh * 2)
+  for (let i = 0; i < mw * mh; i++) { map[i * 2] = Math.min(1, halo[i] * 3.6); map[i * 2 + 1] = Math.min(1, wide[i] * 2) }
+  return { w: mw, h: mh, data: map }
+}
+
+function hash2(x, y) {
+  let h = Math.imul(x, 0x27d4eb2d) ^ Math.imul(y + 0x9e3779b9, 0x165667b1)
+  h = Math.imul(h ^ (h >>> 15), 0x85ebca6b); h ^= h >>> 13
+  h = Math.imul(h, 0xc2b2ae35); return h ^ (h >>> 16)
+}
+const unit = (h) => (h & 0xffff) / 32767.5 - 1
+// One octave of smooth value noise, walked row by row.
+class Lattice {
+  constructor(width, cell, seed) { this.inv = 1 / cell; this.cols = Math.ceil(width * this.inv) + 2; this.seed = seed; this.a = new Float32Array(this.cols); this.b = new Float32Array(this.cols); this.iy = NaN }
+  fill(row, iy) { for (let i = 0; i < this.cols; i++) row[i] = unit(hash2(i + this.seed, iy)) }
+  row(py) {
+    const gy = py * this.inv, iy = Math.floor(gy)
+    if (iy !== this.iy) {
+      if (iy === this.iy + 1) { const t = this.a; this.a = this.b; this.b = t; this.fill(this.b, iy + 1) } else { this.fill(this.a, iy); this.fill(this.b, iy + 1) }
+      this.iy = iy
+    }
+    const f = gy - iy; this.fy = f * f * (3 - 2 * f)
+  }
+}
+
+function film(px, width, rows, o) {
+  const lut = filmLut(), N1 = LUT_N - 1, S1 = 3, S2 = LUT_N * 3, S3 = LUT_N * LUT_N * 3, q = N1 / 255
+  const g1 = new Lattice(o.pw, o.cell, 0), g2 = new Lattice(o.pw, o.cell * 2.6, 7919)
+  const map = o.map, mw = map ? map.w : 0, mh = map ? map.h : 0, md = map ? map.data : null
+  const mx = mw / o.pw, myk = mh / o.ph
+  const cx = o.pw / 2, cy = o.ph / 2, rr = 1 / (cx * cx + cy * cy)
+  const HAL = FILM.halation * 255, BLOOM = FILM.bloom * 255, VIG = FILM.vignette, GR = FILM.grain
+  for (let r = 0; r < rows; r++) {
+    const py = o.py0 + r
+    if (py < 0 || py >= o.ph) continue
+    g1.row(py); g2.row(py)
+    const a1 = g1.a, b1 = g1.b, fy1 = g1.fy, i1 = g1.inv, a2 = g2.a, b2 = g2.b, fy2 = g2.fy, i2 = g2.inv
+    const dy2 = (py - cy) * (py - cy)
+    let m0 = 0, m1 = 0, fmy = 0
+    if (md) { const t = Math.min(mh - 1.001, Math.max(0, (py + 0.5) * myk - 0.5)); const yi = t | 0; fmy = t - yi; m0 = yi * mw * 2; m1 = m0 + mw * 2 }
+    for (let x = 0, p = (r * width + o.x0) * 4; x < o.pw; x++, p += 4) {
+      // colour grade: trilinear lookup in the 3D LUT
+      const fr = px[p] * q, fg = px[p + 1] * q, fb = px[p + 2] * q
+      const ri = fr >= N1 ? N1 - 1 : fr | 0, gi = fg >= N1 ? N1 - 1 : fg | 0, bi = fb >= N1 ? N1 - 1 : fb | 0
+      const dr = fr - ri, dg = fg - gi, db = fb - bi, base = ri * S1 + gi * S2 + bi * S3
+      let R = 0, G = 0, B = 0
+      for (let k = 0; k < 8; k++) {
+        const wr = k & 1 ? dr : 1 - dr, wg = k & 2 ? dg : 1 - dg, wb = k & 4 ? db : 1 - db, w = wr * wg * wb
+        const i = base + (k & 1 ? S1 : 0) + (k & 2 ? S2 : 0) + (k & 4 ? S3 : 0)
+        R += lut[i] * w; G += lut[i + 1] * w; B += lut[i + 2] * w
+      }
+      // halation (red-orange halo) and bloom, screened over the image
+      if (md) {
+        const t = Math.min(mw - 1.001, Math.max(0, (x + 0.5) * mx - 0.5)), xi = t | 0, fx = t - xi, j = xi * 2
+        const top = md[m0 + j] + (md[m0 + j + 2] - md[m0 + j]) * fx, bot = md[m1 + j] + (md[m1 + j + 2] - md[m1 + j]) * fx
+        const topW = md[m0 + j + 1] + (md[m0 + j + 3] - md[m0 + j + 1]) * fx, botW = md[m1 + j + 1] + (md[m1 + j + 3] - md[m1 + j + 1]) * fx
+        const hv = (top + (bot - top) * fmy) * HAL, bv = (topW + (botW - topW) * fmy) * BLOOM
+        if (hv + bv > 0.5) {
+          // fades out where the pixel is itself bright, so it rings lights instead of tinting skies
+          const l0 = (R * 54 + G * 183 + B * 19) / 65280, k = (1 - l0) * (1 - l0) / 255
+          R += (255 - R) * (hv + bv) * k; G += (255 - G) * (hv * 0.28 + bv * 0.8) * k; B += (255 - B) * (hv * 0.06 + bv * 0.55) * k
+        }
+      }
+      // vignette: soft natural falloff
+      const d = ((x - cx) * (x - cx) + dy2) * rr, v = 1 - VIG * d * (0.6 + 0.4 * d)
+      // grain: two lattice scales plus fine texture, strongest in shadows and midtones
+      const gx1 = x * i1, ix1 = gx1 | 0, f1 = gx1 - ix1, s1 = f1 * f1 * (3 - 2 * f1)
+      const u1 = a1[ix1] + (a1[ix1 + 1] - a1[ix1]) * s1, w1 = b1[ix1] + (b1[ix1 + 1] - b1[ix1]) * s1
+      const gx2 = x * i2, ix2 = gx2 | 0, f2 = gx2 - ix2, s2 = f2 * f2 * (3 - 2 * f2)
+      const u2 = a2[ix2] + (a2[ix2 + 1] - a2[ix2]) * s2, w2 = b2[ix2] + (b2[ix2 + 1] - b2[ix2]) * s2
+      const hsh = hash2(x, py), n = (u1 + (w1 - u1) * fy1) * 0.8 + (u2 + (w2 - u2) * fy2) * 0.45 + unit(hsh) * 0.2
+      const l = (R * 54 + G * 183 + B * 19) / 65280, amp = GR * (0.22 + 3 * l * (1 - l))
+      const g = n * amp, c = unit(hsh >>> 16) * amp * 0.25
+      px[p] = R * v + g + c; px[p + 1] = G * v + g; px[p + 2] = B * v + g - c
+    }
+  }
+}
+
+// The halation map is sent once per worker per photo, then reused by key.
+let mapCache = null
+function withMap(o) {
+  if (o.map) mapCache = { key: o.mapKey, map: o.map }
+  else if (mapCache && mapCache.key === o.mapKey) o.map = mapCache.map
+  return o
+}
+
 // ---------------- Messaging ----------------
 // JPEG: stateless 'band' requests (any number of workers). PNG: one ordered job per worker.
 let png = null, pngId = 0, queue = Promise.resolve()
 const handle = async (m) => {
   try {
     if (m.type === 'band') {
+      if (m.film) film(m.data, m.width, m.rows, withMap(m.film))
       const bytes = jpegBand(m.data, m.width, m.rows, m.mcuRow0, m.lastMcuRow)
       self.postMessage({ type: 'band', id: m.id, seq: m.seq, bytes }, [bytes.buffer])
     } else if (m.type === 'png-begin') { pngId = m.id; png = new PngJob(m) }
     else if (m.type === 'cancel') { if (m.id === pngId) png = null }
     else if (!png || m.id !== pngId) { if (m.type === 'png-strip') self.postMessage({ type: 'ack', id: m.id }) }
-    else if (m.type === 'png-strip') { await png.add(m.data, m.rows); self.postMessage({ type: 'ack', id: m.id }) }
+    else if (m.type === 'png-strip') { if (m.film) film(m.data, png.w, m.rows, withMap(m.film)); await png.add(m.data, m.rows); self.postMessage({ type: 'ack', id: m.id }) }
     else if (m.type === 'png-end') { const blob = await png.finish(); png = null; self.postMessage({ type: 'done', id: m.id, blob }) }
   } catch (err) {
     png = null; self.postMessage({ type: 'error', id: m.id, message: String((err && err.message) || err) })
   }
 }
 if (typeof WorkerGlobalScope !== 'undefined') self.onmessage = (e) => { const m = e.data; queue = queue.then(() => handle(m)) }
-else if (typeof window !== 'undefined') window.FrameEncoder = { jpegHeader }
-if (typeof module !== 'undefined') module.exports = { jpegHeader, jpegBand, PngJob }
+else if (typeof window !== 'undefined') window.FrameEncoder = { jpegHeader, film, filmMap }
+if (typeof module !== 'undefined') module.exports = { jpegHeader, jpegBand, PngJob, film, filmMap, filmGrade }
